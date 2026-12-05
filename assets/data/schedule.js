@@ -26,40 +26,6 @@ window.GARUDA_SCHEDULE = {
   earlyRate: 0.2,
 
   events: [
-    {
-      id: 'gateway-james-2026-11-12',
-      title: "GARUDA Gateway with James D'Silva",
-      sub: 'Barre · Brick · Chair 체험',
-      dates: ['2026-11-12'],
-      place: '광화문센터',
-      price: 150000,
-      slots: [
-        ['14:00', 'GARUDA Barre', 'barre-foundation'],
-        ['15:00', 'GARUDA Brick', 'brick-ghara'],
-        ['16:00', 'GARUDA Chair', 'chair-dhara']
-      ],
-      desc: [
-        '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
-        '각 수업시간은 50분간 진행되며 3가지 수업을 모두 참가하는 일정입니다.'
-      ],
-      payNow: 'https://buy.tosspayments.com/products/tPBnLp-5bk'   // Gateway with James 15만원 토스 결제 링크 (10/31 상품을 이름·금액 바꿔 재사용)
-    },
-    {
-      id: 'james-2026-11',
-      title: 'GARUDA Special Workshop',
-      sub: "James D'Silva 내한 특별수업",
-      page: '/workshop/james/',          // 전용 소개 페이지
-      promote: true,                     // 메인 상단 공지 띠 + 메인 소개 영역에 노출 (마감 후 자동으로 사라짐)
-      image: '/assets/img/workshop/james/1.webp',
-      dates: ['2026-11-13', '2026-11-14', '2026-11-15'],
-      place: 'BODYNOX 광화문',
-      /* 얼리버드 종료(10/20) — 2026-10-24부터 정상가 200만원만 노출. 토스 상품 OiBoPOa1to 금액을 2,000,000원으로 변경해 사용 */
-      tiers: [[null, 2000000, 'https://buy.tosspayments.com/products/OiBoPOa1to']],
-      slots: [
-        ['10:00–14:00', 'Foot-Knee-Hip', '', '발목, 무릎 그리고 고관절이 지면반발력에 의해 신체에 미치는 영향과 체중이동에 따른 각 관절의 움직임 메카니즘을 이해하고, GARUDA Method로 움직임의 기능을 향상시키는 과정을 학습합니다.'],
-        ['15:00–19:00', 'Scoliosis', '', '척추측만의 구조적 문제점을 이해하고, 유형별 회원에게 실전 적용할 수 있는 호흡과 신체 위치별 운동방법을 집중적으로 탐구합니다.']
-      ]
-    }
   ],
 
   sessions: [
