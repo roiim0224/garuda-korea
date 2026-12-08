@@ -15,9 +15,9 @@
    4. sitemap.xml · robots.txt 생성
    ============================================================ */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');  // 한글 경로에서도 동작
 const LOCAL = process.env.LOCAL || 'http://localhost:8000';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SEO = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/seo.json'), 'utf8'));
@@ -140,7 +140,14 @@ for (const [url, pg] of Object.entries(SEO.pages)) {
     { '@type': 'ItemList', itemListElement: PG.programs.filter(p => p.ready).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/programs/${p.id}/`, name: p.name })) }];
   if (url === '/academy/') graph = [ORG, crumbs([['홈', '/'], ['교육 일정', '/academy/']]),
     ...PG.programs.filter(p => SES.some(s => s.prog === p.id)).map(courseLD), ...X.upcoming(X.D.events).map(eventLD)];
-  if (pg.event) { const ev = X.D.events.find(e => e.id === pg.event); if (ev) graph = [ORG, crumbs([['홈', '/'], ['교육 일정', '/academy/'], [ev.title, url]]), eventLD(ev)]; }
+  if (pg.event) { const ev = X.D.events.find(e => e.id === pg.event);
+    // 끝난 행사에는 Event 구조화 데이터를 붙이지 않는다 (지난 Event 는 구글이 경고·무시)
+    if (ev) graph = [ORG, crumbs([['홈', '/'], ['교육 일정', '/academy/'], [ev.title, url]]), ...(X.upcoming([ev]).length ? [eventLD(ev)] : [])]; }
+  if (pg.courses) graph = [ORG, crumbs([['홈', '/'], [pg.title.split(' | ')[0], url]]),
+    ...pg.courses.map(id => PG.programs.find(p => p.id === id)).filter(Boolean).map(courseLD)];
+  if (pg.service) graph = [ORG, crumbs([['홈', '/'], ['상시 체험수업', url]]),
+    { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA 상시 체험수업', serviceType: '필라테스·바레 체험수업',
+      description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: '서울' }, url: SITE + url }];
   checkLen(url, pg.title, pg.description);
   const block = seoBlock({ url, title: pg.title, description: pg.description, image: pg.image, robots: pg.robots, graph });
   let html = applyHead(read(pg.file), { title: pg.title, description: pg.description, block });
@@ -190,3 +197,41 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
   sitemap.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /apply/\nDisallow: /apps-script/\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`✓ sitemap.xml (${sitemap.length}개 주소) · robots.txt`);
+
+/* ── 5) llms.txt — AI 검색(ChatGPT·Claude·Perplexity 등)이 읽는 요약. 데이터에서 자동 생성 ── */
+const won = n => n ? Math.round(n / 10000) + '만원' : '확정 후 공개';
+const L = [];
+L.push(`# ${SEO.siteName} (가루다 아카데미 코리아)`, '',
+  "> 영국 The GARUDA Method(창시자 James D'Silva) 본사의 공식 아시아 아카데미입니다. 필라테스·바레·기구 지도자 자격과정을 운영하며, 모든 과정의 기간·수강료·일정을 홈페이지에 공개합니다.", '',
+  '## 기본 정보',
+  `- 홈페이지: ${SITE}/`,
+  '- 교육 장소: 서울 (바디녹스 서울역센터 · 광화문센터), 일부 기수는 자카르타',
+  '- 문의: 카카오톡 채널 https://pf.kakao.com/_xexjbUT',
+  '- 운영: 주식회사 바디녹스인터내셔널',
+  "- 본사: The GARUDA Method https://www.thegaruda.net/ (Garuda는 D'Silva Ltd.의 등록상표)", '',
+  '## 공통 조건',
+  '- 선행조건 없음 (Advanced 과정 제외)',
+  '- 전 과정 미국 PMA 보수교육 학점 인정',
+  '- 인증시험 합격 시 자격증 발급, 발급 후 2년 이내 리뷰 과정 1회로 자격 유지',
+  '- 교육 시작 일정 기준 얼리버드 20% 할인 (기간은 교육 일정 페이지 참고)',
+  `- 취소·환불 규정: ${SITE}/refund/`, '',
+  '## 지도자 과정 (기간 · 수강료 · 필요 장비)');
+for (const p of PG.programs.filter(p => p.ready)) {
+  const f = C[p.ref];
+  L.push(`- ${p.name} (${p.kr}): ${f ? `${f.d}일 ${f.h}시간 · ${won(f.c)} · 장비: ${f.eq}` : '기간·수강료 확정 후 공개'} — ${SITE}/programs/${p.id}/`);
+}
+L.push('', `## 교육 일정 (${today} 기준, 진행 중·예정)`);
+const upS = SES.filter(s => PG.programs.some(p => p.id === s.prog && p.ready));
+if (!upS.length) L.push('- 현재 공개된 일정 없음');
+for (const s of upS) { const p = PG.programs.find(p => p.id === s.prog);
+  L.push(`- ${s.dates[0]} ${s.dates[0] < today ? '시작 (진행 중)' : '시작'} · ${p.name} · ${s.dates.length}일 · ${s.place}${s.time ? ' · ' + s.time : ''}`); }
+const upE = X.upcoming(X.D.events);
+if (upE.length) { L.push('', '## 특별 프로그램'); for (const e of upE) L.push(`- ${e.dates[0]} · ${e.title} — ${e.sub}${e.page ? ' · ' + SITE + e.page : ''}`); }
+L.push('', '## 페이지 안내',
+  `- 필라테스 지도자 과정: ${SITE}/pilates/`,
+  `- 바레 강사 교육: ${SITE}/barre/`,
+  `- 전체 교육과정: ${SITE}/programs/`,
+  `- 교육 일정·수강 신청: ${SITE}/academy/`,
+  `- 상시 체험수업: ${SITE}/trial/`, '');
+write('llms.txt', L.join('\n'));
+console.log(`✓ llms.txt (과정 ${PG.programs.filter(p => p.ready).length}개 · 일정 ${upS.length}개)`);

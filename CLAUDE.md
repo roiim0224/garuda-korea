@@ -227,6 +227,8 @@ node tools/build.mjs
 - **seo 블록과 `/programs/<id>/` 파일은 직접 고치지 말 것** — 다음 빌드에서 덮어씀. 과정 페이지는 `programs/index.html`(틀)을 고친다
 - 공유 이미지 `assets/img/og/<id>.jpg` (1200×630). 새 과정은 이미지가 없으면 기본 이미지 사용
 - 소개 준비중 과정과 `/studios/`(예시 데이터), `/apply/` 는 검색 제외(noindex)
+- `llms.txt`(AI 검색용 요약)도 빌드가 데이터에서 만든다 (2026-12-05 추가). 직접 고치지 말 것. 일정이 바뀌면 빌드만 다시 돌리면 된다
+- seo.json 페이지 옵션 (2026-12-05 추가): `courses`(그 페이지에 Course 구조화 데이터로 넣을 과정 id 목록, /pilates/·/barre/), `service`(/trial/ 체험수업 Service), `event`(끝난 행사는 Event 구조화 데이터를 자동으로 뺌)
 
 ## 로컬 확인
 
