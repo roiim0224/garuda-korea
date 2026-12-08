@@ -103,7 +103,7 @@ window.GARUDA_SCHEDULE = {
      time: '토 13:30–17:30 · 일 09:00–13:00', place: '서울역센터', price: 1200000, early: 3},
     /* 1월 주말반: Reformer 주말반(1/9·10·16·17·30·31)을 Barre Foundation 으로 변경 (2026-12-08 결정) */
     {prog: 'barre-foundation', cls: '주말반', dates: ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-23','2027-01-24'],
-     time: '토 14:00–18:00 · 일 09:00–13:00', place: '광화문센터', price: 2500000, earlyUntil: '2027-01-03',
+     time: '토 14:00–18:00 · 일 09:00–13:00', place: '서울역센터', price: 2500000, earlyUntil: '2027-01-03',
      payLink: 'https://buy.tosspayments.com/products/ZmBnLpyPpM',   // 토스 상품 'GARUDA Barre_1월교육 사전등록비' 30만원
      balance: '사전등록비 30만원을 결제하고, 잔금은 교육 첫날 현장에서 결제합니다.',
      note: '사전등록비 30만원 · 잔금은 교육 첫날 현장 결제'},
