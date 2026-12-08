@@ -26,6 +26,18 @@ const HEADERS = [
 const COL = Object.fromEntries(HEADERS.map((h, i) => [h, i + 1]));
 
 const STATUS = { WAIT: '결제대기', PAID: '예약금 결제완료', FAIL: '결제실패', CANCEL: '취소' };
+
+/* 정원 관리 행사 — 홈페이지 schedule.js 의 행사 id 앞부분과 맞춘다.
+   결제 승인 직전에 같은 행사의 결제완료 인원을 세어 정원이 차 있으면 승인하지 않는다(카드 청구 없음).
+   price 는 위변조 방지용: 신청서가 보낸 금액이 이 값과 다르면 접수하지 않는다.
+   참가비·정원이 바뀌면 여기와 schedule.js 를 함께 고치고 [배포 → 배포 관리 → 새 버전]으로 다시 배포할 것.
+   참가자를 취소 처리하려면 결제상태를 '취소'로 바꾸면 그 자리가 다시 열린다. */
+const CAPPED = [
+  { prefix: 'event:oneday-',  cap: 5, price: 50000 },
+  { prefix: 'event:gateway-', cap: 5, price: 90000 }
+];
+const HOLD_MIN = 15;   // 결제창을 연 사람의 자리를 잠시 잡아 두는 시간(분). 지나면 결제완료 인원만 센다
+function cappedRule(progId) { return CAPPED.find(c => String(progId).indexOf(c.prefix) === 0) || null; }
 const BAL = { NONE: '미발송', SENT: '링크 발송', DONE: '잔금 완납' };
 
 /* ───────────────────────── 웹 앱 진입점 ───────────────────────── */
@@ -44,8 +56,34 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'seats') return json({ ok: true, taken: seatsTaken() });
   return json({ ok: true, service: 'GARUDA apply', time: new Date().toISOString() });
+}
+
+/* 정원 관리 행사별 현재 인원 {행사id: 인원} — 결제완료 + 최근 HOLD_MIN 분 안에 결제창을 연 신청 */
+function seatsTaken() {
+  const sh = sheet(SHEET_APPLY), last = sh.getLastRow(), out = {};
+  if (last < 2) return out;
+  const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues(), now = Date.now();
+  v.forEach(r => {
+    const pid = String(r[COL['과정ID'] - 1]); if (!cappedRule(pid)) return;
+    if (countsAsTaken(r, now)) { const id = pid.replace(/^event:/, ''); out[id] = (out[id] || 0) + 1; }
+  });
+  return out;
+}
+function countsAsTaken(r, now) {
+  const st = r[COL['결제상태'] - 1];
+  if (st === STATUS.PAID) return true;
+  const at = r[COL['신청일시'] - 1];
+  return st === STATUS.WAIT && at instanceof Date && now - at.getTime() < HOLD_MIN * 60000;
+}
+/* 같은 행사의 인원 — exceptOrder 의 행은 빼고, paidOnly 면 결제완료만 */
+function countFor(sh, progId, exceptOrder, paidOnly) {
+  const last = sh.getLastRow(); if (last < 2) return 0;
+  const v = sh.getRange(2, 1, last - 1, HEADERS.length).getValues(), now = Date.now();
+  return v.filter(r => String(r[COL['과정ID'] - 1]) === progId && r[0] !== exceptOrder &&
+    (paidOnly ? r[COL['결제상태'] - 1] === STATUS.PAID : countsAsTaken(r, now))).length;
 }
 
 /* ───────────────────────── 신청 접수 ───────────────────────── */
@@ -58,6 +96,9 @@ function apply(b) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email).trim())) return { ok: false, error: '이메일 주소를 확인해 주세요.' };
   const items = Array.isArray(b.items) ? b.items.filter(x => x && x.progId && x.start) : [];
   if (!items.length || items.length > 12) return { ok: false, error: '교육 과정과 시작일을 선택해 주세요.' };
+  const capped = items.filter(it => cappedRule(it.progId));
+  if (capped.length && items.length > 1) return { ok: false, error: '정원이 있는 프로그램은 한 번에 하나씩 신청해 주세요.' };
+  for (const it of capped) if (Number(it.pay) !== cappedRule(it.progId).price) return { ok: false, error: '참가비가 맞지 않습니다. 페이지를 새로고침한 뒤 다시 신청해 주세요.' };
 
   const deposit = Number(prop('DEPOSIT') || 300000);
   const orderId = 'GA' + Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyMMddHHmmss') + Math.floor(Math.random() * 9000 + 1000);
@@ -81,6 +122,10 @@ function apply(b) {
   try {
     const sh = sheet(SHEET_APPLY);
     if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);   // 초기 설정 전이어도 머리글 보장
+    for (const it of capped) {
+      const rule = cappedRule(it.progId);
+      if (countFor(sh, clean(it.progId), '', false) >= rule.cap) return { ok: false, full: true, error: '죄송합니다. 이 날짜는 정원이 모두 찼습니다. 다른 날짜를 선택해 주세요.' };
+    }
     sh.getRange(sh.getLastRow() + 1, 1, rows.length, HEADERS.length).setValues(rows);
   } finally { lock.releaseLock(); }
 
@@ -88,7 +133,8 @@ function apply(b) {
     `신청번호: ${orderId}\n이름: ${clean(b.nameKo)} (${clean(b.nameEn).toUpperCase()})\n연락처: ${clean(b.phone)}\n이메일: ${clean(b.email)}\n\n` +
     items.map(it => `· ${it.progName} / 시작일 ${it.start}${it.manual ? ' (직접 입력)' : ''}${it.session ? ' / ' + it.session : ''}`).join('\n') +
     `\n\n결제 금액 ${won(rows.reduce((s, r) => s + Number(r[COL['예약금'] - 1] || 0), 0))} — 결제 전 상태입니다.` +
-    `\n토스 결제 링크로 결제하는 경우: 토스페이먼츠 상점관리자에서 같은 이름·연락처의 결제를 확인한 뒤,\n시트에서 이 행을 선택하고 [가루다 관리 → 선택한 행 예약금 결제완료 처리]를 눌러 주세요.`);
+    (capped.length ? `\n홈페이지 결제창에서 결제가 끝나면 '참가비 결제완료' 메일이 따로 옵니다. 그 메일이 없으면 결제하지 않은 신청입니다.`
+      : `\n토스 결제 링크로 결제하는 경우: 토스페이먼츠 상점관리자에서 같은 이름·연락처의 결제를 확인한 뒤,\n시트에서 이 행을 선택하고 [가루다 관리 → 선택한 행 예약금 결제완료 처리]를 눌러 주세요.`));
 
   const total = rows.reduce((s, r) => s + Number(r[COL['예약금'] - 1] || 0), 0);
   return { ok: true, orderId, amount: total, orderName: orderName(items) };
@@ -97,6 +143,12 @@ function apply(b) {
 /* ───────────────────────── 토스페이먼츠 결제 승인 ───────────────────────── */
 
 function confirmPayment(b) {
+  // 정원 확인과 승인이 동시에 두 건 겹치지 않도록 한 번에 하나씩 처리
+  const lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try { return confirmLocked(b); } finally { lock.releaseLock(); }
+}
+
+function confirmLocked(b) {
   const { paymentKey, orderId } = b; const amount = Number(b.amount);
   if (!paymentKey || !orderId || !amount) return { ok: false, error: '결제 정보가 부족합니다.' };
 
@@ -110,6 +162,15 @@ function confirmPayment(b) {
   // 금액 위변조 방지 — 시트에 기록된 예약금 합계와 비교
   const expected = rows.reduce((s, r) => s + Number(sh.getRange(r, COL['예약금']).getValue() || 0), 0);
   if (expected !== amount) { markRows(sh, rows, STATUS.FAIL, '', '', `금액 불일치 (요청 ${amount}, 기대 ${expected})`); return { ok: false, error: '결제 금액이 신청 내역과 다릅니다.' }; }
+
+  // 정원 확인 — 이미 결제완료된 인원이 정원 이상이면 승인하지 않는다 (승인 전이라 카드 청구가 되지 않음)
+  const pid = String(first[COL['과정ID'] - 1]), rule = cappedRule(pid);
+  if (rule && countFor(sh, pid, orderId, true) >= rule.cap) {
+    markRows(sh, rows, STATUS.FAIL, '', '', '정원 마감 — 결제 승인하지 않음(청구 없음)');
+    notifyAdmin(`[가루다] 정원 마감으로 결제 미승인 · ${first[COL['이름(한글)'] - 1]}`,
+      `신청번호: ${orderId}\n${first[COL['과정'] - 1]} · ${sh.getRange(rows[0], COL['교육시작일']).getDisplayValue()}\n\n정원(${rule.cap}명)이 차서 결제를 승인하지 않았습니다. 카드 청구는 되지 않았습니다.\n필요하면 다른 날짜를 안내해 주세요. 연락처: ${first[COL['연락처'] - 1]}`);
+    return { ok: false, full: true, error: '결제 직전에 정원이 모두 찼습니다. 결제는 진행되지 않았고 청구된 금액은 없습니다. 다른 날짜로 다시 신청해 주세요.' };
+  }
 
   const secret = prop('TOSS_SECRET_KEY');
   if (!secret) return { ok: false, error: '결제 설정이 완료되지 않았습니다. (시크릿 키 없음)' };
@@ -131,7 +192,17 @@ function confirmPayment(b) {
 
   const r = first;
   const name = r[COL['이름(한글)'] - 1], email = r[COL['이메일'] - 1];
-  const list = rows.map(i => sh.getRange(i, COL['과정']).getValue() + ' · 시작일 ' + sh.getRange(i, COL['교육시작일']).getDisplayValue());
+  const list = rows.map(i => sh.getRange(i, COL['과정']).getValue() + ' · ' + sh.getRange(i, COL['교육시작일']).getDisplayValue() + ' · ' + sh.getRange(i, COL['반·장소']).getValue());
+  const full = rows.every(i => !(Number(sh.getRange(i, COL['잔금']).getValue()) > 0));   // 잔금이 없으면 참가비 전액 결제(특별 프로그램)
+  if (full) {
+    notifyAdmin(`[가루다] 참가비 결제완료 · ${name} · ${won(amount)}`, `신청번호: ${orderId}\n결제수단: ${method}\n연락처: ${r[COL['연락처'] - 1]}\n\n${list.join('\n')}`);
+    if (email) MailApp.sendEmail({
+      to: email, name: 'GARUDA Academy Korea',
+      subject: '[GARUDA] 참가 신청 및 결제가 완료되었습니다',
+      body: `${name}님, 가루다 프로그램 참가가 확정되었습니다.\n\n신청번호: ${orderId}\n참가비: ${won(amount)}\n\n${list.join('\n')}\n\n문의·취소: 카카오톡 채널 "바디녹스필라테스&가루다"`
+    });
+    return { ok: true, orderId, amount, method, event: true };
+  }
   notifyAdmin(`[가루다] 예약금 결제완료 · ${name} · ${won(amount)}`,
     `신청번호: ${orderId}\n결제수단: ${method}\n\n${list.join('\n')}\n\n1영업일 이내에 잔금 결제 링크를 보내 주세요.\n(시트에서 '잔금 결제링크' 칸에 링크를 넣고, 메뉴 [가루다 관리 → 선택한 행에 잔금 링크 보내기])`);
   if (email) MailApp.sendEmail({
@@ -250,7 +321,11 @@ function prop(k) { return PropertiesService.getScriptProperties().getProperty(k)
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function clean(v) { return String(v == null ? '' : v).replace(/^[=+\-@]/, "'$&").slice(0, 300).trim(); } // 수식 주입 방지
 function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
-function orderName(items) { const n = items[0].progName; return (items.length > 1 ? `${n} 외 ${items.length - 1}건` : n) + ' 예약금'; }
+function orderName(items) {
+  const n = items[0].progName;
+  if (cappedRule(items[0].progId)) return `${n} ${String(items[0].start).slice(5).replace('-', '/')} 참가비`.slice(0, 100);
+  return (items.length > 1 ? `${n} 외 ${items.length - 1}건` : n) + ' 예약금';
+}
 function colLetter(n) { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
 function findRows(sh, orderId) {
   const last = sh.getLastRow(); if (last < 2) return [];

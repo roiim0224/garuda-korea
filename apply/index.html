@@ -219,14 +219,14 @@ footer a{color:inherit;text-decoration:none}
 <footer><div class="wrap">
   <span><a href="/">홈</a> · <a href="/programs/">교육과정 소개</a> · <a href="/academy/">교육 일정</a></span>
   <span>The Garuda Method는 D'Silva Ltd.의 등록상표입니다.</span>
-</div><div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호<br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a> · <a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener" aria-label="가루다 코리아 인스타그램" style="color:rgba(255,255,255,.72);text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@garuda.korea</a></div>
+</div><div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호 · 전화 <a href="tel:01023644499" style="color:inherit">010-2364-4499</a><br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a> · <a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener" aria-label="가루다 코리아 인스타그램" style="color:rgba(255,255,255,.72);text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@garuda.korea</a></div>
 </footer>
 
 <script src="/assets/js/track.js?v=aa318820"></script>
-<script src="/assets/data/config.js?v=a6dddecd"></script>
+<script src="/assets/data/config.js?v=fea712fd"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=1481ce67"></script>
+<script src="/assets/data/schedule.js?v=3d367ec4"></script>
 <script>
 (function(){
 const CFG=window.GARUDA_CONFIG, X=window.GARUDA_SCHED;
@@ -250,6 +250,7 @@ const EVQ=new URLSearchParams(location.search).get('e');
 const EV=EVQ?X.upcoming(X.D.events).find(e=>e.id===EVQ&&e.apply):null;
 const EVP=EV?(EV.tiers?X.tierPrice(EV):{now:EV.price,until:null,link:EV.payLink||''}):null;
 const mdw=d=>`${d.getMonth()+1}.${d.getDate()}(${'일월화수목금토'[d.getDay()]})`;
+const EVON=EV?X.online(EV):false;   // 정원 있는 행사 + 결제위젯 키 → 홈페이지 안에서 결제(승인 직전 정원 확인)
 const EVITEM=EV?{el:null,p:{id:'event:'+EV.id,name:`${EV.title} (${EV.sub})`},s:null,start:EV.dates[0],manual:false,
   fee:EVP.now,pay:EVP.now,session:`${EV.place} · ${EV.slots.map(x=>x[0]+' '+x[1]).join(' / ')}`}:null;
 if(EVQ&&!EV){ $('offline').hidden=false; $('offline').querySelector('b').textContent='신청 기간이 끝났거나 없는 프로그램입니다'; $('form').hidden=true; return; }
@@ -265,9 +266,19 @@ if(EV){
     <div class="pick" style="display:block">${EV.slots.map(x=>`<p style="font-size:13.5px;margin-bottom:4px"><b class="num">${esc(x[0])}</b> ${esc(x[1])}</p>`).join('')}
     ${EV.tiers&&EV.tiers.length>1?`<p style="font-size:12.5px;color:var(--soft);margin-top:8px">신청 시기별 참가비: ${EV.tiers.map(([u,a])=>`${u?mdw(X.day(u))+'까지':'이후'} ${man(a)}`).join(' · ')}</p>`:''}</div></div>`;
   $('courseErr').style.display='none';
-  document.querySelector('.card .notice').innerHTML=`신청서와 함께 <b>참가비 ${man(EVP.now)}</b>을 결제합니다.${EVP.until?` (${mdw(EVP.until)}까지 신청 시 금액)`:''}${EVP.link?'':'<br>결제 링크는 신청 확인 후 1영업일 이내에 문자와 이메일로 보내드립니다.'}`;
+  const rf=$('agreeRefund').closest('.agree').querySelector('details');
+  if(rf) rf.innerHTML='<summary>규정 보기</summary><dl><dt>수업 시작 전</dt><dd>환불 요청 시 참가비 100% 환불</dd><dt>수업 진행 후</dt><dd>환불 불가</dd><dt>무단 결석</dt><dd>환불 불가</dd></dl>취소는 카카오톡 채널로 요청해 주세요. <a href="/refund/" target="_blank">전체 규정 보기</a>';
+  /* 정규 과정용 문구 정리 (자격증·잔금 안내는 특별 프로그램에 해당 없음) */
+  document.querySelector('#nameKo').closest('.card').querySelector('.desc').textContent='참가 확인 연락을 드릴 정보를 적어 주세요.';
+  const em=$('email').parentNode.querySelector('small'); if(em) em.textContent='결제 확인 메일을 이 주소로 보내드립니다.';
+  const en=$('nameEn').parentNode.querySelector('small'); if(en) en.textContent='';
+  const h3=[...document.querySelectorAll('.card h2')].find(h=>/예약금 결제 안내/.test(h.textContent)); if(h3) h3.innerHTML='<span class="n">03</span>참가비 결제 안내';
+  document.querySelector('.card .notice').innerHTML=`신청서와 함께 <b>참가비 ${man(EVP.now)}</b>을 결제합니다.${EVP.until?` (${mdw(EVP.until)}까지 신청 시 금액)`:''}${EVON?`<br>신청서를 보내면 바로 결제 화면이 열립니다. 정원 ${EV.cap}명이 차면 결제가 진행되지 않습니다.`:EVP.link?'':'<br>결제 링크는 신청 확인 후 1영업일 이내에 문자와 이메일로 보내드립니다.'}`;
 }
-if(ONE) document.querySelector('#courses').previousElementSibling.textContent='신청할 과정 하나를 고르고 교육 시작일을 선택해 주세요. 다른 과정도 신청하려면 신청서를 한 번 더 작성해 주세요.';
+/* 정원 있는 행사: 이미 마감이면 신청서를 막는다 (최종 확인은 결제 승인 직전 서버에서) */
+if(EV&&EV.cap) X.seats().then(t=>{ if(t&&(t[EV.id]||0)>=EV.cap){ const o=$('offline'); o.hidden=false; $('form').hidden=true;
+  o.innerHTML=`<b>이 날짜는 정원이 모두 찼습니다</b>다른 날짜를 골라 주세요. 같은 날짜 대기를 원하시면 카카오톡으로 알려 주세요.<br><a class="kbtn" href="/academy/#oneday">다른 날짜 보기</a> <a class="kbtn" href="${esc(PG.kakao)}" target="_blank" rel="noopener" style="background:var(--ink)">카카오톡 문의</a>`; } });
+if(ONE&&!EV) document.querySelector('#courses').previousElementSibling.textContent='신청할 과정 하나를 고르고 교육 시작일을 선택해 주세요. 다른 과정도 신청하려면 신청서를 한 번 더 작성해 주세요.';
 
 /* ── 과정 목록: 교육 일정(schedule.js)에서 시작일을 자동으로 가져온다 ── */
 const SES=X.upcoming(X.D.sessions).filter(x=>X.day(x.dates[0])>T0);   // 이미 시작한 기수는 제외
@@ -276,7 +287,7 @@ const sessOf=id=>SES.filter(s=>s.prog===id);
 const feeOf=(p,s)=>{const c=CF[p.ref]; if(s) return X.price(s,c&&c.c).now; return c?c.c:0};
 const q=new URLSearchParams(location.search), preC=q.get('c'), preS=q.get('s');
 
-$('courses').innerHTML=LIST.filter(g=>g.items.length).map(g=>`<div class="cat" style="--c:${COLOR[g.cat.key]}"><h3>${esc(g.cat.key)} · ${esc(g.cat.kr)}</h3>${g.items.map(p=>{
+if(!EV) $('courses').innerHTML=LIST.filter(g=>g.items.length).map(g=>`<div class="cat" style="--c:${COLOR[g.cat.key]}"><h3>${esc(g.cat.key)} · ${esc(g.cat.kr)}</h3>${g.items.map(p=>{
   const ss=sessOf(p.id), c=CF[p.ref];
   return `<div class="course" data-id="${p.id}">
     <label><input type="checkbox" value="${p.id}"><span class="nm"><b>${esc(p.name)}</b><small>${esc(p.kr)}${c?` · ${c.d}일 ${c.h}시간`:''}</small></span><span class="fee">${c?man(c.c):'별도 안내'}</span></label>
@@ -306,7 +317,7 @@ function selected(){
 function drawSum(){
   if(EV){
     $('sum').innerHTML=`<div class="li"><span>${esc(EV.title)}<small>${X.rangeText(EV.dates)} · ${esc(EV.place)}</small></span><span>${won(EVP.now)}</span></div><div class="li tot"><span>결제할 참가비</span><span>${won(EVP.now)}</span></div>`;
-    $('submit').textContent=EVP.link?`신청하고 참가비 ${man(EVP.now)} 결제하기`:'신청서 제출하기';
+    $('submit').textContent=EVON||EVP.link?`신청하고 참가비 ${man(EVP.now)} 결제하기`:'신청서 제출하기';
     return;
   }
   const it=selected();
@@ -370,7 +381,8 @@ $('form').addEventListener('submit',async e=>{
     const res=CFG.applyEndpoint?await post(payload):{ok:true,orderId:'',amount:DEP*payload.items.length,local:true};
     if(!res.ok) throw new Error(res.error||'접수에 실패했습니다.');
     gaEvent('generate_lead',{currency:'KRW',value:res.amount,course:payload.items.map(i=>i.progName).join(', '),start_date:payload.items.map(i=>i.start).join(', ')});
-    sessionStorage.setItem('garuda_order',JSON.stringify({orderId:res.orderId,amount:res.amount,name:payload.nameKo,items:payload.items.map(i=>i.progName+' · '+i.start)}));
+    sessionStorage.setItem('garuda_order',JSON.stringify({orderId:res.orderId,amount:res.amount,name:payload.nameKo,event:!!EV,
+      items:EV?[`${EV.title} ${EV.sub} · ${mdw(X.day(EV.dates[0]))} ${EV.slots[0][0]} · ${EV.place}`]:payload.items.map(i=>i.progName+' · '+i.start)}));
     await startPayment(res,payload);
   }catch(err){
     $('formErr').textContent=(err.message||'접수에 실패했습니다.')+' 계속 안 되면 카카오톡으로 문의해 주세요.';
@@ -430,8 +442,8 @@ function linkPayment(res,payload){
 
 function loadToss(){return new Promise((ok,no)=>{if(window.TossPayments)return ok();const s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';s.onload=ok;s.onerror=()=>no(new Error('결제 모듈을 불러오지 못했습니다.'));document.head.appendChild(s)})}
 async function startPayment(res,payload){
-  if(EV) return eventPayment(res,payload);
-  if(CFG.depositPayLink) return linkPayment(res,payload);
+  if(EV&&!EVON) return eventPayment(res,payload);
+  if(!EV&&CFG.depositPayLink) return linkPayment(res,payload);
   $('form').hidden=true; $('payStep').classList.add('show'); $('orderIdTxt').textContent=res.orderId;
   window.scrollTo({top:0,behavior:'smooth'});
   if(!CFG.tossClientKey){
@@ -440,22 +452,34 @@ async function startPayment(res,payload){
   }
   await loadToss();
   const toss=TossPayments(CFG.tossClientKey);
+  const req={orderId:res.orderId, orderName:res.orderName,
+    successUrl:location.origin+'/apply/success/', failUrl:location.origin+'/apply/fail/',
+    customerName:payload.nameKo, customerEmail:payload.email, customerMobilePhone:payload.phone.replace(/\D/g,'')};
+  const label=`${EV?'참가비':'예약금'} ${won(res.amount)} 결제하기`;
+  if(EV) document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>참가비 결제';
+  /* API 개별 연동 키(test_ck_/live_ck_) → 토스 결제창. 결제위젯 키(_gck_)면 아래 위젯 */
+  if(!/_gck_/.test(CFG.tossClientKey)){
+    const payment=toss.payment({customerKey:TossPayments.ANONYMOUS});
+    $('payment-method').innerHTML=`<div class="lstep"><h3><b>1</b>${EV?'참가비':'예약금'} ${won(res.amount)} 결제</h3><p>아래 버튼을 누르면 토스페이먼츠 결제창이 열립니다. 카드·간편결제로 결제할 수 있습니다.${EV&&EV.cap?' 결제 승인 직전에 정원을 한 번 더 확인합니다.':''}</p></div>`;
+    $('agreement').hidden=true; $('payBtn').textContent=label;
+    $('payBtn').onclick=async()=>{
+      $('payErr').classList.remove('show');
+      try{ await payment.requestPayment({method:'CARD', amount:{currency:'KRW',value:res.amount}, ...req}); }
+      catch(err){ $('payErr').textContent=err.message||'결제를 진행하지 못했습니다.'; $('payErr').classList.add('show'); }
+    };
+    return;
+  }
   const widgets=toss.widgets({customerKey:TossPayments.ANONYMOUS});
   await widgets.setAmount({currency:'KRW',value:res.amount});
   await Promise.all([
     widgets.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),
     widgets.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})
   ]);
-  $('payBtn').textContent=`예약금 ${won(res.amount)} 결제하기`;
+  $('payBtn').textContent=label;
   $('payBtn').onclick=async()=>{
     $('payErr').classList.remove('show');
     try{
-      await widgets.requestPayment({
-        orderId:res.orderId, orderName:res.orderName,
-        successUrl:location.origin+'/apply/success/', failUrl:location.origin+'/apply/fail/',
-        customerName:payload.nameKo, customerEmail:payload.email,
-        customerMobilePhone:payload.phone.replace(/\D/g,'')
-      });
+      await widgets.requestPayment(req);
     }catch(err){ $('payErr').textContent=err.message||'결제를 진행하지 못했습니다.'; $('payErr').classList.add('show'); }
   };
 }

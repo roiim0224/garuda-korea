@@ -142,7 +142,7 @@ footer a{color:inherit;text-decoration:none}
   <nav><a href="/programs/">교육과정 소개</a><a href="/academy/">교육 일정</a><a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카톡 문의</a></nav>
 </div></header>
 <main><div class="wrap"><div class="res" id="res"><div class="ic wait">…</div><h1>결제를 확인하고 있습니다</h1><p>창을 닫지 말고 잠시만 기다려 주세요.</p></div></div></main>
-<script src="/assets/data/config.js?v=a6dddecd"></script>
+<script src="/assets/data/config.js?v=fea712fd"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -159,13 +159,17 @@ async function post(d){const r=await fetch(window.GARUDA_CONFIG.applyEndpoint,{m
   if(!paymentKey||!orderId||!amount) return fail('결제 정보가 없습니다.');
   try{
     const r=await post({action:'confirm',paymentKey,orderId,amount:Number(amount)});
+    if(r.full){ sessionStorage.removeItem('garuda_order');
+      return $('res').innerHTML=`<div class="ic no">!</div><h1>정원이 마감되었습니다</h1><p>${esc(r.error)}</p>
+        <div class="btns"><a class="p" href="/academy/#oneday">다른 날짜 보기</a><a href="${KAKAO}" target="_blank" rel="noopener">카카오톡 문의</a></div>`; }
     if(!r.ok) return fail(r.error||'결제 승인에 실패했습니다.');
     sessionStorage.removeItem('garuda_order');
-    $('res').innerHTML=`<div class="ic ok">✓</div><h1>교육 신청과 예약금 결제가 완료되었습니다</h1>
+    const ev=r.event||order.event;
+    $('res').innerHTML=`<div class="ic ok">✓</div><h1>${ev?'참가 신청과 결제가 완료되었습니다':'교육 신청과 예약금 결제가 완료되었습니다'}</h1>
       <p>${order.name?esc(order.name)+'님, ':''}신청해 주셔서 감사합니다. 확인 메일을 보내드렸습니다.</p>
-      <dl><div><dt>신청번호</dt><dd>${esc(orderId)}</dd></div><div><dt>예약금</dt><dd>${won(amount)}</dd></div>
-      ${(order.items||[]).map(x=>`<div><dt>신청 과정</dt><dd style="font-family:inherit">${esc(x)}</dd></div>`).join('')}</dl>
-      <div class="next">${esc(window.GARUDA_CONFIG.balanceNotice)}</div>
+      <dl><div><dt>신청번호</dt><dd>${esc(orderId)}</dd></div><div><dt>${ev?'참가비':'예약금'}</dt><dd>${won(amount)}</dd></div>
+      ${(order.items||[]).map(x=>`<div><dt>${ev?'신청 수업':'신청 과정'}</dt><dd style="font-family:inherit">${esc(x)}</dd></div>`).join('')}</dl>
+      <div class="next">${ev?'참가가 확정되었습니다. 취소·변경은 카카오톡으로 문의해 주세요.':esc(window.GARUDA_CONFIG.balanceNotice)}</div>
       <div class="btns"><a href="/programs/">교육과정 둘러보기</a><a class="p" href="${KAKAO}" target="_blank" rel="noopener">카카오톡 문의</a></div>`;
   }catch(e){ fail('네트워크 오류로 결제 확인이 지연되고 있습니다.'); }
 })();

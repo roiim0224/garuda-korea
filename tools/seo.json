@@ -69,16 +69,6 @@
       "description": "가루다 아카데미 코리아의 개인정보 처리 목적·항목·보유 기간, 처리 위탁, 쿠키 등 자동 수집 장치와 정보주체의 권리를 안내합니다.",
       "priority": "0.3"
     },
-    "/workshop/james/": {
-      "file": "workshop/james/index.html",
-      "title": "James D'Silva 특별 워크숍 | 가루다 아카데미",
-      "description": "창시자 James D'Silva 직강 Foot-Knee-Hip & Scoliosis 워크숍. 11월 13~15일 BODYNOX 광화문.",
-      "image": "/assets/img/og/workshop-james.jpg",
-      "priority": "0.8",
-      "event": "james-2026-11",
-      "robots": "noindex, follow",
-      "note": "2026-11-15 종료된 행사. 대표 결정(2026-12-05)으로 검색 제외. 페이지는 기록으로 남김"
-    },
     "/trial/": {
       "file": "trial/index.html",
       "title": "GARUDA 상시 체험수업 신청 | 가루다 아카데미",

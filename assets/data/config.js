@@ -5,7 +5,12 @@
                     (apps-script/SETUP.md 의 "배포" 단계에서 받은 https://script.google.com/macros/s/…/exec)
    depositPayLink : 토스페이먼츠 결제 링크(예약금 30만원 상품). 값이 있으면 이 링크로 결제하고,
                     신청서는 한 번에 과정 하나만 받는다. 결제 확인은 토스 상점관리자에서 직접.
-   tossClientKey  : (결제 링크 대신 홈페이지 안에서 결제받을 때만) 토스페이먼츠 결제위젯 "클라이언트 키" (test_gck_… 또는 live_gck_…)
+   tossClientKey  : 홈페이지 안에서 결제받을 때의 토스페이먼츠 "클라이언트 키". 두 종류 모두 된다:
+                    결제위젯 연동 키 test_gck_… / live_gck_… → 페이지 안 결제위젯
+                    API 개별 연동 키 test_ck_… / live_ck_…   → 토스 결제창(카드·간편결제)
+                    시크릿 키는 같은 종류의 키(gsk ↔ gck, sk ↔ ck)를 Apps Script 에 넣어야 승인된다
+                    ※ test_ 키를 넣은 채로 배포하면 실제 고객 결제가 '테스트 결제'(입금 없음)가 된다. 오픈 때는 반드시 live_ 키
+                    원데이·Gateway(정원 있는 행사)는 이 키만 있으면 온라인 결제. 정규 과정 예약금은 depositPayLink 가 있으면 결제 링크
                     ※ 시크릿 키는 절대 여기 넣지 않는다. Apps Script 스크립트 속성에만 저장.
    deposit        : 과정당 예약금(원). 신청서와 함께 결제
    balanceNotice  : 잔금 안내 문구
