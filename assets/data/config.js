@@ -21,7 +21,7 @@
 window.GARUDA_CONFIG = {
   applyEndpoint: 'https://script.google.com/macros/s/AKfycbyjrMFhYV9UvC65tP4z_Uc0TndZyUU2HsNvAKdW2h7jdVVUVdT_qbv6CS76u9C7W8My/exec',
   depositPayLink: 'https://buy.tosspayments.com/products/yUBm1V6H5w',
-  tossClientKey: '',
+  tossClientKey: 'live_gck_LlDJaYngro1mY2pp97Gv3ezGdRpX',   // 결제위젯 라이브 키 (MID bodynomi22). Apps Script TOSS_SECRET_KEY 는 짝이 되는 live_gsk_ 여야 승인됨
   deposit: 300000,
   balanceNotice: '예약금 결제가 확인되면 1영업일 이내에 잔금 결제 링크를 문자와 이메일로 보내드립니다.'
 };
