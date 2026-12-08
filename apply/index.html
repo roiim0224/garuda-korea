@@ -450,23 +450,34 @@ async function startPayment(res,payload){
   }
   await loadToss();
   const toss=TossPayments(CFG.tossClientKey);
+  const req={orderId:res.orderId, orderName:res.orderName,
+    successUrl:location.origin+'/apply/success/', failUrl:location.origin+'/apply/fail/',
+    customerName:payload.nameKo, customerEmail:payload.email, customerMobilePhone:payload.phone.replace(/\D/g,'')};
+  const label=`${EV?'참가비':'예약금'} ${won(res.amount)} 결제하기`;
+  if(EV) document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>참가비 결제';
+  /* API 개별 연동 키(test_ck_/live_ck_) → 토스 결제창. 결제위젯 키(_gck_)면 아래 위젯 */
+  if(!/_gck_/.test(CFG.tossClientKey)){
+    const payment=toss.payment({customerKey:TossPayments.ANONYMOUS});
+    $('payment-method').innerHTML=`<div class="lstep"><h3><b>1</b>${EV?'참가비':'예약금'} ${won(res.amount)} 결제</h3><p>아래 버튼을 누르면 토스페이먼츠 결제창이 열립니다. 카드·간편결제로 결제할 수 있습니다.${EV&&EV.cap?' 결제 승인 직전에 정원을 한 번 더 확인합니다.':''}</p></div>`;
+    $('agreement').hidden=true; $('payBtn').textContent=label;
+    $('payBtn').onclick=async()=>{
+      $('payErr').classList.remove('show');
+      try{ await payment.requestPayment({method:'CARD', amount:{currency:'KRW',value:res.amount}, ...req}); }
+      catch(err){ $('payErr').textContent=err.message||'결제를 진행하지 못했습니다.'; $('payErr').classList.add('show'); }
+    };
+    return;
+  }
   const widgets=toss.widgets({customerKey:TossPayments.ANONYMOUS});
   await widgets.setAmount({currency:'KRW',value:res.amount});
   await Promise.all([
     widgets.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),
     widgets.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})
   ]);
-  if(EV) document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>참가비 결제';
-  $('payBtn').textContent=`${EV?'참가비':'예약금'} ${won(res.amount)} 결제하기`;
+  $('payBtn').textContent=label;
   $('payBtn').onclick=async()=>{
     $('payErr').classList.remove('show');
     try{
-      await widgets.requestPayment({
-        orderId:res.orderId, orderName:res.orderName,
-        successUrl:location.origin+'/apply/success/', failUrl:location.origin+'/apply/fail/',
-        customerName:payload.nameKo, customerEmail:payload.email,
-        customerMobilePhone:payload.phone.replace(/\D/g,'')
-      });
+      await widgets.requestPayment(req);
     }catch(err){ $('payErr').textContent=err.message||'결제를 진행하지 못했습니다.'; $('payErr').classList.add('show'); }
   };
 }
