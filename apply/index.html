@@ -226,7 +226,7 @@ footer a{color:inherit;text-decoration:none}
 <script src="/assets/data/config.js?v=fea712fd"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=3d367ec4"></script>
+<script src="/assets/data/schedule.js?v=238097f5"></script>
 <script>
 (function(){
 const CFG=window.GARUDA_CONFIG, X=window.GARUDA_SCHED;
@@ -325,6 +325,7 @@ function drawSum(){
     +`<div class="li tot"><span>지금 결제할 예약금</span><span>${won(DEP*it.length)}</span></div>`
     :`<div class="li"><span style="color:var(--soft)">과정을 선택하면 예약금이 계산됩니다.</span><span></span></div>`;
   $('submit').textContent=it.length?`신청하고 예약금 ${man(DEP*it.length)} 결제하기`:'신청하고 예약금 결제하기';
+  $('balNotice').textContent=(it[0]&&it[0].s&&it[0].s.balance)||CFG.balanceNotice;   // 기수마다 잔금 안내가 다를 수 있음
 }
 if(!EV) document.querySelectorAll('.course').forEach(el=>{
   const cb=el.querySelector('input[type=checkbox]'),sel=el.querySelector('select'),man_=el.querySelector('.manual');
@@ -413,6 +414,8 @@ function linkPayment(res,payload){
   if(res.local) head.style.display='none'; else $('orderIdTxt').textContent=res.orderId;
   document.querySelector('#payStep h2').innerHTML='<span class="n">04</span>신청 마무리';
   const x=payload.items[0], p=P[x.progId];
+  const sx=(selected()[0]||{}).s||null;   // 고른 기수 — 전용 결제 링크·잔금 안내가 있으면 그것을 쓴다
+  const payLink=(sx&&sx.payLink)||CFG.depositPayLink, balNote=(sx&&sx.balance)||CFG.balanceNotice;
   const text=['[가루다 교육 신청서]',
     `과정: ${p.kr} (${p.name.replace(/\s*\(.*\)$/,'')})`,
     `교육 시작일: ${x.start}${x.manual?' (희망일)':''}`,
@@ -427,8 +430,8 @@ function linkPayment(res,payload){
       <a class="go k" id="kakaoGo" href="${esc(PG.kakao)}" target="_blank" rel="noopener">신청 내용 복사하고 카톡 열기</a>
       <div class="copybox" id="copybox"><p id="copymsg"></p><textarea id="copytext" readonly></textarea></div></div>`:'')+
     `<div class="lstep"><h3><b>${++n}</b>예약금 ${won(DEP)} 결제</h3>
-      <p>토스페이먼츠 결제창에서 <b>신청서와 같은 이름·연락처</b>로 결제해 주세요. ${esc(CFG.balanceNotice)}</p>
-      <a class="go" id="payLinkGo" href="${esc(CFG.depositPayLink)}" target="_blank" rel="noopener">예약금 ${won(DEP)} 결제하기</a></div>`;
+      <p>토스페이먼츠 결제창에서 <b>신청서와 같은 이름·연락처</b>로 결제해 주세요. ${esc(balNote)}</p>
+      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">예약금 ${won(DEP)} 결제하기</a></div>`;
   $('payLinkGo').addEventListener('click',()=>gaEvent('begin_checkout',{currency:'KRW',value:DEP,course:p.name,start_date:x.start}));
   const k=$('kakaoGo');
   if(k) k.addEventListener('click',()=>{
