@@ -20,12 +20,51 @@
               결제 링크가 비어 있는 기간에는 신청서만 받고 결제 링크를 따로 안내한다
      apply  : true 면 홈페이지 신청서(/apply/?e=id)로 신청·결제. 없으면 카카오톡 신청
      payNow : 토스 결제 링크. 있으면 카드에 '결제신청' 버튼 — 신청서 없이 바로 결제(참가자 정보는 토스 상점관리자에서 확인)
+     cap    : 정원(명). 있으면 Apps Script 가 결제 승인 직전에 인원을 세어 넘치면 승인하지 않는다(청구 없음).
+              정원 관리 대상은 Apps Script(Code.gs) CAPPED 목록에도 같은 id 앞부분·정원·금액이 있어야 한다
+
+   ▸ 원데이 클래스 (oneday) — 한 줄에 한 수업 [날짜, 시작 시간, 과정 id, 표시 이름]
+     onedayBase 의 장소·참가비·정원·수업 시간이 모든 줄에 붙고, 화면에서는 특별 프로그램(events)처럼 쓰인다.
+     id 는 'oneday-날짜' (같은 날 두 수업이면 'oneday-날짜-시간'). 지난 날짜는 자동으로 숨는다
    ============================================================ */
 
 window.GARUDA_SCHEDULE = {
   earlyRate: 0.2,
 
   events: [
+    {
+      id: 'gateway-2027-01-30',
+      title: 'GARUDA Gateway',
+      sub: 'Barre · Reformer 체험',
+      dates: ['2027-01-30'],
+      place: '서울역센터',
+      price: 90000,
+      cap: 5,
+      apply: true,
+      slots: [
+        ['14:00', 'GARUDA Barre', 'barre-foundation'],
+        ['15:00', 'GARUDA Reformer', 'reformer']
+      ],
+      desc: [
+        '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
+        '각 수업시간은 50분간 진행되며 2가지 수업을 모두 참가하는 일정입니다.'
+      ]
+    }
+  ],
+
+  onedayBase: { title: 'GARUDA One Day', place: '서울역센터', price: 50000, cap: 5, mins: 50 },
+  oneday: [
+    ['2026-12-19', '17:30', 'barre-foundation', 'Barre'],
+    ['2026-12-23', '15:00', 'sling', 'Sling'],
+    ['2026-12-30', '15:00', 'barre-foundation', 'Barre'],
+    ['2027-01-06', '15:00', 'reformer', 'Reformer'],
+    ['2027-01-08', '15:00', 'barre-foundation', 'Barre'],
+    ['2027-01-13', '15:00', 'barre-foundation', 'Barre'],
+    ['2027-01-15', '15:00', 'sling', 'Sling'],
+    ['2027-01-20', '15:00', 'reformer', 'Reformer'],
+    ['2027-01-22', '15:00', 'brick-ghara', 'Brick'],
+    ['2027-01-27', '15:00', 'mat-foundation', 'Mat'],
+    ['2027-01-29', '15:00', 'chakra', 'Chakra']
   ],
 
   sessions: [
@@ -35,8 +74,9 @@ window.GARUDA_SCHEDULE = {
      time: '토 13:30–17:30 · 일 09:00–13:00', place: '광화문센터', price: 2500000, early: 3},
     {prog: 'sling', cls: '주말반', dates: ['2026-12-12','2026-12-13','2026-12-19'],
      time: '토 13:30–17:30 · 일 09:00–13:00', place: '서울역센터', price: 1200000, early: 3},
-    {prog: 'reformer', cls: '주말반', dates: ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-30','2027-01-31'],
-     time: '토 13:30–17:30 · 일 09:00–13:00', place: '서울역센터', price: 2500000, early: 3},
+    /* 1월 주말반: Reformer 주말반(1/9·10·16·17·30·31)을 Barre Foundation 으로 변경 (2026-12-08 결정) */
+    {prog: 'barre-foundation', cls: '주말반', dates: ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-23','2027-01-24'],
+     time: '토 14:00–18:00 · 일 09:00–13:00', place: '서울역센터', price: 2500000, early: 3},
     {prog: 'reformer', cls: '주중반(집중반)', dates: ['2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'],
      time: '09:00–13:00', place: 'Jakarta', price: 2500000, early: 3, note: 'Jakarta 에 위치한 RAIA Pilates Studio 에서 진행됩니다.'},
     {prog: 'barre-foundation', cls: '주중반(집중반)', dates: ['2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'],
@@ -62,6 +102,16 @@ window.GARUDA_SCHEDULE = {
 /* ── 공통 계산 (각 페이지에서 사용) ───────────────────────────── */
 window.GARUDA_SCHED = (function () {
   const D = window.GARUDA_SCHEDULE;
+  /* 원데이 클래스 → 특별 프로그램 형식으로 펼친다 (신청서 /apply/?e=id 와 결제가 그대로 동작) */
+  if (D.oneday && !D._onedayDone) {
+    const B = D.onedayBase || {}, seen = {};
+    D.oneday.forEach(([date, time, prog, name]) => {
+      let id = 'oneday-' + date; if (seen[id]) id += '-' + time.replace(':', ''); seen[id] = 1;
+      D.events.push({ id, kind: 'oneday', title: B.title || 'GARUDA One Day', sub: name, dates: [date], place: B.place,
+        price: B.price, cap: B.cap, mins: B.mins || 50, apply: true, slots: [[time, 'GARUDA ' + name, prog]] });
+    });
+    D._onedayDone = true;
+  }
   const W = '일월화수목금토';
   const day = s => new Date(s + 'T00:00:00');
   const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
@@ -102,5 +152,41 @@ window.GARUDA_SCHED = (function () {
   }
   const upcoming = list => list.filter(x => day(x.dates[x.dates.length - 1]) >= today())
                                 .sort((a, b) => a.dates[0] < b.dates[0] ? -1 : a.dates[0] > b.dates[0] ? 1 : 0);
-  return { D, day, iso, md, wd, datesText, rangeText, price, tierPrice, upcoming, earlyEnd };
+  /* 정원 있는 행사의 신청 인원 {행사id: 인원} — Apps Script 에서 받아 온다.
+     연결 설정(config.js)이 없거나, 빌드용 크롬(미리 그리기)이면 null → 화면은 '정원 N명'만 표시 */
+  let seatsP = null;
+  function seats() {
+    const C = window.GARUDA_CONFIG;
+    if (!C || !C.applyEndpoint || /HeadlessChrome/.test(navigator.userAgent)) return Promise.resolve(null);
+    return seatsP || (seatsP = fetch(C.applyEndpoint + '?action=seats').then(r => r.json()).then(j => j && j.ok ? j.taken : null).catch(() => null));
+  }
+  /* 온라인 결제로 정원 관리가 되는 행사인지 (결제위젯 키가 있어야 승인 직전 정원 확인이 가능) */
+  const online = e => !!(e.apply && e.cap && window.GARUDA_CONFIG && window.GARUDA_CONFIG.applyEndpoint && window.GARUDA_CONFIG.tossClientKey);
+  /* 원데이 클래스 목록 (홈·/academy/ 공통). 각 페이지 CSS 의 .odlist 규칙으로 모양을 잡는다 */
+  const KAKAO = (window.GARUDA_PROGRAMS && window.GARUDA_PROGRAMS.kakao) || 'https://pf.kakao.com/_xexjbUT/chat';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  function onedayHTML(list) {
+    return list.map(e => {
+      const [t, name, pid] = e.slots[0];
+      const go = online(e) ? `<a class="od-b" href="/apply/?e=${esc(e.id)}" data-od="${esc(e.id)}">신청·결제</a>`
+                           : `<a class="od-b" href="${KAKAO}" target="_blank" rel="noopener" data-od="${esc(e.id)}">카톡 신청</a>`;
+      return `<li class="odr"><span class="od-d"><b>${md(e.dates[0])}</b> (${wd(e.dates[0])})<i>${esc(t)}</i></span>` +
+        `<span class="od-n">${pid ? `<a href="/programs/${esc(pid)}/">${esc(name)}</a>` : esc(name)}<small>${e.mins || 50}분 · ${esc(e.place)} · ${(e.price / 10000).toLocaleString('ko-KR')}만원</small></span>` +
+        `<span class="od-s" data-seat="${esc(e.id)}" data-cap="${e.cap || ''}">${e.cap ? `정원 ${e.cap}명` : ''}</span>${go}</li>`;
+    }).join('');
+  }
+  /* 남은 자리 표시: 'data-seat' 칸을 '잔여 N석' / '마감'으로 바꾸고, 마감이면 버튼을 막는다 */
+  function fillSeats(root) {
+    return seats().then(taken => {
+      if (!taken || !root) return;
+      root.querySelectorAll('[data-seat]').forEach(el => {
+        const cap = Number(el.dataset.cap); if (!cap) return;
+        const left = Math.max(0, cap - (taken[el.dataset.seat] || 0));
+        el.textContent = left ? `잔여 ${left}석` : ''; el.classList.toggle('few', left > 0 && left <= 2); el.classList.toggle('full', !left);
+        const b = root.querySelector(`[data-od="${el.dataset.seat}"]`);
+        if (b && !left) { const x = document.createElement('span'); x.className = b.className + ' off'; x.textContent = '마감'; b.replaceWith(x); }
+      });
+    });
+  }
+  return { D, day, iso, md, wd, datesText, rangeText, price, tierPrice, upcoming, earlyEnd, seats, online, onedayHTML, fillSeats };
 })();

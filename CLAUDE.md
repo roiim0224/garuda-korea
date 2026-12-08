@@ -71,8 +71,11 @@
 원본은 `~/Desktop/Garuda-홈페이지/GARUDA-프로그램/GARUDA-교육일정.numbers`.
 - `sessions` — 정규 과정 기수. 실제 교육일 전부(`dates`), 반 구분, 시간, 장소, 기수 가격(`price`, 비면 과정 수강료)
 - `early` — 교육 시작일 N주 전까지 20% 얼리버드. 날짜가 지나면 **자동으로 정상가** 표시
-- `events` — Gateway 체험·James D'Silva 워크숍 같은 특별 프로그램. `tiers`는 기간별 가격
-- 지난 일정은 자동으로 숨는다. 정원·잔여석 데이터는 없다(표시하지 않음)
+- `events` — Gateway 체험 같은 특별 프로그램. `tiers`는 기간별 가격. `cap`(정원)+`apply:true`면 정원 관리 대상
+- `oneday` — 원데이 클래스. 한 줄 `[날짜, 시간, 과정id, 표시이름]`, 공통값은 `onedayBase`. 화면에서는 `events`(kind:'oneday')로 펼쳐진다
+- 지난 일정은 자동으로 숨는다. 정규 과정에는 정원·잔여석 데이터가 없다(표시하지 않음)
+- **정원 있는 행사(원데이·Gateway)만** 잔여석을 표시한다: Apps Script `?action=seats` 가 결제완료+15분 안 신청 인원을 돌려주고,
+  결제 승인 직전 정원 초과면 승인하지 않는다. 금액·정원은 `apps-script/Code.gs` 의 `CAPPED` 와 반드시 같게 유지
 - 읽는 곳: `/academy/` 전체, `/programs/` 과정별 일정, 홈·`/pilates/` 개강 임박, `/barre/` 체험 수업
 
 ### `assets/data/programs.js` — 교육과정 소개

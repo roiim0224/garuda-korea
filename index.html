@@ -90,6 +90,24 @@ header.solid{background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)
 .gwcard .f{padding:16px 20px;border-top:1px solid var(--line-2)}
 .gwcard .f .btn{width:100%}
 .gwcard .f p{font-size:12.5px;color:var(--soft);margin-top:9px;text-align:center}
+/* 원데이 클래스 목록 (schedule.js onedayHTML) */
+.odlist{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.odr{display:grid;grid-template-columns:110px 1fr auto auto;gap:6px 16px;align-items:center;padding:14px clamp(14px,2.5vw,22px);border-bottom:1px solid var(--line-2)}
+.odr:last-child{border-bottom:0}
+.od-d{font:500 13px/1.4 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--soft)}
+.od-d b{font-size:16px;font-weight:600;color:var(--text)}
+.od-d i{display:block;font-style:normal;color:var(--accent-tx);font-weight:600}
+.od-n{font-size:15px;font-weight:600}
+.od-n a{color:inherit;text-decoration:none}.od-n a:hover{text-decoration:underline}
+.od-n small{display:block;font-size:12.5px;font-weight:400;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
+.od-s{font:500 12.5px/1 'IBM Plex Mono',monospace;color:var(--soft);white-space:nowrap}
+.od-s.few{color:var(--accent-tx);font-weight:600}.od-s.full{color:var(--soft)}
+.od-b{display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:11px 14px;border-radius:var(--r);background:var(--accent);color:#fff;font:600 13.5px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.od-b:hover{filter:brightness(.9)}
+.od-b.off{background:var(--line-2);color:var(--soft);cursor:default;filter:none}
+@media(max-width:600px){.odr{grid-template-columns:96px 1fr auto;gap:6px 12px}.od-s{grid-column:2;grid-row:2}.od-b{grid-column:3;grid-row:1/3}}
+.odmore{margin-top:14px;font-size:13.5px}.odmore a{color:var(--accent-tx);font-weight:600}
+.od{border-bottom:1px solid var(--line)}
 .gw .note{margin-top:16px;font-size:13.5px;color:var(--soft)}
 
 /* 창시자 인터뷰 */
@@ -199,6 +217,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
       <p id="gwLead"></p>
     </div>
     <div class="gwgrid rise" id="gwList"></div>
+  </div>
+</section>
+
+<section class="od" id="oneday" hidden>
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">One Day · 원데이 클래스</p>
+      <h2>50분 수업으로<br>GARUDA를 경험해 보세요</h2>
+      <p id="odLead"></p>
+    </div>
+    <ul class="odlist rise" id="odList"></ul>
+    <p class="odmore" id="odMore" hidden><a href="/academy/#oneday">원데이 전체 일정 보기 →</a></p>
   </div>
 </section>
 
@@ -325,9 +355,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 <div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호<br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a> · <a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener" aria-label="가루다 코리아 인스타그램" style="color:rgba(255,255,255,.72);text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@garuda.korea</a></div>
 </footer>
 
+<script src="/assets/data/config.js?v=a6dddecd"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=ad2bd79f"></script>
+<script src="/assets/data/schedule.js?v=3d367ec4"></script>
 <script>
 /* 다가오는 기수 — schedule.js */
 function upcomingCards(filter,n){
@@ -362,15 +393,29 @@ document.getElementById('up-list').innerHTML=upcomingCards(()=>true,3);
 /* ── Gateway 체험 수업: schedule.js 의 Gateway 일정 중 지나지 않은 것 전부. 없으면 영역이 숨는다 ── */
 (function(){
   const X=window.GARUDA_SCHED; if(!X) return;
-  const evs=X.upcoming(X.D.events).filter(e=>/Gateway/.test(e.title)); if(!evs.length) return;
+  const evs=X.upcoming(X.D.events).filter(e=>e.kind!=='oneday'&&/Gateway/.test(e.title)); if(!evs.length) return;
   document.getElementById('gwLead').textContent=evs[0].desc?evs[0].desc[0]:'';
   document.getElementById('gwList').innerHTML=evs.map(e=>{const d=X.day(e.dates[0]);
-    const go=e.payNow?`<a class="btn btn-p" href="${e.payNow}" target="_blank" rel="noopener" data-pay="${e.id}">바로 결제하고 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
+    const go=X.online(e)?`<a class="btn btn-p" href="/apply/?e=${e.id}" data-od="${e.id}">신청하고 결제하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
+      :e.payNow?`<a class="btn btn-p" href="${e.payNow}" target="_blank" rel="noopener" data-pay="${e.id}">바로 결제하고 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
       :`<a class="btn btn-p" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡으로 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`;
     return `<div class="gwcard"><div class="h"><p class="eyebrow">${e.sub}</p>${e.title!=='GARUDA Gateway'?`<em>${e.title.replace('GARUDA ','')}</em>`:''}<b>${d.getMonth()+1}월 ${d.getDate()}일 (${X.wd(e.dates[0])})</b><span>${e.place}</span></div>
       <ol>${e.slots.map(([t,n])=>`<li><span class="t">${t}</span><span>${n}<small>50분 수업</small></span></li>`).join('')}</ol>
-      <div class="f">${go}<p>${e.slots.length}개 수업 모두 참가${e.badge?` · ${e.badge}`:''}</p></div></div>`}).join('');
+      <div class="f">${go}<p>${e.slots.length}개 수업 모두 참가${e.cap?` · <span data-seat="${e.id}" data-cap="${e.cap}">정원 ${e.cap}명</span>`:''}${e.badge?` · ${e.badge}`:''}</p></div></div>`}).join('');
   document.getElementById('gateway').hidden=false;
+  X.fillSeats(document.getElementById('gwList'));
+})();
+
+/* ── 원데이 클래스: 가까운 6개만, 나머지는 /academy/ 에서 ── */
+(function(){
+  const X=window.GARUDA_SCHED; if(!X) return;
+  const all=X.upcoming(X.D.events).filter(e=>e.kind==='oneday'); if(!all.length) return;
+  const B=X.D.onedayBase||{};
+  document.getElementById('odLead').textContent=`${B.place} · 참가비 ${(B.price/10000).toLocaleString('ko-KR')}만원 · 수업마다 정원 ${B.cap}명. 원하는 날짜를 골라 바로 신청하세요.`;
+  const ul=document.getElementById('odList'); ul.innerHTML=X.onedayHTML(all.slice(0,6));
+  document.getElementById('odMore').hidden=all.length<=6;
+  document.getElementById('oneday').hidden=false;
+  X.fillSeats(ul);
 })();
 
 const hdr=document.getElementById('hdr');
