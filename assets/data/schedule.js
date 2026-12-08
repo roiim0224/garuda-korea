@@ -32,10 +32,11 @@ window.GARUDA_SCHEDULE = {
   earlyRate: 0.2,
 
   events: [
+    /* 1/30 Gateway: 룸 2개에서 두 조가 서로 바꿔 진행 (조마다 정원 5명, 총 10명). 신청할 때 조를 고른다 */
     {
-      id: 'gateway-2027-01-30',
+      id: 'gateway-2027-01-30-a',
       title: 'GARUDA Gateway',
-      sub: 'Barre · Reformer 체험',
+      sub: 'A조 · Barre → Reformer',
       dates: ['2027-01-30'],
       place: '서울역센터',
       price: 90000,
@@ -47,7 +48,25 @@ window.GARUDA_SCHEDULE = {
       ],
       desc: [
         '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
-        '각 수업시간은 50분간 진행되며 2가지 수업을 모두 참가하는 일정입니다.'
+        '두 개의 룸에서 조별로 진행합니다. 각 수업은 50분이며, 조마다 정원 5명으로 2가지 수업을 모두 참가합니다.'
+      ]
+    },
+    {
+      id: 'gateway-2027-01-30-b',
+      title: 'GARUDA Gateway',
+      sub: 'B조 · Reformer → Barre',
+      dates: ['2027-01-30'],
+      place: '서울역센터',
+      price: 90000,
+      cap: 5,
+      apply: true,
+      slots: [
+        ['14:00', 'GARUDA Reformer', 'reformer'],
+        ['15:00', 'GARUDA Barre', 'barre-foundation']
+      ],
+      desc: [
+        '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
+        '두 개의 룸에서 조별로 진행합니다. 각 수업은 50분이며, 조마다 정원 5명으로 2가지 수업을 모두 참가합니다.'
       ]
     }
   ],

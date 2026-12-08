@@ -358,7 +358,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 <script src="/assets/data/config.js?v=fea712fd"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=3d367ec4"></script>
+<script src="/assets/data/schedule.js?v=6d34df5d"></script>
 <script>
 /* 다가오는 기수 — schedule.js */
 function upcomingCards(filter,n){
@@ -394,7 +394,7 @@ document.getElementById('up-list').innerHTML=upcomingCards(()=>true,3);
 (function(){
   const X=window.GARUDA_SCHED; if(!X) return;
   const evs=X.upcoming(X.D.events).filter(e=>e.kind!=='oneday'&&/Gateway/.test(e.title)); if(!evs.length) return;
-  document.getElementById('gwLead').textContent=evs[0].desc?evs[0].desc[0]:'';
+  document.getElementById('gwLead').textContent=evs[0].desc?evs[0].desc.join(' '):'';
   document.getElementById('gwList').innerHTML=evs.map(e=>{const d=X.day(e.dates[0]);
     const go=X.online(e)?`<a class="btn btn-p" href="/apply/?e=${e.id}" data-od="${e.id}">신청하고 결제하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
       :e.payNow?`<a class="btn btn-p" href="${e.payNow}" target="_blank" rel="noopener" data-pay="${e.id}">바로 결제하고 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
