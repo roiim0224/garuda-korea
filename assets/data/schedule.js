@@ -12,6 +12,9 @@
      place  : 교육 장소
      price  : 이 기수 교육비(원). 비워 두면 courses.js 의 과정 수강료를 쓴다
      early  : 얼리버드 마감 = 교육 시작일 기준 N주 전. 0 이면 얼리버드 없음
+     earlyUntil : 얼리버드 마감일을 날짜로 직접 지정 'YYYY-MM-DD' (있으면 early 보다 우선)
+     payLink : 이 기수 전용 토스 결제 링크(예약금·사전등록비). 비우면 config.js 의 depositPayLink
+     balance : 이 기수의 잔금 안내 문구. 비우면 config.js 의 balanceNotice
               마감일까지는 20% 할인가, 이후에는 자동으로 정상가 표시
      note   : 추가 안내 (선택)
 
@@ -100,7 +103,10 @@ window.GARUDA_SCHEDULE = {
      time: '토 13:30–17:30 · 일 09:00–13:00', place: '서울역센터', price: 1200000, early: 3},
     /* 1월 주말반: Reformer 주말반(1/9·10·16·17·30·31)을 Barre Foundation 으로 변경 (2026-12-08 결정) */
     {prog: 'barre-foundation', cls: '주말반', dates: ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-23','2027-01-24'],
-     time: '토 14:00–18:00 · 일 09:00–13:00', place: '서울역센터', price: 2500000, early: 3},
+     time: '토 14:00–18:00 · 일 09:00–13:00', place: '광화문센터', price: 2500000, earlyUntil: '2027-01-03',
+     payLink: 'https://buy.tosspayments.com/products/ZmBnLpyPpM',   // 토스 상품 'GARUDA Barre_1월교육 사전등록비' 30만원
+     balance: '사전등록비 30만원을 결제하고, 잔금은 교육 첫날 현장에서 결제합니다.',
+     note: '사전등록비 30만원 · 잔금은 교육 첫날 현장 결제'},
     {prog: 'reformer', cls: '주중반(집중반)', dates: ['2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'],
      time: '09:00–13:00', place: 'Jakarta', price: 2500000, early: 3, note: 'Jakarta 에 위치한 RAIA Pilates Studio 에서 진행됩니다.'},
     {prog: 'barre-foundation', cls: '주중반(집중반)', dates: ['2027-01-18','2027-01-19','2027-01-20','2027-01-21','2027-01-22','2027-01-23'],
@@ -160,6 +166,7 @@ window.GARUDA_SCHED = (function () {
     return consecutive && ds.length > 2 ? `${md(ds[0])}(${wd(ds[0])}) – ${md(ds[ds.length - 1])}(${wd(ds[ds.length - 1])})` : datesText(ds);
   }
   function earlyEnd(x) {
+    if (x.earlyUntil) return day(x.earlyUntil);
     if (!x.early) return null;
     const d = day(x.dates[0]); d.setDate(d.getDate() - x.early * 7); return d;
   }
