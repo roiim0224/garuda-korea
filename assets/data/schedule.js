@@ -20,6 +20,7 @@
               결제 링크가 비어 있는 기간에는 신청서만 받고 결제 링크를 따로 안내한다
      apply  : true 면 홈페이지 신청서(/apply/?e=id)로 신청·결제. 없으면 카카오톡 신청
      payNow : 토스 결제 링크. 있으면 카드에 '결제신청' 버튼 — 신청서 없이 바로 결제(참가자 정보는 토스 상점관리자에서 확인)
+              홈페이지 결제(tossClientKey)가 연결되면 그쪽이 우선. payNote 는 결제 링크로 받을 때만 카드에 보이는 안내
      cap    : 정원(명). 있으면 Apps Script 가 결제 승인 직전에 인원을 세어 넘치면 승인하지 않는다(청구 없음).
               정원 관리 대상은 Apps Script(Code.gs) CAPPED 목록에도 같은 id 앞부분·정원·금액이 있어야 한다
 
@@ -35,6 +36,8 @@ window.GARUDA_SCHEDULE = {
     /* 1/30 Gateway: 룸 2개에서 두 조가 서로 바꿔 진행 (조마다 정원 5명, 총 10명). 신청할 때 조를 고른다 */
     {
       id: 'gateway-2027-01-30-a',
+      payNow: 'https://buy.tosspayments.com/products/CQBoXSIyZU',   // 홈페이지 결제 키 연결 전까지 쓰는 토스 결제 링크(9만원, A·B조 공용)
+      payNote: '결제 후 카카오톡으로 이름과 원하는 조(A조/B조)를 알려 주세요.',
       title: 'GARUDA Gateway',
       sub: 'A조 · Barre → Reformer',
       dates: ['2027-01-30'],
@@ -53,6 +56,8 @@ window.GARUDA_SCHEDULE = {
     },
     {
       id: 'gateway-2027-01-30-b',
+      payNow: 'https://buy.tosspayments.com/products/CQBoXSIyZU',   // 홈페이지 결제 키 연결 전까지 쓰는 토스 결제 링크(9만원, A·B조 공용)
+      payNote: '결제 후 카카오톡으로 이름과 원하는 조(A조/B조)를 알려 주세요.',
       title: 'GARUDA Gateway',
       sub: 'B조 · Reformer → Barre',
       dates: ['2027-01-30'],
@@ -191,10 +196,11 @@ window.GARUDA_SCHED = (function () {
                            : `<a class="od-b" href="${KAKAO}" target="_blank" rel="noopener" data-od="${esc(e.id)}">카톡 신청</a>`;
       return `<li class="odr"><span class="od-d"><b>${md(e.dates[0])}</b> (${wd(e.dates[0])})<i>${esc(t)}</i></span>` +
         `<span class="od-n">${pid ? `<a href="/programs/${esc(pid)}/">${esc(name)}</a>` : esc(name)}<small>${e.mins || 50}분 · ${esc(e.place)} · ${(e.price / 10000).toLocaleString('ko-KR')}만원</small></span>` +
-        `<span class="od-s" data-seat="${esc(e.id)}" data-cap="${e.cap || ''}">${e.cap ? `정원 ${e.cap}명` : ''}</span>${go}</li>`;
+        `<span class="od-s"${online(e) ? ` data-seat="${esc(e.id)}" data-cap="${e.cap || ''}"` : ''}>${e.cap ? `정원 ${e.cap}명` : ''}</span>${go}</li>`;
     }).join('');
   }
-  /* 남은 자리 표시: 'data-seat' 칸을 '잔여 N석' / '마감'으로 바꾸고, 마감이면 버튼을 막는다 */
+  /* 남은 자리 표시: 'data-seat' 칸을 '잔여 N석' / '마감'으로 바꾸고, 마감이면 버튼을 막는다.
+     data-seat 는 홈페이지 결제(online)인 행사에만 붙인다 — 결제 링크·카카오톡 신청은 시트에 안 쌓여 숫자가 맞지 않기 때문 */
   function fillSeats(root) {
     return seats().then(taken => {
       if (!taken || !root) return;
