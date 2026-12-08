@@ -54,6 +54,8 @@ python3 -m http.server 8000
 
 ## 3. GitHub Pages로 배포하기
 
+> 현재 배포 주소는 **`garudakorea.com`** 입니다. 아래 3-1~3-2 는 처음 서브도메인(`garuda.bodynox.com`)으로 설치할 때의 기록입니다.
+
 `bpm.bodynox.com`과 같은 방식입니다. 가루다용 **새 저장소**를 만들고
 다른 서브도메인을 붙입니다. 커스텀 도메인은 저장소마다 따로 지정할 수 있습니다.
 
@@ -85,13 +87,13 @@ bodynox.com DNS 관리 화면에서 `bpm` 레코드 옆에 하나 더 추가합�
 
 저장소 → **Settings → Pages**
 - Source: `main` 브랜치 / `/ (root)`
-- Custom domain: `garuda.bodynox.com` (이미 `CNAME` 파일에 들어 있어 자동 인식됩니다)
+- Custom domain: `garudakorea.com` (이미 `CNAME` 파일에 들어 있어 자동 인식됩니다)
 - DNS 전파 후 **Enforce HTTPS** 체크
 
 ### 서브도메인을 바꾸려면
 
 `CNAME` 파일의 내용 한 줄만 바꾸고, DNS 레코드 이름도 같이 맞추면 됩니다.
-현재 값: `garuda.bodynox.com`
+현재 값: `garudakorea.com` (예전 `garuda.bodynox.com` 에서 변경. 바꿀 때는 `tools/seo.json` 의 `site` 도 같이)
 
 ### 수정 후 다시 올리기
 

@@ -200,8 +200,9 @@ Mat Foundation / Garuda Barre / Garuda Apparatus 세 파운데이션 코스 중
 모든 내부 링크가 `/pilates/` 형태의 **절대 경로**다.
 사이트가 도메인 루트에 있어야 동작한다.
 
-배포 대상은 커스텀 도메인 **`garuda.bodynox.com`** (루트 서비스이므로 절대 경로 정상 동작).
-`CNAME` 파일에 설정되어 있다. 같은 계정에서 `bpm.bodynox.com`이 별도 저장소로 이미 운영 중.
+배포 대상은 커스텀 도메인 **`garudakorea.com`** (루트 서비스이므로 절대 경로 정상 동작).
+`CNAME` 파일과 `tools/seo.json` 의 `site`(canonical·OG·sitemap 주소)에 설정되어 있다. 도메인을 바꾸면 두 곳을 같이 고치고 빌드할 것.
+예전 주소 `garuda.bodynox.com` 은 더 이상 쓰지 않는다(DNS 없음). 같은 계정의 `bpm.bodynox.com` 은 별도 저장소.
 
 `<username>.github.io/<repo>/` 형태로 배포하면 모든 링크가 깨진다.
 그 방식이 필요하면 전부 상대 경로로 바꿀 것.
