@@ -358,7 +358,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 <script src="/assets/data/config.js?v=4468ea93"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=7e8bf263"></script>
+<script src="/assets/data/schedule.js?v=5951cf6a"></script>
 <script>
 /* 다가오는 기수 — schedule.js */
 function upcomingCards(filter,n){
@@ -399,7 +399,7 @@ document.getElementById('up-list').innerHTML=upcomingCards(()=>true,3);
     const go=X.online(e)?`<a class="btn btn-p" href="/apply/?e=${e.id}" data-od="${e.id}">신청하고 결제하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
       :e.payNow?`<a class="btn btn-p" href="${e.payNow}" target="_blank" rel="noopener" data-pay="${e.id}">바로 결제하고 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
       :`<a class="btn btn-p" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡으로 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`;
-    return `<div class="gwcard"><div class="h"><p class="eyebrow">${e.sub}</p>${e.title!=='GARUDA Gateway'?`<em>${e.title.replace('GARUDA ','')}</em>`:''}<b>${d.getMonth()+1}월 ${d.getDate()}일 (${X.wd(e.dates[0])})</b><span>${e.place}</span></div>
+    return `<div class="gwcard"><div class="h">${e.sub?`<p class="eyebrow">${e.sub}</p>`:''}${e.title!=='GARUDA Gateway'?`<em>${e.title.replace('GARUDA ','')}</em>`:''}<b>${d.getMonth()+1}월 ${d.getDate()}일 (${X.wd(e.dates[0])})</b><span>${e.place}</span></div>
       <ol>${e.slots.map(([t,n])=>`<li><span class="t">${t}</span><span>${n}<small>50분 수업</small></span></li>`).join('')}</ol>
       <div class="f">${go}<p>${e.slots.length}개 수업 모두 참가${e.cap?` · <span${X.online(e)?` data-seat="${e.id}" data-cap="${e.cap}"`:''}>정원 ${e.cap}명</span>`:''}${e.badge?` · ${e.badge}`:''}</p>${!X.online(e)&&e.payNow&&e.payNote?`<p>${e.payNote}</p>`:''}</div></div>`}).join('');
   document.getElementById('gateway').hidden=false;

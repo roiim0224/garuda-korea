@@ -34,7 +34,7 @@ const STATUS = { WAIT: '결제대기', PAID: '예약금 결제완료', FAIL: '�
    참가자를 취소 처리하려면 결제상태를 '취소'로 바꾸면 그 자리가 다시 열린다. */
 const CAPPED = [
   { prefix: 'event:oneday-',  cap: 5, price: 50000 },
-  { prefix: 'event:gateway-', cap: 5, price: 90000 }
+  { prefix: 'event:gateway-', cap: 10, price: 90000 }   // 1/30 Gateway: 룸 2개 · 정원 10명 (schedule.js cap 과 같게)
 ];
 const HOLD_MIN = 15;   // 결제창을 연 사람의 자리를 잠시 잡아 두는 시간(분). 지나면 결제완료 인원만 센다
 function cappedRule(progId) { return CAPPED.find(c => String(progId).indexOf(c.prefix) === 0) || null; }
