@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ses h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);padding:16px 18px 0}
 .ses ul{list-style:none}
-.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr auto;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
 .ses li:last-child{border-bottom:0}
 .ses .d{font:500 14px/1.45 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .ses small{display:block;color:var(--soft);font-size:12px;font-family:'IBM Plex Sans KR',sans-serif;font-weight:400}
@@ -174,8 +174,11 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses .pr s{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .ses .pr small{color:var(--accent-tx);font-weight:600}
 .ses .all{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:var(--accent-tx);text-decoration:none;border-top:1px solid var(--line-2)}
+.ses .go{display:inline-block;padding:11px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font:600 13px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.ses .go:hover{filter:brightness(.92)}
+.ses .go.off{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .ses .none{padding:14px 18px;font-size:13.5px;color:var(--soft)}
-@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}}
+@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}.ses .go{grid-column:1/-1;text-align:center;padding:13px}}
 .pre{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:5px 11px}
 .intro h4{font-family:'Gowun Batang',serif;font-size:18px;margin:26px 0 10px}
 .soon{padding:22px;border:1px dashed var(--line);border-radius:var(--r);background:var(--card);color:var(--soft);font-size:14px;max-width:640px}
@@ -250,17 +253,16 @@ footer nav a:hover{color:#fff}
 </style>
 <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=4f598fb5">
 </head>
 <body>
 
-<header><div class="wrap hd">
+<header id="hdr"><div class="wrap hd">
   <a href="/" class="logo">GARUDA <span>ACADEMY</span> KOREA</a>
-  <nav>
-    <a href="/programs/" aria-current="page">교육과정 소개</a>
-    <a href="/academy/">개강 일정</a>
-    <a href="/studios/">공식 스튜디오</a>
-    <a href="https://pf.kakao.com/_xexjbUT/chat" class="js-kakao" target="_blank" rel="noopener">카톡 상담</a>
+  <nav class="gnav" id="gnav" aria-label="주 메뉴">
+    <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/" aria-current="page">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">공식 스튜디오</a><a href="https://pf.kakao.com/_xexjbUT/chat" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
   </nav>
+  <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="메뉴 열기"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
 </div></header>
 
 <section class="top">
@@ -289,10 +291,11 @@ footer nav a:hover{color:#fff}
     <div><dt>총 교육시간</dt><dd>12시간</dd></div>
     <div><dt>수강료</dt><dd>120만원</dd></div>
     <div class="eq"><dt>필요 장비</dt><dd>폼롤러 (가루다 정품 구매 가능)</dd></div>
-  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 1개 기수</h3><ul><li><span class="d">3.20(토) 21(일) 27(토)<small>2027년 · 3일 · 주말반</small></span>
+  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 1개 기수 · 날짜를 골라 신청하세요</h3><ul><li><span class="d">3.20(토) 21(일) 27(토)<small>2027년 · 3일 · 주말반</small></span>
       <span>14:00–18:00<small>서울역센터</small></span>
-      <span class="pr"><s>120만원</s>96만원<small>얼리버드 2.27(토)까지</small></span></li></ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="1p7dJXtilxk" aria-label="Chakra 영상 재생">
+      <span class="pr"><s>120만원</s>96만원<small>얼리버드 2.27(토)까지</small></span>
+      <a class="go" href="/apply/?c=chakra&amp;s=2027-03-20" data-start="2027-03-20">이 일정으로 신청</a></li></ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="1p7dJXtilxk" aria-label="Chakra 영상 재생">
       <img src="https://i.ytimg.com/vi/1p7dJXtilxk/hqdefault.jpg" alt="" loading="lazy">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"></path></svg></span></button></div></section><section class="block" id="b-i"><div class="bh"><span class="n">02</span><h3>과정 소개</h3></div><div class="intro"><p class="lead">Garuda Chakra</p><p>차크라(Chakra) 저희가 새롭게 제작한 Foam roller 은 몸을 열고 늘리며 강화하는 운동 프로그램을 연결하는 핵심 개념입니다. ‘에너지 wheel’이라 불리는 이 도구는 신체적 힘과 정신적 집중을 동시에 자극하며, 참가자가 스스로를 도전하도록 돕습니다.</p><p>창시자 James 선생님은 Garuda 운동법을 바탕으로, 참가자의 수준에 맞춰 동작을 쉽게 또는 고급 난이도로 수행할 수 있도록 체계적으로 설계했습니다. 차크라는 단순한 도구가 아니라, 신체적, 정신적, 영적 균형을 깨우는 ‘발견의 wheel’입니다.</p><p>이 수업을 통해 근육과 근막스트레치는 물론, 전신의 릴렉싱까지 도달할 수 있는 폼놀러 사용의 확장영역으로 지도자의 영역은 확대됩니다.</p></div></section><section class="block" id="b-c"><div class="bh"><span class="n">03</span><h3>커리큘럼</h3></div>
     <div class="curr"><article><span class="gn">01</span><h4>Opening our the Rib Cage and Secondary Respiratory Muscles</h4><ul><li>Breathing</li><li>Rocking Hips</li><li>Scapula circles</li><li>Reaching up and dropping arms</li><li>Elbow circles</li></ul></article><article><span class="gn">02</span><h4>Tilting and Yawning Series</h4><ul><li>Consecutive pelvic tilts</li><li>Knee opens</li><li>Arm circling and sliding leg long</li></ul></article><article><span class="gn">03</span><h4>Simple Balance</h4><ul><li>Single leg balance series</li></ul></article><article><span class="gn">04</span><h4>Abdominal Series</h4><ul><li>9가지 형태의 전체 복부 시리즈</li></ul></article><article><span class="gn">05</span><h4>Arm Series</h4><ul><li>8가지의 시리즈</li></ul></article><article><span class="gn">06</span><h4>Psoas Stretch Series</h4></article><article><span class="gn">07</span><h4>Horizontal Series</h4><ul><li>On Atlas - Axis Series</li><li>On Bra Line Series</li><li>On Sacrum Series</li><li>On Hip Series</li></ul></article><article><span class="gn">08</span><h4>Sitting on Roller Series</h4><ul><li>9가지의 시리즈</li></ul></article><article><span class="gn">09</span><h4>Perpendicular on your Front</h4><ul><li>6가지의 시리즈</li></ul></article><article><span class="gn">10</span><h4>Upper Back Extension Series and Mermaids</h4><ul><li>9가지의 시리즈</li></ul></article><article><span class="gn">11</span><h4>Splits Series</h4></article><article><span class="gn">12</span><h4>Sitting with Roller Behind Series</h4></article></div></section><section class="block" id="b-k"><div class="bh"><span class="n">04</span><h3>교육의 핵심가치</h3></div><div class="vals"><article class="val"><p class="role">필라테스 강사 관점</p><div class="b"><p>차크라(Chakra) 폼롤러는 필라테스 원리에 기반한 운동 프로그램과 연결되는 핵심 도구입니다. ‘에너지 휠’로 불리는 이 도구는 근력 강화, 코어 안정성, 유연성 향상과 정신적 집중을 동시에 자극하며, 참가자가 자신의 몸을 효과적으로 컨트롤하도록 돕습니다.</p><p>제임스 선생님이 체계적으로 설계한 Garuda 운동법을 활용하면, 수련자의 수준에 맞춰 동작을 쉽게 또는 고급 난이도로 지도할 수 있습니다. 이를 통해 필라테스 지도자의 수업 영역과 지도 능력이 크게 확장됩니다.</p></div></article><article class="val"><p class="role">요가 강사 관점</p><div class="b"><p>차크라(Chakra) 폼롤러는 요가의 스트레칭과 호흡, 아사나 수행을 보완하는 혁신적인 도구입니다. 에너지 휠로 불리는 폼롤러는 참가자의 균형감각과 신체 인식을 높이는 동시에, 정신적 집중과 내면적 안정까지 도모합니다.</p><p>Garuda 운동법을 기반으로 제임스 선생님이 설계한 프로그램은 요가 동작의 난이도에 맞춰 조절 가능하며, 지도자는 참가자에게 깊이 있는 근육 이완과 전신 릴렉싱 경험을 제공할 수 있습니다.</p></div></article><article class="val"><p class="role">물리치료사(재활/운동치료) 관점</p><div class="b"><p>차크라(Chakra) 폼롤러는 근막과 근육을 스트레칭하고, 신체 균형과 안정성을 회복하는 데 최적화된 도구입니다. ‘에너지 휠’로서 환자의 신체적 힘과 정신적 집중을 동시에 자극하며, 재활 운동의 기능적 효율을 높입니다.</p><p>Garuda 운동법을 적용하면, 환자의 수준과 상태에 맞춰 운동 난이도를 조절할 수 있어 맞춤형 재활 프로그램 설계가 가능합니다. 이를 통해 물리치료사의 치료 영역과 기능 회복 프로그램이 한층 확장됩니다.</p></div></article></div>
@@ -307,22 +310,29 @@ footer nav a:hover{color:#fff}
   <a href="/academy/" class="btn btn-d">개강 일정</a>
 </div>
 
-<footer><div class="wrap">
-  <nav>
-    <a href="/">홈</a>
-    <a href="/programs/">교육과정 소개</a>
-    <a href="/pilates/">필라테스 스튜디오</a>
-    <a href="/barre/">바레 스튜디오</a>
-    <a href="/academy/">자격과정 일정</a>
-    <a href="/studios/">공식 스튜디오</a>
-  </nav>
-  <span>The Garuda Method는 D'Silva Ltd.의 등록상표입니다.</span>
-</div><div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호 · 전화 <a href="tel:01023644499" style="color:inherit">010-2364-4499</a><br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a> · <a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener" aria-label="가루다 코리아 인스타그램" style="color:rgba(255,255,255,.72);text-decoration:none"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>@garuda.korea</a></div>
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <div><h4>체험 수업</h4>
+        <a href="/experience/#oneday">원데이 클래스</a><a href="/experience/#gateway">Gateway</a><a href="/trial/">단체·상시 체험수업</a></div>
+      <div><h4>지도자과정</h4>
+        <a href="/programs/">전체 과정 소개</a><a href="/academy/">교육 일정·신청</a><a href="/academy/#notes">자격·인증 안내</a><a href="/pilates/">필라테스 스튜디오 도입</a><a href="/barre/">바레 스튜디오 도입</a></div>
+      <div><h4>GARUDA</h4>
+        <a href="/#what">가루다란</a><a href="/#founder">창시자 인터뷰</a><a href="/studios/">공식 스튜디오</a><a href="https://www.thegaruda.net/" rel="noopener">영국 본사 사이트</a></div>
+      <div><h4>문의</h4>
+        <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡 상담</a><a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>Instagram</a><a href="tel:01023644499">전화 010-2364-4499</a></div>
+    </div>
+    <div class="fbot">
+      <span>GARUDA Academy Korea &amp; Asia</span>
+      <span>The Garuda Method는 D'Silva Ltd.의 등록상표입니다.</span>
+    </div>
+  </div>
+<div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호 · 전화 <a href="tel:01023644499" style="color:inherit">010-2364-4499</a><br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a></div>
 </footer>
 
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=5951cf6a"></script>
+<script src="/assets/data/schedule.js?v=8f2cfb50"></script>
 <script>
 (function(){
 const D=window.GARUDA_PROGRAMS, C=window.GARUDA_COURSES||[];
@@ -385,12 +395,14 @@ function factsHTML(p){
 function sesHTML(p){
   const list=SES.filter(x=>x.prog===p.id), f=FACT[p.ref];
   if(!list.length) return `<div class="ses"><h3>개강 일정</h3><p class="none">예정된 기수가 없습니다. 다음 일정은 카카오톡으로 먼저 안내해 드립니다.</p></div>`;
-  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수</h3><ul>${list.map(x=>{
-    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear();
+  const today=new Date(new Date().toDateString());
+  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수 · 날짜를 골라 신청하세요</h3><ul>${list.map(x=>{
+    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear(), on=X.day(x.dates[0])>today;
     return `<li><span class="d">${X.rangeText(x.dates)}<small>${y}년 · ${x.dates.length}일 · ${esc(x.cls)}</small></span>
       <span>${esc(x.time)}<small>${esc(x.place)}</small></span>
-      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span></li>`}).join('')}</ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div>`;
+      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span>
+      ${on?`<a class="go" href="/apply/?c=${encodeURIComponent(p.id)}&s=${x.dates[0]}" data-start="${x.dates[0]}">이 일정으로 신청</a>`:'<span class="go off">진행중</span>'}</li>`}).join('')}</ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div>`;
 }
 function valBody(s){
   const m=s.match(/^([^:：]{2,22})[:：]\s*(.+)$/);
@@ -505,6 +517,8 @@ function afterRender(scroll){
 
 // 영상: 버튼을 눌렀을 때 iframe으로 교체
 $d.addEventListener('click',e=>{
+  const go=e.target.closest('.ses .go[href]');
+  if(go) gaEvent('apply_click',{course:(P[pathId]||{}).name||'',start_date:go.dataset.start,from:'course_page'});
   const v=e.target.closest('[data-yt]');
   if(v){const id=v.dataset.yt;gaEvent('video_play',{course:(P[pathId]||{}).name||'',video_id:id});v.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="과정 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
   const j=e.target.closest('[data-jump]');
@@ -536,5 +550,7 @@ else{
 })();
 </script>
 <script src="/assets/js/track.js?v=aa318820"></script>
+
+<script src="/assets/js/site.js?v=606a96d8" defer=""></script>
 
 </body></html>

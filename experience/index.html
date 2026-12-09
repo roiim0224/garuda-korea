@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/js/analytics.js?v=d6c0b31e"></script>
+<script src="/assets/js/engagement.js?v=94d9ee80" defer></script>
+<title>GARUDA 체험 수업 | 50분 원데이 클래스 · Gateway</title>
+<meta name="description" content="GARUDA 공식 아카데미의 50분 원데이 클래스(5만원)와 Gateway(9만원). 날짜·잔여석을 확인하고 바로 신청하세요.">
+<!--seo:start (tools/build.mjs 가 생성 — 직접 고치지 말 것)-->
+<link rel="canonical" href="https://garudakorea.com/experience/">
+<meta name="google-site-verification" content="7YWf4TvDX4fgVs6OXHKc8jzmiodimNGyegwrAcU-jU0">
+<meta name="naver-site-verification" content="e34ed49f71f3f764f6b1e776197d0b84c9c1a802">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GARUDA Academy Korea">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://garudakorea.com/experience/">
+<meta property="og:title" content="GARUDA 체험 수업 | 50분 원데이 클래스 · Gateway">
+<meta property="og:description" content="GARUDA 공식 아카데미의 50분 원데이 클래스(5만원)와 Gateway(9만원). 날짜·잔여석을 확인하고 바로 신청하세요.">
+<meta property="og:image" content="https://garudakorea.com/assets/img/og/default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--seo:end-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* /experience/ — 인스타 광고가 도착하는 체험 수업 페이지.
+   순서: 후킹(첫 화면) → 일정·결제 → 어떤 수업인지 → 가루다란 → 안내·환불 → 다음 단계(지도자과정) */
+:root{
+  --ink:#32383E;--ink-2:#3D444B;
+  --paper:#F4F5F5;--card:#FFFFFF;--line:#D6D6D6;--line-2:#E6E7E7;
+  --text:#222222;--soft:#62686D;--accent:#EC008C;--accent-tx:#C8007A;--accent-lt:#FF7AC2;
+  --mat:#5C6E67;--app:#4A6072;--aux:#8E4A72;
+  --r:2px;--pad:clamp(18px,5vw,60px);
+}
+/* 다크 섹션: 포인트 글자를 밝은 마젠타로 */
+header,.hero,.founder,.next,footer{--accent-tx:var(--accent-lt)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--paper);color:var(--text);font-family:'IBM Plex Sans KR',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.wrap{max-width:1100px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section{padding:clamp(48px,7vw,84px) 0}
+.sec-head{margin-bottom:clamp(22px,3.5vw,34px);max-width:58ch}
+.sec-head .eyebrow{color:var(--accent-tx);margin-bottom:13px}
+.sec-head h2{font-size:clamp(22px,3.3vw,32px)}
+.sec-head p{margin-top:13px;color:var(--soft);font-size:15px}
+.btn{display:inline-block;padding:15px 25px;border-radius:var(--r);font:600 14.5px/1.2 'IBM Plex Sans KR',sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.18s;text-align:center}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{filter:brightness(.9)}
+.btn-g{border-color:rgba(255,255,255,.42);color:#fff}.btn-g:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-d{border-color:var(--ink);color:var(--ink)}.btn-d:hover{background:var(--ink);color:#fff}
+.cta2{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:520px){.cta2{flex-direction:column}.cta2 .btn{width:100%}}
+
+header{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .3s}
+header.solid{background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Gowun Batang',serif;font-weight:700;font-size:16.5px;letter-spacing:.04em;text-decoration:none;color:#fff}
+.logo span{color:var(--accent-tx)}
+
+/* ① 첫 화면 — 광고와 같은 약속: 50분 · 5만원 · 정원 5명 · 다음 수업 날짜 */
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden;padding:104px 0 clamp(34px,6vh,60px)}
+.hero .bg{position:absolute;inset:0;z-index:0}
+.hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.55}
+.hero .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(50,56,62,.6),rgba(50,56,62,.3) 40%,rgba(50,56,62,.96))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{color:var(--accent-tx);margin-bottom:16px}
+.hero h1{font-size:clamp(27px,5.8vw,54px);color:#fff}
+.hero .sub{margin-top:16px;max-width:42ch;font-size:clamp(15px,1.7vw,17px);font-weight:300;color:rgba(255,255,255,.84)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;list-style:none}
+.facts li{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 13px;font-size:13px;color:#fff;background:rgba(50,56,62,.35)}
+.facts b{font:600 13px/1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--accent-tx);margin-right:5px}
+.nextc{margin-top:22px;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:14px;color:rgba(255,255,255,.82)}
+.nextc .k{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;color:var(--accent-tx)}
+.nextc b{font:600 15px/1.4 'IBM Plex Mono',monospace;color:#fff;font-variant-numeric:tabular-nums}
+
+/* ② 일정·결제 */
+.sched{background:var(--card);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs a{font-size:13.5px;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
+.tabs a:hover{border-color:var(--ink);color:var(--ink)}
+.odlist{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.odr{display:grid;grid-template-columns:110px 1fr auto auto;gap:6px 16px;align-items:center;padding:14px clamp(14px,2.5vw,22px);border-bottom:1px solid var(--line-2)}
+.odr:last-child{border-bottom:0}
+.od-d{font:500 13px/1.4 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--soft)}
+.od-d b{font-size:16px;font-weight:600;color:var(--text)}
+.od-d i{display:block;font-style:normal;color:var(--accent-tx);font-weight:600}
+.od-n{font-size:15px;font-weight:600}
+.od-n a{color:inherit;text-decoration:none}.od-n a:hover{text-decoration:underline}
+.od-n small{display:block;font-size:12.5px;font-weight:400;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
+.od-s{font:500 12.5px/1 'IBM Plex Mono',monospace;color:var(--soft);white-space:nowrap}
+.od-s.few{color:var(--accent-tx);font-weight:600}
+.od-b{display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:11px 14px;border-radius:var(--r);background:var(--accent);color:#fff;font:600 13.5px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.od-b:hover{filter:brightness(.9)}
+.od-b.off{background:var(--line-2);color:var(--soft);cursor:default;filter:none}
+@media(max-width:600px){.odr{grid-template-columns:96px 1fr auto;gap:6px 12px}.od-s{grid-column:2;grid-row:2}.od-b{grid-column:3;grid-row:1/3}}
+.smallnote{margin-top:12px;font-size:13px;color:var(--soft)}
+.smallnote a{color:var(--accent-tx);font-weight:600}
+
+.gwsec{border-bottom:1px solid var(--line);background:var(--paper)}
+.gwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.gwcard{border:1px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.gwcard .h{background:var(--ink);color:#fff;padding:18px 20px}
+.gwcard .h .eyebrow{color:var(--accent-lt);margin-bottom:8px}
+.gwcard .h b{display:block;font:600 19px/1.3 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.gwcard .h span{display:block;font-size:13px;color:rgba(255,255,255,.68);margin-top:5px}
+.gwcard ol{list-style:none;padding:6px 20px;flex:1}
+.gwcard li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.gwcard li:last-child{border-bottom:0}
+.gwcard li .t{font:500 12px/1.7 'IBM Plex Mono',monospace;color:var(--accent-tx)}
+.gwcard li small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.gwcard .f{padding:16px 20px;border-top:1px solid var(--line-2)}
+.gwcard .f .btn{width:100%}
+.gwcard .f p{font-size:12.5px;color:var(--soft);margin-top:9px;text-align:center}
+.gwdesc{font-size:14px;color:var(--soft);display:flex;flex-direction:column;gap:8px;justify-content:center}
+
+/* ③ 어떤 수업인지 */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:.2s}
+.pcard:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 8px 24px -16px rgba(50,56,62,.55)}
+.pcard .ph{aspect-ratio:4/3;background:var(--line-2);overflow:hidden}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pcard h3{font-size:17px}
+.pcard .kr{font-size:12.5px;color:var(--soft);margin-top:2px}
+.pcard p{font-size:13.5px;color:var(--soft);margin-top:10px;flex:1}
+.pcard .go{margin-top:12px;font-size:13px;font-weight:600;color:var(--accent-tx)}
+.pcard .when{margin-top:10px;font:500 12px/1.5 'IBM Plex Mono',monospace;color:var(--text);font-variant-numeric:tabular-nums}
+
+/* ④ 가루다란 + 창시자 영상 */
+.founder{background:var(--ink);color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(26px,4vw,56px);align-items:center}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+.founder .eyebrow{color:var(--accent-tx);margin-bottom:13px}
+.founder h2{color:#fff;font-size:clamp(22px,3.3vw,32px)}
+.founder .lead{margin-top:14px;color:rgba(255,255,255,.76);font-size:15px;max-width:42ch}
+.points{list-style:none;margin-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.points li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:14.5px;color:rgba(255,255,255,.88)}
+.points b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.vbox{position:relative;padding-top:56.25%;background:#000;border-radius:var(--r);overflow:hidden}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.founder .cap{margin-top:10px;font-size:12px;color:rgba(255,255,255,.5)}
+
+/* ⑤ 안내·환불 */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.info div{background:var(--card);padding:22px}
+.info dt{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-tx);margin-bottom:10px}
+.info dd{font-size:14px;line-height:1.7}
+.info dd small{display:block;color:var(--soft);font-size:12.5px;margin-top:4px}
+.faq{margin-top:26px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:17px 30px 17px 2px;font-weight:600;font-size:15px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 20px/1 'IBM Plex Mono',monospace;color:var(--accent-tx)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 2px 18px;font-size:14px;color:var(--soft);max-width:70ch}
+.faq details p a{color:var(--accent-tx);font-weight:600}
+
+/* ⑥ 다음 단계 — 지도자과정 */
+.next{background:var(--ink);color:#fff}
+.next .sec-head h2{color:#fff}.next .sec-head p{color:rgba(255,255,255,.7)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
+.ngrid > div{background:var(--ink);padding:20px 22px}
+.ngrid dt{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-tx);margin-bottom:9px}
+.ngrid dd{font-size:14px;color:rgba(255,255,255,.86)}
+.ugrid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.ugrid a{border:1px solid rgba(255,255,255,.2);border-radius:var(--r);padding:18px 20px;text-decoration:none;display:block;transition:background .18s}
+.ugrid a:hover{background:var(--ink-2)}
+.ugrid h3{font-size:16px;color:#fff}
+.ugrid .kr{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:3px}
+.ugrid .dt{font:500 14.5px/1 'IBM Plex Mono',monospace;color:var(--accent-tx);margin-top:14px;font-variant-numeric:tabular-nums}
+.ugrid .m{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:8px;font-variant-numeric:tabular-nums}
+
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font-size:13px;border-top:1px solid rgba(255,255,255,.12)}
+
+.rise{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.3,1)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rise{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=4f598fb5">
+</head>
+<body>
+
+<header id="hdr"><div class="wrap hd">
+  <a href="/" class="logo">GARUDA <span>ACADEMY</span> KOREA</a>
+  <nav class="gnav" id="gnav" aria-label="주 메뉴">
+    <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">공식 스튜디오</a><a href="https://pf.kakao.com/_xexjbUT/chat" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="메뉴 열기"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div></header>
+
+<section class="hero">
+  <div class="bg"><picture><source media="(max-width:700px)" srcset="/assets/img/hero-barre-m.webp"><img src="/assets/img/hero-barre-1460.webp" srcset="/assets/img/hero-barre-1280.webp 1280w, /assets/img/hero-barre-1460.webp 1460w" sizes="100vw" alt="바를 잡고 동작하는 GARUDA 수업" fetchpriority="high"></picture></div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <p class="eyebrow">GARUDA 체험 수업</p>
+    <h1>필라테스와 다른 50분,<br>GARUDA를 직접 경험해 보세요</h1>
+    <p class="sub">영국 GARUDA Method 공식 아카데미의 마스터가 진행합니다. 날짜를 고르고 바로 신청·결제하면 참가가 확정됩니다.</p>
+    <ul class="facts" id="facts">
+      <li><b>50분</b>원데이 클래스</li>
+      <li><b>5만원</b>참가비</li>
+      <li><b>5명</b>수업당 정원</li>
+      <li>서울역센터</li>
+    </ul>
+    <p class="nextc" id="nextc" hidden><span class="k">NEXT CLASS</span><b id="nextWhen"></b><span id="nextWhat"></span></p>
+    <div class="cta2">
+      <a href="#oneday" class="btn btn-p" id="heroGo">날짜 고르고 신청하기</a>
+      <a href="#what" class="btn btn-g">어떤 수업인지 먼저 보기</a>
+    </div>
+  </div>
+</section>
+
+<section class="gwsec" id="gateway" hidden>
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Special Program · 단 하루</p>
+      <h2>두 가지 수업을 하루에,<br>GARUDA Gateway</h2>
+      <p id="gwLead"></p>
+    </div>
+    <div class="rise" id="gwList"></div>
+  </div>
+</section>
+
+<section class="sched" id="oneday">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">One Day Class · 원데이 클래스</p>
+      <h2>50분 원데이 클래스,<br>원하는 날짜를 고르세요</h2>
+      <p id="odLead">수업마다 정원이 정해져 있고, 남은 자리가 실시간으로 표시됩니다.</p>
+    </div>
+    <div class="tabs rise" id="tabs" hidden></div>
+    <ul class="odlist rise" id="odList"><li class="odr"><span class="od-n">일정을 불러오는 중입니다…</span></li></ul>
+    <p class="smallnote">원하는 날짜가 없거나 여러 명이 함께 오고 싶다면 <a href="/trial/">단체·상시 체험수업</a>으로 날짜를 맞춰 드립니다.</p>
+  </div>
+</section>
+
+
+<section id="programs">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Programs · 어떤 수업인가요</p>
+      <h2>체험할 수 있는 프로그램</h2>
+      <p>원데이 클래스는 날짜마다 프로그램이 다릅니다. 카드를 누르면 프로그램 소개와 사진을 볼 수 있습니다.</p>
+    </div>
+    <div class="pgrid rise" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="founder" id="what">
+  <div class="wrap fgrid">
+    <div class="rise">
+      <p class="eyebrow">What is GARUDA</p>
+      <h2>필라테스가 끝나는 곳에서<br>가루다가 시작합니다</h2>
+      <p class="lead">현대무용가 출신 James D'Silva가 창시한 메소드입니다. 필라테스의 정확성에 요가의 호흡, 펠덴크라이스, 알렉산더 테크닉, 현대무용의 움직임을 더했습니다.</p>
+      <ul class="points">
+        <li><b>흐름이 끊기지 않습니다</b>동작을 하나씩 끊어 하지 않고, 리듬에 맞춰 이어서 움직입니다.</li>
+        <li><b>근력과 유연성을 함께</b>근력·유연성·협응력·지구력을 한 수업 안에서 다룹니다.</li>
+      </ul>
+    </div>
+    <div class="rise">
+      <div class="vbox"><iframe src="https://player.vimeo.com/video/1230613688?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="GARUDA 창시자 인터뷰"></iframe></div>
+      <p class="cap">창시자 James D'Silva 인터뷰 · 2:43 · 한국어 자막</p>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Before you book · 신청 전 확인</p>
+      <h2>장소·결제·환불 안내</h2>
+    </div>
+    <dl class="info rise">
+      <div><dt>Place</dt><dd>바디녹스 서울역센터<small>서울 용산구 한강대로 366, 남산트윈시티 B동 1층 104호 (우리은행 건물 위층) · 주차 2시간 무료, 이후 유료</small></dd></div>
+      <div><dt>Booking</dt><dd>홈페이지에서 신청과 결제를 한 번에<small>결제가 끝나면 참가가 확정되고 확정 메일을 보내드립니다. 정원이 차면 자동으로 마감됩니다.</small></dd></div>
+      <div><dt>Refund</dt><dd>수업 시작 전 환불 요청 시 100% 환불<small>수업 진행 후, 신청 후 무단 결석 시에는 환불되지 않습니다. <a href="/refund/" style="color:inherit">환불 규정 전문</a></small></dd></div>
+    </dl>
+    <div class="faq rise">
+      <details><summary>어떤 수업을 고르면 되나요?</summary>
+        <p>처음이라면 가장 가까운 날짜의 수업을 고르셔도 됩니다. 프로그램별 차이는 위 <a href="#programs">체험할 수 있는 프로그램</a>에서 확인하실 수 있고, 고민되시면 카카오톡으로 물어봐 주세요.</p></details>
+      <details><summary>원데이 클래스와 Gateway는 무엇이 다른가요?</summary>
+        <p>원데이 클래스는 한 가지 프로그램을 50분 동안 경험합니다. Gateway는 하루에 두 가지 프로그램(각 50분)을 연달아 경험하는 특별 프로그램입니다.</p></details>
+      <details><summary>여러 명이 함께 가거나, 다른 날짜에 받고 싶어요.</summary>
+        <p><a href="/trial/">단체·상시 체험수업</a>으로 원하는 날짜와 시간에 맞춰 진행할 수 있습니다. 인원별 가격이 공개되어 있습니다.</p></details>
+      <details><summary>체험 후에 지도자 자격과정으로 이어갈 수 있나요?</summary>
+        <p>네. 선행 조건 없이 원하는 과정부터 수강할 수 있습니다. 아래 <a href="#next">다음 단계</a>에서 과정과 개강 일정을 확인하세요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="next">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Next step · 지도자 자격과정</p>
+      <h2>체험해 보고 마음에 들었다면,<br>지도자 자격과정으로</h2>
+      <p>원데이에서 경험한 프로그램을 직접 가르칠 수 있는 국제 자격과정입니다. 기간과 수강료를 모두 공개합니다.</p>
+    </div>
+    <dl class="ngrid rise">
+      <div><dt>Courses</dt><dd>매트·기구·바·소도구 9개 과정, 3~6일</dd></div>
+      <div><dt>No prerequisite</dt><dd>선행 조건 없이 원하는 과정부터 (Advanced 제외)</dd></div>
+      <div><dt>Certification</dt><dd>인증시험 합격 시 자격증 발급 · 미국 PMA 보수교육 학점 인정</dd></div>
+    </dl>
+    <div class="ugrid rise" id="up-list"></div>
+    <div class="cta2">
+      <a href="/programs/" class="btn btn-p">지도자과정 전체 보기</a>
+      <a href="/academy/" class="btn btn-g">개강 일정·수강료 보기</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <div><h4>체험 수업</h4>
+        <a href="/experience/#oneday">원데이 클래스</a><a href="/experience/#gateway">Gateway</a><a href="/trial/">단체·상시 체험수업</a></div>
+      <div><h4>지도자과정</h4>
+        <a href="/programs/">전체 과정 소개</a><a href="/academy/">교육 일정·신청</a><a href="/academy/#notes">자격·인증 안내</a><a href="/pilates/">필라테스 스튜디오 도입</a><a href="/barre/">바레 스튜디오 도입</a></div>
+      <div><h4>GARUDA</h4>
+        <a href="/#what">가루다란</a><a href="/#founder">창시자 인터뷰</a><a href="/studios/">공식 스튜디오</a><a href="https://www.thegaruda.net/" rel="noopener">영국 본사 사이트</a></div>
+      <div><h4>문의</h4>
+        <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡 상담</a><a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a><a href="tel:01023644499">전화 010-2364-4499</a></div>
+    </div>
+    <div class="fbot">
+      <span>GARUDA Academy Korea &amp; Asia</span>
+      <span>The Garuda Method는 D'Silva Ltd.의 등록상표입니다.</span>
+    </div>
+  </div>
+<div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">주식회사 바디녹스인터내셔널</b> · 대표 임용호 · 사업자등록번호 884-81-01065 · 통신판매업 신고 제2021-서울용산-0111호 · 전화 <a href="tel:01023644499" style="color:inherit">010-2364-4499</a><br>서울시 용산구 한강대로 366, 남산트윈시티 B동 105호 · 이메일 <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">취소·환불 규정</a> · <a href="/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">개인정보처리방침</a> · <a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="color:inherit">카카오톡 채널 문의</a></div>
+</footer>
+
+<div class="sbar" aria-label="빠른 신청">
+  <a class="p" href="#oneday" id="sbarGo">날짜 고르고 신청하기<small id="sbarSub">원데이 50분 · 5만원</small></a>
+  <a class="k" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카톡 문의</a>
+</div>
+
+<script src="/assets/data/config.js?v=4468ea93"></script>
+<script src="/assets/data/courses.js?v=3bf0b90d"></script>
+<script src="/assets/data/programs.js?v=c2f55847"></script>
+<script src="/assets/data/schedule.js?v=8f2cfb50"></script>
+<script>
+(function(){
+  const X=window.GARUDA_SCHED; if(!X) return;
+  const PR=window.GARUDA_PROGRAMS, P=Object.fromEntries(PR.programs.map(p=>[p.id,p]));
+  const CF=Object.fromEntries(window.GARUDA_COURSES.map(c=>[c.id,c]));
+  const B=X.D.onedayBase||{}, won=v=>v.toLocaleString('ko-KR')+'원', man=v=>(v/10000).toLocaleString('ko-KR')+'만원';
+  const md=s=>{const d=X.day(s);return `${d.getMonth()+1}.${d.getDate()}(${X.wd(s)})`};
+  const $=id=>document.getElementById(id);
+
+  /* 원데이 일정 — 전부 보여 준다 (광고로 온 사람은 날짜부터 고른다) */
+  const od=X.upcoming(X.D.events).filter(e=>e.kind==='oneday');
+  if(B.price){ $('facts').innerHTML=`<li><b>${B.mins||50}분</b>원데이 클래스</li><li><b>${man(B.price)}</b>참가비</li><li><b>${B.cap}명</b>수업당 정원</li><li>${B.place}</li>`;
+    $('sbarSub').textContent=`원데이 ${B.mins||50}분 · ${man(B.price)}`; }
+  if(od.length){
+    $('odList').innerHTML=X.onedayHTML(od); X.fillSeats($('odList'));
+    $('odLead').textContent=`${B.place} · 참가비 ${man(B.price)} · 수업마다 정원 ${B.cap}명. 남은 자리는 실시간으로 표시되며, 정원이 차면 자동으로 마감됩니다.`;
+    const n=od[0], p=P[n.slots&&n.slots[0]&&n.slots[0][2]]||null;
+    $('nextWhen').textContent=`${md(n.dates[0])} ${(n.slots&&n.slots[0]&&n.slots[0][0])||''}`.trim();
+    $('nextWhat').textContent=(n.slots&&n.slots[0]&&n.slots[0][1])||n.title;
+    $('nextc').hidden=false;
+  } else {
+    $('odList').innerHTML=`<li class="odr"><span class="od-n">지금 열린 원데이 일정이 없습니다.<small>다음 일정은 카카오톡 채널로 먼저 안내해 드립니다.</small></span></li>`;
+  }
+
+  /* Gateway */
+  const gw=X.upcoming(X.D.events).filter(e=>e.kind!=='oneday'&&/Gateway/.test(e.title));
+  if(gw.length){
+    $('gwLead').textContent=gw[0].desc?gw[0].desc[0]:'';
+    $('gwList').innerHTML=gw.map(X.gatewayHTML).join('<div style="height:14px"></div>');
+    $('gateway').hidden=false; X.fillSeats($('gwList'));
+    $('tabs').innerHTML=`<a href="#oneday">원데이 클래스 · ${man(B.price||0)}</a><a href="#gateway">Gateway · ${man(gw[0].price)}</a><a href="/trial/">단체·상시 체험</a>`; $('tabs').hidden=false;
+  }
+
+  /* 체험할 수 있는 프로그램 — 원데이·Gateway 일정에 들어 있는 프로그램만, 다음 날짜와 함께 */
+  const when={};
+  X.upcoming(X.D.events).forEach(e=>(e.slots||[]).forEach(s=>{const id=s[2]; if(id&&!when[id]) when[id]=e.dates[0];}));
+  const ids=Object.keys(when).filter(id=>P[id]);
+  const line=p=>{const t=(p.intro||[]).find(x=>x.length>=30)||p.lead||''; return t.length>78?t.slice(0,76)+'…':t;};
+  $('pgrid').innerHTML=ids.map(id=>{const p=P[id];
+    return `<a class="pcard" href="/programs/${id}/"><div class="ph"><img src="/assets/img/programs/${id}/1.webp" alt="${p.name} 수업 사진" loading="lazy"></div>
+      <div class="b"><h3>${p.name}</h3><p class="kr">${p.kr}</p><p>${line(p)}</p><span class="when">다음 체험 ${md(when[id])}</span><span class="go">프로그램 소개 보기 →</span></div></a>`}).join('');
+  if(!ids.length) $('programs').hidden=true;
+
+  /* 다가오는 지도자과정 3개 */
+  const T0=new Date();T0.setHours(0,0,0,0); const seen=new Set();
+  $('up-list').innerHTML=X.upcoming(X.D.sessions).filter(x=>X.day(x.dates[0])>T0&&!seen.has(x.prog)&&seen.add(x.prog)).slice(0,3).map(x=>{
+    const p=P[x.prog], c=CF[p&&p.ref], pr=X.price(x,c&&c.c);
+    return `<a href="/programs/${x.prog}/"><h3>${p.name}</h3><p class="kr">${p.kr} · ${x.cls}</p><p class="dt">${X.rangeText(x.dates)}</p>
+      <p class="m">${x.dates.length}일 · ${x.place}${pr.regular?` · ${pr.until?`얼리버드 ${man(pr.now)}`:man(pr.now)}`:''}</p></a>`}).join('');
+})();
+
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr&&hdr.classList.toggle('solid',scrollY>window.innerHeight*.6),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+<script src="/assets/js/track.js?v=aa318820"></script>
+<script src="/assets/js/site.js?v=606a96d8" defer></script>
+</body>
+</html>
