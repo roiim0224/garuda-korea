@@ -36,17 +36,16 @@ window.GARUDA_SCHEDULE = {
   earlyRate: 0.2,
 
   events: [
-    /* 1/30 Gateway: 룸 2개에서 두 조가 서로 바꿔 진행 (조마다 정원 5명, 총 10명). 신청할 때 조를 고른다 */
+    /* 1/30 Gateway: 카드 한 장, 정원 10명. 룸 2개에서 조를 나눠 진행하고 조(수업 순서)는 현장에서 배정 (2026-12-09 결정)
+       정원을 바꾸면 apps-script/Code.gs 의 CAPPED 도 같이 바꾸고 새 버전으로 배포할 것 */
     {
-      id: 'gateway-2027-01-30-a',
-      payNow: 'https://buy.tosspayments.com/products/CQBoXSIyZU',   // 홈페이지 결제 키 연결 전까지 쓰는 토스 결제 링크(9만원, A·B조 공용)
-      payNote: '결제 후 카카오톡으로 이름과 원하는 조(A조/B조)를 알려 주세요.',
+      id: 'gateway-2027-01-30',
       title: 'GARUDA Gateway',
-      sub: 'A조 · Barre → Reformer',
+      sub: 'Barre · Reformer · 정원 10명',
       dates: ['2027-01-30'],
       place: '서울역센터',
       price: 90000,
-      cap: 5,
+      cap: 10,
       apply: true,
       slots: [
         ['14:00', 'GARUDA Barre', 'barre-foundation'],
@@ -54,27 +53,7 @@ window.GARUDA_SCHEDULE = {
       ],
       desc: [
         '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
-        '두 개의 룸에서 조별로 진행합니다. 각 수업은 50분이며, 조마다 정원 5명으로 2가지 수업을 모두 참가합니다.'
-      ]
-    },
-    {
-      id: 'gateway-2027-01-30-b',
-      payNow: 'https://buy.tosspayments.com/products/CQBoXSIyZU',   // 홈페이지 결제 키 연결 전까지 쓰는 토스 결제 링크(9만원, A·B조 공용)
-      payNote: '결제 후 카카오톡으로 이름과 원하는 조(A조/B조)를 알려 주세요.',
-      title: 'GARUDA Gateway',
-      sub: 'B조 · Reformer → Barre',
-      dates: ['2027-01-30'],
-      place: '서울역센터',
-      price: 90000,
-      cap: 5,
-      apply: true,
-      slots: [
-        ['14:00', 'GARUDA Reformer', 'reformer'],
-        ['15:00', 'GARUDA Barre', 'barre-foundation']
-      ],
-      desc: [
-        '이 프로그램은 GARUDA 정규과정 전에 GARUDA 움직임원리와 특징을 경험하고 자신들만의 도입방향을 설계할 수 있는 시간입니다.',
-        '두 개의 룸에서 조별로 진행합니다. 각 수업은 50분이며, 조마다 정원 5명으로 2가지 수업을 모두 참가합니다.'
+        '두 개의 룸에서 조를 나눠 진행하며, 수업 순서(Barre·Reformer)는 현장에서 배정합니다. 각 수업은 50분이며, 모든 참가자가 2가지 수업을 모두 참가합니다.'
       ]
     }
   ],
@@ -103,7 +82,7 @@ window.GARUDA_SCHEDULE = {
      time: '토 13:30–17:30 · 일 09:00–13:00', place: '서울역센터', price: 1200000, early: 3},
     /* 1월 주말반: Reformer 주말반(1/9·10·16·17·30·31)을 Barre Foundation 으로 변경 (2026-12-08 결정) */
     {prog: 'barre-foundation', cls: '주말반', dates: ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-23','2027-01-24'],
-     time: '토 14:00–18:00 · 일 09:00–13:00', place: '광화문센터', price: 2500000, earlyUntil: '2027-01-03',
+     time: '토 14:00–18:00 · 일 09:00–13:00', place: '서울역센터', price: 2500000, earlyUntil: '2027-01-03',
      payLink: 'https://buy.tosspayments.com/products/ZmBnLpyPpM',   // 토스 상품 'GARUDA Barre_1월교육 사전등록비' 30만원
      balance: '사전등록비 30만원을 결제하고, 잔금은 교육 첫날 현장에서 결제합니다.',
      note: '사전등록비 30만원 · 잔금은 교육 첫날 현장 결제'},
