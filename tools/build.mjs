@@ -175,7 +175,7 @@ for (const p of PG.programs) {
    파일이 바뀌면 주소가 바뀌어 방문자 브라우저가 옛 파일(최대 10분 저장)을 쓰지 않는다 */
 const crypto = await import('node:crypto');
 const ver = {};
-for (const dir of ['assets/data', 'assets/js']) for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')))
+for (const dir of ['assets/data', 'assets/js', 'assets/css']) for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(f => /\.(js|css)$/.test(f)))
   ver['/' + dir + '/' + f] = crypto.createHash('md5').update(read(dir + '/' + f)).digest('hex').slice(0, 8);
 const htmlFiles = [];
 (function walk(d) { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
@@ -186,7 +186,7 @@ const htmlFiles = [];
 let bumped = 0;
 for (const f of htmlFiles) {
   const src = read(f);
-  const out = src.replace(/src="(\/assets\/(?:data|js)\/[\w.-]+\.js)(?:\?v=[\w]+)?"/g, (m, u) => ver[u] ? `src="${u}?v=${ver[u]}"` : m);
+  const out = src.replace(/(src|href)="(\/assets\/(?:data|js|css)\/[\w.-]+\.(?:js|css))(?:\?v=[\w]+)?"/g, (m, k, u) => ver[u] ? `${k}="${u}?v=${ver[u]}"` : m);
   if (out !== src) { write(f, out); bumped++; }
 }
 console.log(`✓ 파일 버전 표시 갱신 (${bumped}개 페이지)`);

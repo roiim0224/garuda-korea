@@ -135,11 +135,15 @@ footer a{color:inherit;text-decoration:none}
 </style>
 <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=15c9cd15">
 </head>
 <body>
-<header><div class="wrap hd">
+<header id="hdr"><div class="wrap hd">
   <a href="/" class="logo">GARUDA <span>ACADEMY</span> KOREA</a>
-  <nav><a href="/programs/">교육과정 소개</a><a href="/academy/">교육 일정</a><a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카톡 문의</a></nav>
+  <nav class="gnav" id="gnav" aria-label="주 메뉴">
+    <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">공식 스튜디오</a><a href="https://pf.kakao.com/_xexjbUT/chat" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
+  </nav>
+  <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="메뉴 열기"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>
 <main><div class="wrap"><div class="res" id="res"><div class="ic wait">…</div><h1>결제를 확인하고 있습니다</h1><p>창을 닫지 말고 잠시만 기다려 주세요.</p></div></div></main>
 <script src="/assets/data/config.js?v=4468ea93"></script>
@@ -174,5 +178,6 @@ async function post(d){const r=await fetch(window.GARUDA_CONFIG.applyEndpoint,{m
   }catch(e){ fail('네트워크 오류로 결제 확인이 지연되고 있습니다.'); }
 })();
 </script>
+<script src="/assets/js/site.js?v=606a96d8" defer></script>
 </body>
 </html>

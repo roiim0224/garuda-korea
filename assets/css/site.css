@@ -1,0 +1,53 @@
+/* ============================================================
+   모든 페이지 공통 — 상단 메뉴 · 모바일 메뉴 · 하단 고정 버튼 · 푸터 메뉴
+   각 페이지 <style> 뒤에 불러온다 (페이지 규칙보다 우선).
+   메뉴 구성을 바꾸려면 tools/site-shell.py 를 고치고 다시 실행할 것.
+   ============================================================ */
+
+/* 상단 메뉴 */
+.hd .gnav{display:flex;align-items:center;gap:clamp(14px,1.8vw,22px);font-size:13.5px}
+.hd .gnav a{color:#fff;text-decoration:none;opacity:.78;white-space:nowrap}
+.hd .gnav a:hover{opacity:1}
+.hd .gnav a[aria-current="page"]{opacity:1;box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:3px}
+.hd .gnav .gcta{opacity:1;background:var(--accent);padding:9px 14px;border-radius:2px;font-weight:600;box-shadow:none}
+.hd .gnav .gcta:hover{filter:brightness(.92)}
+.menu-btn{display:none;align-items:center;justify-content:center;width:42px;height:42px;margin-right:-10px;background:none;border:0;color:#fff;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x{display:none}
+header.menu-open{background:var(--ink)!important}
+header.menu-open .menu-btn .x{display:block}
+header.menu-open .menu-btn .b{display:none}
+
+@media(max-width:860px){
+  .menu-btn{display:inline-flex}
+  .hd .gnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--ink);padding:4px clamp(18px,5vw,60px) 20px;border-bottom:1px solid rgba(255,255,255,.12);
+    max-height:calc(100svh - 60px);overflow:auto;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+  header.menu-open .gnav{display:flex}
+  .hd .gnav a{padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px;opacity:.92}
+  .hd .gnav a[aria-current="page"]{box-shadow:none;color:var(--accent-lt)}
+  .hd .gnav .gcta{margin-top:16px;padding:15px;text-align:center;border-bottom:0}
+}
+
+/* 하단 고정 버튼 (모바일) — 페이지가 <div class="sbar"> 를 두면 site.js 가 스크롤에 맞춰 보여 준다 */
+.sbar{display:none}
+@media(max-width:860px){
+  .sbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;gap:8px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(50,56,62,.97);
+    border-top:1px solid rgba(255,255,255,.14);transform:translateY(110%);transition:transform .25s ease}
+  .sbar.show{transform:none}
+  .sbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;border-radius:2px;
+    text-decoration:none;font:600 15px/1.2 'IBM Plex Sans KR',sans-serif;text-align:center}
+  .sbar .p{flex:1;background:var(--accent);color:#fff}
+  .sbar .p small{display:block;font:500 11.5px/1.3 'IBM Plex Mono',monospace;opacity:.88;margin-top:3px;font-variant-numeric:tabular-nums}
+  .sbar .k{flex:0 0 86px;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:13.5px}
+  body.has-sbar footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){.sbar{transition:none}}
+
+/* 푸터 메뉴 */
+footer .fnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .fnav h4{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-lt);margin-bottom:12px}
+footer .fnav a{display:block;text-decoration:none;color:rgba(255,255,255,.62);font-size:13px;padding:4px 0}
+footer .fnav a:hover{color:#fff}
+footer .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;font-size:12px;color:rgba(255,255,255,.4)}
