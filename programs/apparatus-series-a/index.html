@@ -167,7 +167,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ses h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);padding:16px 18px 0}
 .ses ul{list-style:none}
-.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr auto;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
 .ses li:last-child{border-bottom:0}
 .ses .d{font:500 14px/1.45 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .ses small{display:block;color:var(--soft);font-size:12px;font-family:'IBM Plex Sans KR',sans-serif;font-weight:400}
@@ -175,8 +175,11 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses .pr s{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .ses .pr small{color:var(--accent-tx);font-weight:600}
 .ses .all{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:var(--accent-tx);text-decoration:none;border-top:1px solid var(--line-2)}
+.ses .go{display:inline-block;padding:11px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font:600 13px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.ses .go:hover{filter:brightness(.92)}
+.ses .go.off{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .ses .none{padding:14px 18px;font-size:13.5px;color:var(--soft)}
-@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}}
+@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}.ses .go{grid-column:1/-1;text-align:center;padding:13px}}
 .pre{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:5px 11px}
 .intro h4{font-family:'Gowun Batang',serif;font-size:18px;margin:26px 0 10px}
 .soon{padding:22px;border:1px dashed var(--line);border-radius:var(--r);background:var(--card);color:var(--soft);font-size:14px;max-width:640px}
@@ -378,12 +381,14 @@ function factsHTML(p){
 function sesHTML(p){
   const list=SES.filter(x=>x.prog===p.id), f=FACT[p.ref];
   if(!list.length) return `<div class="ses"><h3>개강 일정</h3><p class="none">예정된 기수가 없습니다. 다음 일정은 카카오톡으로 먼저 안내해 드립니다.</p></div>`;
-  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수</h3><ul>${list.map(x=>{
-    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear();
+  const today=new Date(new Date().toDateString());
+  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수 · 날짜를 골라 신청하세요</h3><ul>${list.map(x=>{
+    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear(), on=X.day(x.dates[0])>today;
     return `<li><span class="d">${X.rangeText(x.dates)}<small>${y}년 · ${x.dates.length}일 · ${esc(x.cls)}</small></span>
       <span>${esc(x.time)}<small>${esc(x.place)}</small></span>
-      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span></li>`}).join('')}</ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div>`;
+      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span>
+      ${on?`<a class="go" href="/apply/?c=${encodeURIComponent(p.id)}&s=${x.dates[0]}" data-start="${x.dates[0]}">이 일정으로 신청</a>`:'<span class="go off">진행중</span>'}</li>`}).join('')}</ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div>`;
 }
 function valBody(s){
   const m=s.match(/^([^:：]{2,22})[:：]\s*(.+)$/);
@@ -498,6 +503,8 @@ function afterRender(scroll){
 
 // 영상: 버튼을 눌렀을 때 iframe으로 교체
 $d.addEventListener('click',e=>{
+  const go=e.target.closest('.ses .go[href]');
+  if(go) gaEvent('apply_click',{course:(P[pathId]||{}).name||'',start_date:go.dataset.start,from:'course_page'});
   const v=e.target.closest('[data-yt]');
   if(v){const id=v.dataset.yt;gaEvent('video_play',{course:(P[pathId]||{}).name||'',video_id:id});v.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="과정 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
   const j=e.target.closest('[data-jump]');

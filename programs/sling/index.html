@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ses h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);padding:16px 18px 0}
 .ses ul{list-style:none}
-.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr auto;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
 .ses li:last-child{border-bottom:0}
 .ses .d{font:500 14px/1.45 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .ses small{display:block;color:var(--soft);font-size:12px;font-family:'IBM Plex Sans KR',sans-serif;font-weight:400}
@@ -174,8 +174,11 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses .pr s{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .ses .pr small{color:var(--accent-tx);font-weight:600}
 .ses .all{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:var(--accent-tx);text-decoration:none;border-top:1px solid var(--line-2)}
+.ses .go{display:inline-block;padding:11px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font:600 13px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.ses .go:hover{filter:brightness(.92)}
+.ses .go.off{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .ses .none{padding:14px 18px;font-size:13.5px;color:var(--soft)}
-@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}}
+@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}.ses .go{grid-column:1/-1;text-align:center;padding:13px}}
 .pre{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:5px 11px}
 .intro h4{font-family:'Gowun Batang',serif;font-size:18px;margin:26px 0 10px}
 .soon{padding:22px;border:1px dashed var(--line);border-radius:var(--r);background:var(--card);color:var(--soft);font-size:14px;max-width:640px}
@@ -288,12 +291,14 @@ footer nav a:hover{color:#fff}
     <div><dt>총 교육시간</dt><dd>12시간</dd></div>
     <div><dt>수강료</dt><dd>120만원</dd></div>
     <div class="eq"><dt>필요 장비</dt><dd>슬링 벨트 (가루다 정품 구매 가능)</dd></div>
-  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 2개 기수</h3><ul><li><span class="d">12.12(토) 13(일) 19(토)<small>2026년 · 3일 · 주말반</small></span>
+  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 2개 기수 · 날짜를 골라 신청하세요</h3><ul><li><span class="d">12.12(토) 13(일) 19(토)<small>2026년 · 3일 · 주말반</small></span>
       <span>토 13:30–17:30 · 일 09:00–13:00<small>서울역센터</small></span>
-      <span class="pr">120만원</span></li><li><span class="d">2.27(토) – 3.1(월)<small>2027년 · 3일 · 토·일·월</small></span>
+      <span class="pr">120만원</span>
+      <a class="go" href="/apply/?c=sling&amp;s=2026-12-12" data-start="2026-12-12">이 일정으로 신청</a></li><li><span class="d">2.27(토) – 3.1(월)<small>2027년 · 3일 · 토·일·월</small></span>
       <span>09:00–13:00<small>서울역센터</small></span>
-      <span class="pr"><s>120만원</s>96만원<small>얼리버드 2.6(토)까지</small></span></li></ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="D3cWYuxknHM" aria-label="Sling (Tara) 영상 재생">
+      <span class="pr"><s>120만원</s>96만원<small>얼리버드 2.6(토)까지</small></span>
+      <a class="go" href="/apply/?c=sling&amp;s=2027-02-27" data-start="2027-02-27">이 일정으로 신청</a></li></ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="D3cWYuxknHM" aria-label="Sling (Tara) 영상 재생">
       <img src="https://i.ytimg.com/vi/D3cWYuxknHM/hqdefault.jpg" alt="" loading="lazy">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"></path></svg></span></button></div></section><section class="block" id="b-i"><div class="bh"><span class="n">02</span><h3>과정 소개</h3></div><div class="intro"><p class="lead">Garuda Sling(Tara)</p><p>Tara는 가루다의 가장 빛나는 별입니다.</p><p>이 프로그램은 단순한 근력 강화 훈련을 넘어, 몸의 안정성과 균형을 길러주며 참가자에게 새로운 도전을 선사합니다.</p><p>GARUDA Apparatus에 속해있는 한 장르로서 타라는 다채로운 방식으로 변형·응용할 수 있어 무궁무진한 가능성을 지니고 있습니다.</p><p>Tara-Sling Belt는 우리를 지지하고 끌어주며, 주변 공간과의 교감을 통해 관절에 무리가 가지 않도록 움직임에 범위를 최상으로 이끌어냅니다. 이를 통해 우리는 자신이 가진 불안정성을 인식하고, 고유수용 감각과 신경가소성을 확장하여 더 강하고 자유로운 몸으로 나아가게 됩니다.</p><p>Tara (Sling)는 단순한 도구가 아닌, 혁신적이고 도전적인 경험을 선물하는 동반자입니다.</p><p>그래서 타라는 우리의 가장 빛나는 별이라 불립니다</p></div></section><section class="block" id="b-c"><div class="bh"><span class="n">03</span><h3>커리큘럼</h3></div>
     <div class="curr"><article><span class="gn">01</span><h4>Belt around waist</h4><ul><li>Arch and Curl Series</li><li>Side Bend</li><li>Hip Circles</li></ul></article><article><span class="gn">02</span><h4>Small Marching</h4><ul><li>Marching float leg</li><li>Sprint Run</li></ul></article><article><span class="gn">03</span><h4>Hands on Stool or Box &amp; Knee on the Floor</h4><ul><li>Child’s pose, plank, forward extension</li><li>Elbow plank Series</li><li>Hip Circle</li></ul></article><article><span class="gn">04</span><h4>Cat Prep with Twist</h4><ul><li>Downward dog, Plank</li></ul></article><article><span class="gn">05</span><h4>Downward Dog Sereis</h4><ul><li>Moving into upward</li><li>Small Push ups</li><li>Undulation</li><li>Hip Circles</li><li>Kneeling One Foot</li><li>Bend Knee and Elbow Series</li></ul></article><article><span class="gn">06</span><h4>Leg Forward and Curl Stretch</h4><ul><li>Forward and Back</li><li>Tai-Chi Stretch</li></ul></article><article><span class="gn">07</span><h4>Porte De Bras</h4><ul><li>Single Arm Both Directions</li><li>Double Arms Both Directions</li><li>Kneeling Stretch</li></ul></article><article><span class="gn">08</span><h4>Pigeon on Mat</h4><ul><li>Plain</li><li>Sideways moving through leg</li></ul></article><article><span class="gn">09</span><h4>Leg Circle</h4></article><article><span class="gn">10</span><h4>Dolphin presses with hands on mat Series</h4></article><article><span class="gn">11</span><h4>Belt Series - sitting on Box</h4><ul><li>Lay Back</li></ul></article><article><span class="gn">12</span><h4>Hand Behind head Series</h4></article><article><span class="gn">13</span><h4>Lying sideways - Side Mermaids</h4><ul><li>Side mermaid and twist</li></ul></article><article><span class="gn">14</span><h4>Belt under sit bones</h4><ul><li>Rocking side to side</li><li>Pelvic tilt</li><li>Circle and Reverse</li><li>Wave Sereis</li><li>Around Back Line Series</li><li>Semi circle Porte de corp</li></ul></article><article><span class="gn">15</span><h4>Belt on side and Rib</h4><ul><li>Rib Isolation</li><li>Small side way</li></ul></article><article><span class="gn">16</span><h4>Knelling down sideways</h4><ul><li>side stretch with twist series</li></ul></article><article><span class="gn">17</span><h4>Squatting Series</h4><ul><li>Sit deep</li><li>Small circles feet</li><li>Small waves</li><li>Rise on balls of feet, grand plie combo</li></ul></article><article><span class="gn">18</span><h4>Kneeling Down Series</h4></article><article><span class="gn">19</span><h4>Sitting down on mat series</h4></article><article><span class="gn">20</span><h4>Arch and Wheel Series</h4><ul><li>Squat curve</li><li>Squat into single arm wheel</li></ul></article><article><span class="gn">21</span><h4>Sitting down on mat, Butterly pose</h4></article></div></section><section class="block" id="b-k"><div class="bh"><span class="n">04</span><h3>교육의 핵심가치</h3></div><div class="vals"><article class="val"><p class="role">필라테스 강사 관점</p><div class="b"><p>타라는 필라테스 수업의 새로운 가능성을 여는 혁신적인 도구입니다.</p><p>단순히 근육을 강화하는 것에서 나아가, 관절의 부담을 줄이고 움직임의 흐름을 확장하며 수련자에게 깊은 공간감을 경험하게 합니다.</p><p>타라는 기존 리포머나 기구 수업에 신선한 도전을 더해, 강사에게는 더 다채로운 티칭 포인트를, 회원에게는 새로운 성취감을 선물합니다.</p><p>필라테스 수업을 한 단계 업그레이드하고 싶다면, 타라가 그 해답입니다.</p></div></article><article class="val"><p class="role">물리치료사 관점</p><div class="b"><p>타라는 재활과 기능 회복을 위한 최적의 파트너입니다.</p><p>신체를 안정적으로 지지하면서도 필요한 방향으로 당겨주어, 환자가 안전하게 움직일 수 있는 환경을 제공합니다.</p><p>이를 통해 근육의 불균형을 교정하고, 관절의 부담을 최소화하며, 환자 스스로 자신의 불안정성을 인식하고 개선할 수 있도록 돕습니다.</p><p>타라는 단순한 운동 기구가 아닌, 치료와 회복을 함께하는 혁신적 보조 도구입니다.</p></div></article><article class="val"><p class="role">무용 강사 관점</p><div class="b"><p>타라는 무용수들에게 새로운 표현의 언어를 열어주는 창조적 도구입니다.</p><p>몸을 끌어주고 지지해주며, 더 길고 유연한 라인을 그려낼 수 있도록 이끌어줍니다.</p><p>무용수는 타라를 통해 관절에 무리를 주지 않고도 더욱 자유롭고 도전적인 움직임을 탐구할 수 있습니다.</p><p>무대 위에서의 자신감을 키우고, 몸의 한계를 넘어서는 경험을 가능하게 하는 타라,</p><p>그 자체로 예술적 영감을 불러일으키는 가장 빛나는 별입니다.</p></div></article></div>
@@ -393,12 +398,14 @@ function factsHTML(p){
 function sesHTML(p){
   const list=SES.filter(x=>x.prog===p.id), f=FACT[p.ref];
   if(!list.length) return `<div class="ses"><h3>개강 일정</h3><p class="none">예정된 기수가 없습니다. 다음 일정은 카카오톡으로 먼저 안내해 드립니다.</p></div>`;
-  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수</h3><ul>${list.map(x=>{
-    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear();
+  const today=new Date(new Date().toDateString());
+  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수 · 날짜를 골라 신청하세요</h3><ul>${list.map(x=>{
+    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear(), on=X.day(x.dates[0])>today;
     return `<li><span class="d">${X.rangeText(x.dates)}<small>${y}년 · ${x.dates.length}일 · ${esc(x.cls)}</small></span>
       <span>${esc(x.time)}<small>${esc(x.place)}</small></span>
-      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span></li>`}).join('')}</ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div>`;
+      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span>
+      ${on?`<a class="go" href="/apply/?c=${encodeURIComponent(p.id)}&s=${x.dates[0]}" data-start="${x.dates[0]}">이 일정으로 신청</a>`:'<span class="go off">진행중</span>'}</li>`}).join('')}</ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div>`;
 }
 function valBody(s){
   const m=s.match(/^([^:：]{2,22})[:：]\s*(.+)$/);
@@ -513,6 +520,8 @@ function afterRender(scroll){
 
 // 영상: 버튼을 눌렀을 때 iframe으로 교체
 $d.addEventListener('click',e=>{
+  const go=e.target.closest('.ses .go[href]');
+  if(go) gaEvent('apply_click',{course:(P[pathId]||{}).name||'',start_date:go.dataset.start,from:'course_page'});
   const v=e.target.closest('[data-yt]');
   if(v){const id=v.dataset.yt;gaEvent('video_play',{course:(P[pathId]||{}).name||'',video_id:id});v.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="과정 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
   const j=e.target.closest('[data-jump]');

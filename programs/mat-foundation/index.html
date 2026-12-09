@@ -166,7 +166,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
 .ses h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);padding:16px 18px 0}
 .ses ul{list-style:none}
-.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.ses li{display:grid;grid-template-columns:1.5fr 1.3fr 1fr auto;gap:6px 18px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line-2);font-size:13.5px}
 .ses li:last-child{border-bottom:0}
 .ses .d{font:500 14px/1.45 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .ses small{display:block;color:var(--soft);font-size:12px;font-family:'IBM Plex Sans KR',sans-serif;font-weight:400}
@@ -174,8 +174,11 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .ses .pr s{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .ses .pr small{color:var(--accent-tx);font-weight:600}
 .ses .all{display:block;padding:12px 18px;font-size:13px;font-weight:600;color:var(--accent-tx);text-decoration:none;border-top:1px solid var(--line-2)}
+.ses .go{display:inline-block;padding:11px 14px;background:var(--accent);color:#fff;border-radius:var(--r);font:600 13px/1 'IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap}
+.ses .go:hover{filter:brightness(.92)}
+.ses .go.off{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .ses .none{padding:14px 18px;font-size:13.5px;color:var(--soft)}
-@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}}
+@media(max-width:640px){.ses li{grid-template-columns:1fr auto}.ses li>span:nth-child(2){grid-column:1;grid-row:2}.ses .pr{grid-row:1/3;grid-column:2}.ses .go{grid-column:1/-1;text-align:center;padding:13px}}
 .pre{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:5px 11px}
 .intro h4{font-family:'Gowun Batang',serif;font-size:18px;margin:26px 0 10px}
 .soon{padding:22px;border:1px dashed var(--line);border-radius:var(--r);background:var(--card);color:var(--soft);font-size:14px;max-width:640px}
@@ -288,10 +291,11 @@ footer nav a:hover{color:#fff}
     <div><dt>총 교육시간</dt><dd>24시간</dd></div>
     <div><dt>수강료</dt><dd>250만원</dd></div>
     <div class="eq"><dt>필요 장비</dt><dd>매트 (가루다 정품 구매 가능)</dd></div>
-  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 1개 기수</h3><ul><li><span class="d">2.15(월) – 2.20(토)<small>2027년 · 6일 · 주중반(집중반)</small></span>
+  </dl></div><nav class="jump" aria-label="이 과정 안에서 이동"><a href="#b-v" data-jump="v">영상</a><a href="#b-i" data-jump="i">과정 소개</a><a href="#b-c" data-jump="c">커리큘럼</a><a href="#b-k" data-jump="k">교육의 핵심가치</a><a href="#b-g" data-jump="g">교육 현장</a></nav><div class="ses"><h3>개강 일정 · 1개 기수 · 날짜를 골라 신청하세요</h3><ul><li><span class="d">2.15(월) – 2.20(토)<small>2027년 · 6일 · 주중반(집중반)</small></span>
       <span>09:00–13:00<small>서울역센터</small></span>
-      <span class="pr"><s>250만원</s>200만원<small>얼리버드 1.25(월)까지</small></span></li></ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="zhOhNy32vpI" aria-label="Mat Foundation 영상 재생">
+      <span class="pr"><s>250만원</s>200만원<small>얼리버드 1.25(월)까지</small></span>
+      <a class="go" href="/apply/?c=mat-foundation&amp;s=2027-02-15" data-start="2027-02-15">이 일정으로 신청</a></li></ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div><section class="block" id="b-v"><div class="bh"><span class="n">01</span><h3>영상</h3></div><div class="video"><button type="button" data-yt="zhOhNy32vpI" aria-label="Mat Foundation 영상 재생">
       <img src="https://i.ytimg.com/vi/zhOhNy32vpI/hqdefault.jpg" alt="" loading="lazy">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"></path></svg></span></button></div></section><section class="block" id="b-i"><div class="bh"><span class="n">02</span><h3>과정 소개</h3></div><div class="intro"><p class="lead">Garuda Foundation Matwork</p><p>홀리스틱(Holistic), 오가닉(Organic), 다이내믹(Dynamic) – GARUDA는 우리의 운동 접근 방식을 혁신적으로 변화시키는 하이브리드입니다.</p><p>Garuda Foundation Matwork 는 필라테스를 기반으로 한 시스템으로, 작은 관절과 근육 움직임 단위 (Micro)에서 큰 단위(Macro)의 복합관절과 근육의 점진적인 움직임으로 확장됩니다. 이 과정에서는 먼저 개별 근육과 관절을 분리해 움직임을 시작한 뒤, 그것이 속한 근막(myofascial) 라인으로 확장해 나갑니다.</p><p>이 과정은 가루다의 철학과 해부학을 온전히 이해하는 관문이며, Foundation Matwork 는 우리의 메소드에서 가장 핵심이 되는 기초 과정입니다. 이를 통해 수련자는 더 발전된 Seated &amp; Standing Courses으로 나아갈 수 있습니다.</p></div></section><section class="block" id="b-c"><div class="bh"><span class="n">03</span><h3>커리큘럼</h3></div>
     <div class="curr"><article><span class="gn">01</span><h4>Part 1 - Supine</h4><ul><li>Breathing and Prayer Arms</li><li>Single Arm Reach</li><li>Foot Work</li><li>Leg Opening / Butterfly</li><li>Arm and Leg Reach with Rotation</li><li>Percussive Breath</li><li>Successive Pelvic Tilts</li><li>Pelvic Tilt Series</li><li>Happy Maharaja</li><li>TFL Stretch with Radial Arms</li></ul></article><article><span class="gn">02</span><h4>Part 2 - Abdominals</h4><ul><li>Abdominal Series 1, 2 &amp; 3</li><li>Pelvic Tilt Series 2</li><li>Obliques Series</li><li>Pelvic Tilt Series 3</li></ul></article><article><span class="gn">03</span><h4>Part 3 - Seated</h4><ul><li>Percussive Breath</li><li>Hip Opener</li><li>Twisting</li><li>Foot work</li><li>Clock Series</li><li>Roll Over</li><li>Stretch</li></ul></article><article><span class="gn">04</span><h4>Part 4 - On All Fours &amp; Kneeling</h4><ul><li>Kneeling Series 1 &amp; 2</li><li>Hand and Arm Series</li></ul></article><article><span class="gn">05</span><h4>Part 5 - Side &amp; Upper Back Extension</h4><ul><li>Oblique Roll</li><li>Upper Back Extensions</li><li>Gaining Trust Plank &amp; Downward Dog</li><li>Standing Forward Bend</li></ul></article></div></section><section class="block" id="b-k"><div class="bh"><span class="n">04</span><h3>교육의 핵심가치</h3></div><div class="vals"><article class="val"><p class="role">필라테스 강사</p><p class="q">“한계를 넘어서는 움직임의 확장”</p><div class="b"><p>기존 필라테스의 정교함에 근막(myofascial) 통합이라는 새로운 시각을 더합니다.</p><p><b>차별화된 티칭</b>단순한 근육 강화가 아닌, 전신을 유기적으로 연결하는 동작을 가르칠 수 있습니다.</p><p><b>회원 만족도 향상</b>단조로운 동작에 지루함을 느끼는 회원들에게 더욱 다양하고 역동적인 시퀀스를 제공하여 운동의 재미와 지속성을 높입니다.</p><p><b>전문성 강화</b>동작 지도뿐만 아니라 GARUDA의 깊은 철학을 전달하며, 경쟁 강사들 사이에서 독보적인 전문성을 확보합니다.</p></div></article><article class="val"><p class="role">요가 강사</p><p class="q">“흐름에 힘과 안정성을 더하다”</p><div class="b"><p>요가의 흐름과 유연성에 정교한 근력과 안정성을 더해줍니다.</p><p><b>안전하고 깊이 있는 수련</b>’마이크로 움직임'을 통해 동작의 안정성을 확보하고, 회원들이 더욱 안전하게 수련에 집중하도록 돕습니다.</p><p><b>운동 효과 극대화</b>유연성 위주 수련에 근력 및 지구력 요소를 결합하여 회원들의 신체 기능을 더욱 균형 있게 발전시킵니다.</p><p><b>가치의 확장</b>요가의 철학과 GARUDA의 과학적 접근을 결합하여, 몸과 마음의 연결을 더욱 체계적으로 설명하고 전달합니다.</p></div></article><article class="val"><p class="role">물리치료사</p><p class="q">“재활을 넘어선 기능 회복의 새로운 관점”</p><div class="b"><p>특정 부위 재활을 넘어선 '통합적이고 기능적인 움직임'을 가르칩니다.</p><p><b>근본적인 원인 해결</b>특정 근육이 아닌 근막(myofascial) 라인을 따라 몸 전체를 연결하는 방식으로 재활의 근본 원인을 해결하는 데 도움을 줍니다.</p><p><b>안전한 기능 복귀</b>작은 움직임부터 시작해 점진적으로 확장하는 GARUDA의 시스템은 환자의 상태에 맞는 안전한 재활을 가능하게 합니다.</p><p><b>환자 교육의 도구</b>환자에게 능동적으로 자신의 몸을 관리하고 기능적인 움직임을 되찾는 법을 교육하는 새로운 도구가 됩니다.</p></div></article></div>
@@ -391,12 +395,14 @@ function factsHTML(p){
 function sesHTML(p){
   const list=SES.filter(x=>x.prog===p.id), f=FACT[p.ref];
   if(!list.length) return `<div class="ses"><h3>개강 일정</h3><p class="none">예정된 기수가 없습니다. 다음 일정은 카카오톡으로 먼저 안내해 드립니다.</p></div>`;
-  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수</h3><ul>${list.map(x=>{
-    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear();
+  const today=new Date(new Date().toDateString());
+  return `<div class="ses"><h3>개강 일정 · ${list.length}개 기수 · 날짜를 골라 신청하세요</h3><ul>${list.map(x=>{
+    const pr=X.price(x,f&&f.c), y=X.day(x.dates[0]).getFullYear(), on=X.day(x.dates[0])>today;
     return `<li><span class="d">${X.rangeText(x.dates)}<small>${y}년 · ${x.dates.length}일 · ${esc(x.cls)}</small></span>
       <span>${esc(x.time)}<small>${esc(x.place)}</small></span>
-      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span></li>`}).join('')}</ul>
-    <a class="all" href="/academy/">전체 일정 · 신청하기 →</a></div>`;
+      <span class="pr">${pr.regular?(pr.until?`<s>${won(pr.regular)}</s>${won(pr.now)}<small>얼리버드 ${mdw(pr.until)}까지</small>`:won(pr.now)):'문의'}</span>
+      ${on?`<a class="go" href="/apply/?c=${encodeURIComponent(p.id)}&s=${x.dates[0]}" data-start="${x.dates[0]}">이 일정으로 신청</a>`:'<span class="go off">진행중</span>'}</li>`}).join('')}</ul>
+    <a class="all" href="/academy/">다른 과정 일정까지 한 번에 보기 →</a></div>`;
 }
 function valBody(s){
   const m=s.match(/^([^:：]{2,22})[:：]\s*(.+)$/);
@@ -511,6 +517,8 @@ function afterRender(scroll){
 
 // 영상: 버튼을 눌렀을 때 iframe으로 교체
 $d.addEventListener('click',e=>{
+  const go=e.target.closest('.ses .go[href]');
+  if(go) gaEvent('apply_click',{course:(P[pathId]||{}).name||'',start_date:go.dataset.start,from:'course_page'});
   const v=e.target.closest('[data-yt]');
   if(v){const id=v.dataset.yt;gaEvent('video_play',{course:(P[pathId]||{}).name||'',video_id:id});v.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="과정 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;return}
   const j=e.target.closest('[data-jump]');
