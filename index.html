@@ -187,7 +187,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 </style>
 <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=15c9cd15">
+<link rel="stylesheet" href="/assets/css/site.css?v=4f598fb5">
 </head>
 <body>
 
@@ -236,11 +236,14 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
   <div class="wrap">
     <div class="sec-head rise">
       <p class="eyebrow">Experience · 체험 수업</p>
-      <h2>먼저 50분,<br>직접 경험해 보세요</h2>
+      <h2>지도자과정 전에,<br>먼저 직접 경험해 보세요</h2>
       <p id="odLead">원하는 날짜를 골라 바로 신청·결제할 수 있습니다.</p>
     </div>
-    <ul class="odlist rise" id="odList" hidden></ul>
-    <div class="gwgrid rise" id="gwList" style="margin-top:18px" hidden></div>
+    <div class="rise" id="gwList" style="margin-bottom:34px" hidden></div>
+    <div class="rise" id="odWrap" hidden>
+      <h3 class="subhd">원데이 클래스 <small id="odSub">한 가지 프로그램 · 50분</small></h3>
+      <ul class="odlist" id="odList"></ul>
+    </div>
     <div class="cta2 rise">
       <a href="/experience/" class="btn btn-d">체험 수업 전체 일정 · 안내 보기</a>
     </div>
@@ -361,7 +364,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 <script src="/assets/data/config.js?v=4468ea93"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=5951cf6a"></script>
+<script src="/assets/data/schedule.js?v=8f2cfb50"></script>
 <script>
 /* 다가오는 기수 — schedule.js */
 function upcomingCards(filter,n){
@@ -400,18 +403,12 @@ document.getElementById('up-list').innerHTML=upcomingCards(()=>true,3);
   const md=s=>{const d=X.day(s);return `${d.getMonth()+1}.${d.getDate()}(${X.wd(s)})`};
   const evs=X.upcoming(X.D.events), od=evs.filter(e=>e.kind==='oneday'), gw=evs.filter(e=>e.kind!=='oneday'&&/Gateway/.test(e.title));
   if(!od.length&&!gw.length){ document.getElementById('experience').hidden=true; return; }
-  if(B.price){ document.getElementById('odLead').textContent=`원데이 클래스 ${B.mins||50}분 · ${man(B.price)} · 수업마다 정원 ${B.cap}명 · ${B.place}. 원하는 날짜를 골라 바로 신청·결제하세요.`;
+  if(B.price){ document.getElementById('odLead').textContent=`${gw.length?'단 하루 열리는 특별 프로그램 Gateway와 ':''}${B.mins||50}분 원데이 클래스 중 원하는 수업을 골라 바로 신청·결제하세요. 정원이 차면 자동으로 마감됩니다.`;
     document.getElementById('heroTrial').textContent=`체험 수업 신청 · ${man(B.price)}부터`; document.getElementById('sbarSub').textContent=`원데이 ${B.mins||50}분 · ${man(B.price)}`; }
-  if(od.length){ const ul=document.getElementById('odList'); ul.innerHTML=X.onedayHTML(od.slice(0,4)); ul.hidden=false; X.fillSeats(ul);
+  if(od.length){ const ul=document.getElementById('odList'); ul.innerHTML=X.onedayHTML(od.slice(0,4)); document.getElementById('odWrap').hidden=false; X.fillSeats(ul);
+    if(B.price) document.getElementById('odSub').textContent=`한 가지 프로그램 · ${B.mins||50}분 · ${man(B.price)} · 정원 ${B.cap}명`;
     const n=od[0]; document.getElementById('nextWhen').textContent=`${md(n.dates[0])} ${n.slots[0][0]}`; document.getElementById('nextWhat').textContent=`${n.slots[0][1]} 원데이`; document.getElementById('nextc').hidden=false; }
-  if(gw.length){ const box=document.getElementById('gwList');
-    box.innerHTML=gw.map(e=>{const d=X.day(e.dates[0]);
-      const go=X.online(e)?`<a class="btn btn-p" href="/apply/?e=${e.id}" data-od="${e.id}">신청하고 결제하기 · ${e.price.toLocaleString('ko-KR')}원</a>`
-        :`<a class="btn btn-p" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡으로 신청하기 · ${e.price.toLocaleString('ko-KR')}원</a>`;
-      return `<div class="gwcard"><div class="h"><p class="eyebrow">Gateway · 2가지 수업을 한 번에</p><b>${d.getMonth()+1}월 ${d.getDate()}일 (${X.wd(e.dates[0])})</b><span>${e.place}</span></div>
-        <ol>${e.slots.map(([t,n])=>`<li><span class="t">${t}</span><span>${n}<small>50분 수업</small></span></li>`).join('')}</ol>
-        <div class="f">${go}<p>${e.slots.length}개 수업 모두 참가${e.cap?` · <span${X.online(e)?` data-seat="${e.id}" data-cap="${e.cap}"`:''}>정원 ${e.cap}명</span>`:''}</p></div></div>`}).join('');
-    box.hidden=false; X.fillSeats(box); }
+  if(gw.length){ const box=document.getElementById('gwList'); box.innerHTML=gw.map(X.gatewayHTML).join('<div style="height:14px"></div>'); box.hidden=false; X.fillSeats(box); }
 })();
 
 const hdr=document.getElementById('hdr');

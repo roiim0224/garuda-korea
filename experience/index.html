@@ -102,7 +102,7 @@ header.solid{background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)
 .smallnote{margin-top:12px;font-size:13px;color:var(--soft)}
 .smallnote a{color:var(--accent-tx);font-weight:600}
 
-.gwsec{border-bottom:1px solid var(--line)}
+.gwsec{border-bottom:1px solid var(--line);background:var(--paper)}
 .gwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .gwcard{border:1px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
 .gwcard .h{background:var(--ink);color:#fff;padding:18px 20px}
@@ -184,7 +184,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 </style>
 <!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=15c9cd15">
+<link rel="stylesheet" href="/assets/css/site.css?v=4f598fb5">
 </head>
 <body>
 
@@ -217,11 +217,22 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
   </div>
 </section>
 
+<section class="gwsec" id="gateway" hidden>
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Special Program · 단 하루</p>
+      <h2>두 가지 수업을 하루에,<br>GARUDA Gateway</h2>
+      <p id="gwLead"></p>
+    </div>
+    <div class="rise" id="gwList"></div>
+  </div>
+</section>
+
 <section class="sched" id="oneday">
   <div class="wrap">
     <div class="sec-head rise">
-      <p class="eyebrow">One Day Class · 일정</p>
-      <h2>원하는 날짜를 고르세요</h2>
+      <p class="eyebrow">One Day Class · 원데이 클래스</p>
+      <h2>50분 원데이 클래스,<br>원하는 날짜를 고르세요</h2>
       <p id="odLead">수업마다 정원이 정해져 있고, 남은 자리가 실시간으로 표시됩니다.</p>
     </div>
     <div class="tabs rise" id="tabs" hidden></div>
@@ -230,16 +241,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
   </div>
 </section>
 
-<section class="gwsec" id="gateway" hidden>
-  <div class="wrap">
-    <div class="sec-head rise">
-      <p class="eyebrow">Gateway · 2가지 수업을 한 번에</p>
-      <h2>하루에 두 가지 프로그램을<br>연달아 경험합니다</h2>
-      <p id="gwLead"></p>
-    </div>
-    <div class="gwgrid rise" id="gwList"></div>
-  </div>
-</section>
 
 <section id="programs">
   <div class="wrap">
@@ -342,7 +343,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
 <script src="/assets/data/config.js?v=4468ea93"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/schedule.js?v=5951cf6a"></script>
+<script src="/assets/data/schedule.js?v=8f2cfb50"></script>
 <script>
 (function(){
   const X=window.GARUDA_SCHED; if(!X) return;
@@ -370,13 +371,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.5);padding:38px 0 30px;font
   /* Gateway */
   const gw=X.upcoming(X.D.events).filter(e=>e.kind!=='oneday'&&/Gateway/.test(e.title));
   if(gw.length){
-    $('gwLead').textContent=gw[0].desc?gw[0].desc.join(' '):'';
-    $('gwList').innerHTML=gw.map(e=>{const d=X.day(e.dates[0]);
-      const go=X.online(e)?`<a class="btn btn-p" href="/apply/?e=${e.id}" data-od="${e.id}">신청하고 결제하기 · ${won(e.price)}</a>`
-        :`<a class="btn btn-p" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">카카오톡으로 신청하기 · ${won(e.price)}</a>`;
-      return `<div class="gwcard"><div class="h">${e.sub?`<p class="eyebrow">${e.sub}</p>`:''}<b>${d.getMonth()+1}월 ${d.getDate()}일 (${X.wd(e.dates[0])})</b><span>${e.place}</span></div>
-        <ol>${e.slots.map(([t,n])=>`<li><span class="t">${t}</span><span>${n}<small>50분 수업</small></span></li>`).join('')}</ol>
-        <div class="f">${go}<p>${e.slots.length}개 수업 모두 참가${e.cap?` · <span${X.online(e)?` data-seat="${e.id}" data-cap="${e.cap}"`:''}>정원 ${e.cap}명</span>`:''}</p></div></div>`}).join('');
+    $('gwLead').textContent=gw[0].desc?gw[0].desc[0]:'';
+    $('gwList').innerHTML=gw.map(X.gatewayHTML).join('<div style="height:14px"></div>');
     $('gateway').hidden=false; X.fillSeats($('gwList'));
     $('tabs').innerHTML=`<a href="#oneday">원데이 클래스 · ${man(B.price||0)}</a><a href="#gateway">Gateway · ${man(gw[0].price)}</a><a href="/trial/">단체·상시 체험</a>`; $('tabs').hidden=false;
   }

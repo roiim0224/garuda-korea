@@ -187,6 +187,34 @@ window.GARUDA_SCHED = (function () {
   }
   /* 남은 자리 표시: 'data-seat' 칸을 '잔여 N석' / '마감'으로 바꾸고, 마감이면 버튼을 막는다.
      data-seat 는 홈페이지 결제(online)인 행사에만 붙인다 — 결제 링크·카카오톡 신청은 시트에 안 쌓여 숫자가 맞지 않기 때문 */
+  /* 특별 프로그램(Gateway) 강조 카드 — 홈·/experience/ 공통. 원데이 목록과 헷갈리지 않게 모양을 다르게 한다 */
+  function gatewayHTML(e) {
+    const won = v => v.toLocaleString('ko-KR') + '원', man = v => (v / 10000).toLocaleString('ko-KR') + '만원';
+    const d = day(e.dates[0]), slots = e.slots || [];
+    const end = (() => { const t = (slots[slots.length - 1] || [])[0]; if (!t) return ''; const [h, m] = t.split(':').map(Number), x = h * 60 + m + 50; return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`; })();
+    const kakao = 'https://pf.kakao.com/_xexjbUT/chat';
+    const go = online(e) ? `<a class="gf-btn" href="/apply/?e=${esc(e.id)}" data-od="${esc(e.id)}">Gateway 신청하고 결제하기 · ${won(e.price)}</a>`
+      : `<a class="gf-btn" href="${kakao}" target="_blank" rel="noopener">카카오톡으로 Gateway 신청하기 · ${won(e.price)}</a>`;
+    return `<article class="gwfeat">
+      <div class="gf-l">
+        <p class="gf-badge">Special · 단 하루 진행</p>
+        <h3>${esc(e.title)}</h3>
+        <p class="gf-sub">하루에 ${slots.length}가지 프로그램을 연달아 경험하는 특별 프로그램</p>
+        <dl class="gf-facts">
+          <div><dt>날짜</dt><dd>${d.getMonth() + 1}.${d.getDate()}(${wd(e.dates[0])})</dd></div>
+          <div><dt>시간</dt><dd>${slots[0] ? slots[0][0] : ''}${end ? '–' + end : ''}</dd></div>
+          <div><dt>참가비</dt><dd>${man(e.price)}</dd></div>
+          <div><dt>정원</dt><dd><span${e.cap && online(e) ? ` data-seat="${esc(e.id)}" data-cap="${e.cap}"` : ''}>${e.cap ? e.cap + '명' : '-'}</span></dd></div>
+        </dl>
+        ${e.desc ? `<p class="gf-desc">${esc(e.desc[e.desc.length - 1])}</p>` : ''}
+      </div>
+      <div class="gf-r">
+        <ol class="gf-tl">${slots.map(([t, n], i) => `<li><span class="t">${esc(t)}</span><span class="n">${esc(n)}<small>${i + 1}교시 · 50분</small></span></li>`).join('')}</ol>
+        ${go}
+        <p class="gf-note">${esc(e.place)} · ${slots.length}가지 수업 모두 참가</p>
+      </div>
+    </article>`;
+  }
   function fillSeats(root) {
     return seats().then(taken => {
       if (!taken || !root) return;
@@ -199,5 +227,5 @@ window.GARUDA_SCHED = (function () {
       });
     });
   }
-  return { D, day, iso, md, wd, datesText, rangeText, price, tierPrice, upcoming, earlyEnd, seats, online, onedayHTML, fillSeats };
+  return { D, day, iso, md, wd, datesText, rangeText, price, tierPrice, upcoming, earlyEnd, seats, online, onedayHTML, gatewayHTML, fillSeats };
 })();

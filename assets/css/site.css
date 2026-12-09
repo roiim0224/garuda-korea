@@ -51,3 +51,29 @@ footer .fnav h4{font:600 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em
 footer .fnav a{display:block;text-decoration:none;color:rgba(255,255,255,.62);font-size:13px;padding:4px 0}
 footer .fnav a:hover{color:#fff}
 footer .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;font-size:12px;color:rgba(255,255,255,.4)}
+
+/* 특별 프로그램(Gateway) 강조 카드 — schedule.js gatewayHTML() */
+.gwfeat{--accent-tx:var(--accent-lt);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--ink);color:#fff;border:2px solid var(--accent);border-radius:2px;overflow:hidden;position:relative}
+.gwfeat .gf-l{padding:clamp(22px,3vw,34px)}
+.gwfeat .gf-r{padding:clamp(22px,3vw,34px);background:rgba(255,255,255,.05);border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column}
+.gf-badge{display:inline-block;background:var(--accent);color:#fff;font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:2px}
+.gwfeat h3{font-family:'Gowun Batang',serif;font-size:clamp(25px,3.4vw,34px);color:#fff;margin-top:14px;line-height:1.2}
+.gf-sub{margin-top:8px;font-size:15px;color:rgba(255,255,255,.82)}
+.gf-facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 26px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.gf-facts dt{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.55);margin-bottom:7px}
+.gf-facts dd{font:600 17px/1.2 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+.gf-facts dd .few{color:var(--accent-lt)}
+.gf-desc{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.66);line-height:1.7}
+.gf-tl{list-style:none;position:relative;flex:1}
+.gf-tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:14px 0;position:relative}
+.gf-tl li+li{border-top:1px dashed rgba(255,255,255,.2)}
+.gf-tl .t{font:600 15px/1.5 'IBM Plex Mono',monospace;color:var(--accent-lt)}
+.gf-tl .n{font-size:16.5px;font-weight:600;color:#fff}
+.gf-tl small{display:block;font-size:12.5px;font-weight:400;color:rgba(255,255,255,.6);margin-top:2px}
+.gf-btn{display:block;margin-top:16px;padding:16px 18px;background:var(--accent);color:#fff;text-align:center;text-decoration:none;font:600 15px/1.2 'IBM Plex Sans KR',sans-serif;border-radius:2px}
+.gf-btn:hover{filter:brightness(.92)}
+.gf-btn.off{background:rgba(255,255,255,.14);color:rgba(255,255,255,.6);cursor:default;filter:none}
+.gf-note{margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+@media(max-width:760px){.gwfeat{grid-template-columns:1fr}.gwfeat .gf-r{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.gf-facts{grid-template-columns:repeat(2,auto)}}
+.subhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-family:'Gowun Batang',serif;font-size:19px;font-weight:700}
+.subhd small{font:500 12.5px/1 'IBM Plex Sans KR',sans-serif;color:var(--soft)}
