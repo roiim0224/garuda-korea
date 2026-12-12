@@ -29,7 +29,7 @@ const clip = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.len
 
 /* ── 데이터 불러오기 (브라우저와 같은 파일) ── */
 const ctx = { window: {}, Date, Math, JSON, console }; vm.createContext(ctx);
-for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/data/schedule.js']) vm.runInContext(read(f), ctx);
+for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/data/schedule.js', 'assets/data/faq.js']) vm.runInContext(read(f), ctx);
 const C = Object.fromEntries(ctx.window.GARUDA_COURSES.map(c => [c.id, c]));
 const PG = ctx.window.GARUDA_PROGRAMS, X = ctx.window.GARUDA_SCHED;
 const SES = X.upcoming(X.D.sessions);
@@ -52,9 +52,9 @@ const ORG = {
 const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const faqLD = (url, list) => ({ '@type': 'FAQPage', '@id': SITE + url + '#faq',
   mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
-const faqHTML = list => ['<!--faq:start (tools/build.mjs 가 tools/seo.json 의 faq 로 생성 — 직접 고치지 말 것)-->',
+const faqHTML = (list, head = ['FAQ · 자주 묻는 질문', '자주 묻는 질문']) => ['<!--faq:start (tools/build.mjs 가 tools/seo.json 의 faq 로 생성 — 직접 고치지 말 것)-->',
   '<section class="gfaq" id="faq">', '  <div class="wrap">',
-  '    <div class="sec-head rise"><p class="eyebrow">FAQ · 자주 묻는 질문</p><h2>자주 묻는 질문</h2></div>',
+  `    <div class="sec-head rise"><p class="eyebrow">${head[0]}</p><h2>${head[1]}</h2></div>`,
   '    <div class="faq rise">', ...list.map(([q, a]) => `      <details><summary>${q}</summary>\n        <p>${a}</p></details>`),
   '    </div>', '  </div>', '</section>', '<!--faq:end-->'].join('\n');
 const faqFromPage = html => [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p><\/details>/g)].map(m => [m[1], m[2]]);
@@ -116,17 +116,20 @@ function checkLen(url, title, description) {
 function ogImage(p) { const f = `assets/img/og/${p.id}.jpg`; return fs.existsSync(path.join(ROOT, f)) ? '/' + f : SEO.defaultImage; }
 
 /* ── <head> SEO 블록 ── */
-function seoBlock({ url, title, description, image, robots, graph, type = 'website' }) {
+function seoBlock({ url, title, description, image, robots, graph, type = 'website', locale = 'ko_KR', alternates = null }) {
   const img = SITE + (image || SEO.defaultImage);
   return [
     '<!--seo:start (tools/build.mjs 가 생성 — 직접 고치지 말 것)-->',
     `<link rel="canonical" href="${SITE}${url}">`,
+    // 한국어·영어 페이지 짝 (seo.json 의 alternates: {"ko":"/","en":"/en/"}) — x-default 는 한국어
+    ...(alternates ? [...Object.entries(alternates).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${u}">`),
+      `<link rel="alternate" hreflang="x-default" href="${SITE}${alternates.ko || url}">`] : []),
     robots ? `<meta name="robots" content="${robots}">` : '',
     SEO.googleVerification ? `<meta name="google-site-verification" content="${esc(SEO.googleVerification)}">` : '',
     SEO.naverVerification ? `<meta name="naver-site-verification" content="${esc(SEO.naverVerification)}">` : '',
     `<meta property="og:type" content="${type}">`,
     `<meta property="og:site_name" content="${esc(SEO.siteName)}">`,
-    `<meta property="og:locale" content="ko_KR">`,
+    `<meta property="og:locale" content="${locale}">`,
     `<meta property="og:url" content="${SITE}${url}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
@@ -178,12 +181,15 @@ for (const [url, pg] of Object.entries(SEO.pages)) {
   let src = read(pg.file);
   if (pg.faq) {
     if (!src.includes('<!--faq:start')) throw new Error('faq 자리(<!--faq:start--><!--faq:end-->)가 없음: ' + pg.file);
-    src = src.replace(/<!--faq:start[\s\S]*?<!--faq:end-->/, faqHTML(pg.faq));
+    src = src.replace(/<!--faq:start[\s\S]*?<!--faq:end-->/, faqHTML(pg.faq, pg.faqHead));
   }
   const faqList = pg.faq || (pg.faqFromPage ? faqFromPage(src) : null);
   if (faqList && faqList.length) graph = [...(graph || [ORG]), faqLD(url, faqList)];
-  checkLen(url, pg.title, pg.description);
-  const block = seoBlock({ url, title: pg.title, description: pg.description, image: pg.image, robots: pg.robots, graph });
+  if (!pg.locale || pg.locale === 'ko_KR') checkLen(url, pg.title, pg.description);   // 글자 수 기준은 한국어용
+  if (url === '/en/') graph = [ORG, { '@type': 'WebPage', '@id': SITE + '/en/#page', url: SITE + '/en/', name: pg.title, inLanguage: 'en',
+    about: { '@id': SITE + '/#org' }, isPartOf: { '@id': SITE + '/#site' } }];
+  const block = seoBlock({ url, title: pg.title, description: pg.description, image: pg.image, robots: pg.robots, graph,
+    locale: pg.locale, alternates: pg.alternates });
   let html = applyHead(src, { title: pg.title, description: pg.description, block });
   write(pg.file, html);
   if (pg.prerender) { const r = prerender(url); write(pg.file, keepHead(html, r)); }
@@ -196,6 +202,8 @@ for (const p of PG.programs) {
   const url = `/programs/${p.id}/`, f = C[p.ref];
   const { title, description } = metaOf(p); checkLen(url, title, description);
   const graph = [ORG, crumbs([['홈', '/'], ['교육과정 소개', '/programs/'], [p.name, url]]), courseLD(p)];
+  // 과정 FAQ — 화면과 같은 함수(assets/data/faq.js)로 만든다. 소개 준비중 과정은 화면에 FAQ가 없으므로 넣지 않는다
+  if (p.ready) graph.push(faqLD(url, ctx.window.GARUDA_FAQ(p, f, SES, X)));
   const block = seoBlock({ url, title, description, image: ogImage(p), robots: p.ready ? '' : 'noindex, follow', graph });
   const html = applyHead(TPL, { title, description, block });
   const file = `programs/${p.id}/index.html`;
@@ -270,6 +278,11 @@ for (const s of upS) { const p = PG.programs.find(p => p.id === s.prog);
 const upE = X.upcoming(X.D.events);
 if (upE.length) { L.push('', '## 특별 프로그램'); for (const e of upE) L.push(`- ${e.dates[0]} · ${e.title} — ${e.sub}${e.page ? ' · ' + SITE + e.page : ''}`); }
 if (SEO.pages['/'].faq) { L.push('', '## 자주 묻는 질문'); for (const [q, a] of SEO.pages['/'].faq) L.push(`- ${strip(q)} ${strip(a)}`); }
+L.push('', '## English summary',
+  "- GARUDA Academy Korea is the official Asian training centre of The GARUDA Method (London, founder James D'Silva). Instructor courses run in Seoul (Bodynox Seoul Station Centre, 366 Hangang-daero, Yongsan-gu) and the Korean master also teaches at partner centres in Jakarta and Bangkok.",
+  `- ${PG.programs.length} instructor courses, 3–6 days (12–24 hours), KRW 1.2M–2.5M. No prerequisites except Advanced courses. PMA continuing education credits. Certificate after passing the exam; renew with one review course within 2 years.`,
+  '- Courses can be taught in English. Contact: Instagram @garuda.korea or KakaoTalk channel https://pf.kakao.com/_xexjbUT',
+  `- English page with courses, fees and dates: ${SITE}/en/`);
 L.push('', '## 페이지 안내',
   `- 필라테스 지도자 과정: ${SITE}/pilates/`,
   `- 바레 강사 교육: ${SITE}/barre/`,
@@ -277,6 +290,7 @@ L.push('', '## 페이지 안내',
   `- 교육 일정·수강 신청: ${SITE}/academy/`,
   `- 상시 체험수업: ${SITE}/trial/`,
   `- 인증센터·인증강사 찾기: ${SITE}/studios/`,
+  `- English: ${SITE}/en/`,
   `- 취소·환불 규정: ${SITE}/refund/`, '');
 write('llms.txt', L.join('\n'));
 console.log(`✓ llms.txt (과정 ${PG.programs.length}개 · 일정 ${upS.length}개)`);

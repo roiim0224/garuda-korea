@@ -35,6 +35,7 @@
 | `/programs/<id>/` | 빌드가 생성 | 공통 | 과정별 소개·커리큘럼·핵심가치·영상·현장 사진·일정·신청. 예전 `/programs/#id` 는 자동 이동 |
 | `/apply/` | `apply/index.html` | 공통 | 교육 신청서 + 예약금 30만원 결제 (success/·fail/ 포함, 검색 제외) |
 | `/studios/` | `studios/index.html` | 공통 | **인증센터 · 인증강사** 탭 2개 + 지도로 찾기 + 인증강사 등록·수정·삭제 요청서(`#join`) |
+| `/en/` | `en/index.html` | 해외(영어) 방문자 | **영어 안내 페이지**(2026-12-12). 과정·수강료·일정은 데이터 파일에서 읽음, FAQ는 seo.json. 머리말·꼬리말은 페이지 안에 직접(site-shell 대상 아님). 홈과 hreflang 짝 |
 
 **전환 경로 (2026-12-09 개편):** 인스타 광고 → `/experience/` → 원데이·Gateway 홈페이지 결제 → (체험 후) `/programs/`·`/academy/` 지도자과정.
 스튜디오 원장 대상 광고를 따로 돌릴 때는 `/pilates/`·`/barre/` → `/academy/` → 결제
@@ -266,6 +267,7 @@ python3 -m http.server 8000
 - 홈·`/barre/`·`/pilates/` FAQ 는 `tools/seo.json` 의 `faq` 에 쓴다. `node tools/build.mjs` 가 화면(`<!--faq:start-->…<!--faq:end-->`)과
   FAQPage JSON-LD 를 같은 글자로 만든다. 페이지 HTML 의 FAQ 를 직접 고치지 말 것(덮어씀). 홈 FAQ 는 llms.txt 에도 들어간다
 - `/experience/` 는 화면의 기존 `<details>` 를 읽어 FAQPage 만 만든다(`faqFromPage`)
+- 과정 페이지 FAQ(2026-12-12): `assets/data/faq.js` 가 확정 데이터로 만들고 화면·FAQPage 가 같은 함수를 쓴다. 과정별 추가 질문은 programs.js 에 `faq:[[질문,답]]`
 - 대표 확인 사실(2026-12-12): 과정 수 **12개**(소개 준비중 과정 포함, 대표 결정) · 브릭 과정 영문 표기 **Graha** · 필라테스 지도 경험 없어도 수강 가능 · **영어 교육 가능** ·
   한국에서는 바디녹스만 교육 권한 · 해외 교육센터 자카르타·방콕(한국 마스터 직접 교육) · 인스타 @garuda.korea ·
   환불 FAQ 는 /refund/ 공개 규정을 그대로 옮김 (대표가 수정 없이 FAQ 에 포함, 위 "예시 데이터" 표시는 확인 후 정리할 것)
