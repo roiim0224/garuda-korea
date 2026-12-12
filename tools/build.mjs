@@ -58,25 +58,36 @@ const faqHTML = list => ['<!--faq:start (tools/build.mjs 가 tools/seo.json 의 
   '    <div class="faq rise">', ...list.map(([q, a]) => `      <details><summary>${q}</summary>\n        <p>${a}</p></details>`),
   '    </div>', '  </div>', '</section>', '<!--faq:end-->'].join('\n');
 const faqFromPage = html => [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p><\/details>/g)].map(m => [m[1], m[2]]);
-const place = p => ({ '@type': 'Place', name: p, address: { '@type': 'PostalAddress', addressLocality: p === 'Jakarta' ? 'Jakarta' : '서울', addressCountry: p === 'Jakarta' ? 'ID' : 'KR' } });
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const place = p => p === '서울역센터'
+  ? { '@type': 'Place', name: '바디녹스 서울역센터', address: ORG.location.address }
+  : { '@type': 'Place', name: p, address: { '@type': 'PostalAddress', addressLocality: p === 'Jakarta' ? 'Jakarta' : '서울', addressCountry: p === 'Jakarta' ? 'ID' : 'KR' } };
 function courseLD(p) {
   const f = C[p.ref];
   const inst = SES.filter(s => s.prog === p.id).map(s => {
     const pr = X.price(s, f && f.c);
     return { '@type': 'CourseInstance', courseMode: 'Onsite', startDate: s.dates[0], endDate: s.dates[s.dates.length - 1], location: place(s.place),
       courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1D', repeatCount: s.dates.length },
-      ...(pr.regular ? { offers: { '@type': 'Offer', price: pr.now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: `${SITE}/apply/?c=${p.id}&s=${s.dates[0]}`, category: pr.until ? '얼리버드' : '정가' } } : {}) };
+      ...(pr.regular ? { offers: { '@type': 'Offer', price: pr.now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: `${SITE}/apply/?c=${p.id}&s=${s.dates[0]}`, category: 'Paid', ...(pr.until ? { priceValidUntil: ymd(pr.until) } : {}) } } : {}) };
   });
   return { '@type': 'Course', '@id': `${SITE}/programs/${p.id}/#course`, name: `${p.name} 지도자 과정 (${p.kr})`, description: descOf(p),
     url: `${SITE}/programs/${p.id}/`, provider: { '@id': SITE + '/#org' }, inLanguage: 'ko', courseCode: p.id,
-    ...(f ? { timeRequired: `PT${f.h}H`, offers: { '@type': 'Offer', price: f.c, priceCurrency: 'KRW', category: '정가' } } : {}),
+    ...(f ? { timeRequired: `PT${f.h}H`, offers: { '@type': 'Offer', price: f.c, priceCurrency: 'KRW', category: 'Paid' } } : {}),
     ...(inst.length ? { hasCourseInstance: inst } : {}) };
 }
+const KST = (d, t) => t ? `${d}T${t}:00+09:00` : d;
+const addMin = (t, m) => { const [h, mm] = t.split(':').map(Number), x = h * 60 + mm + m; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
 function eventLD(e) {
   const now = e.tiers ? X.tierPrice(e).now : e.price;
-  return { '@type': 'Event', name: `${e.title} — ${e.sub}`, startDate: e.dates[0], endDate: e.dates[e.dates.length - 1],
+  const slots = e.slots || [], t0 = slots[0] && slots[0][0], tl = slots.length && slots[slots.length - 1][0];
+  const prog = slots[0] && slots[0][2];
+  const img = prog && fs.existsSync(path.join(ROOT, `assets/img/og/${prog}.jpg`)) ? `/assets/img/og/${prog}.jpg` : SEO.defaultImage;
+  const desc = e.desc ? e.desc.join(' ')
+    : `GARUDA 마스터가 진행하는 ${e.mins || 50}분 ${e.sub} 원데이 클래스. 정원 ${e.cap}명 · 참가비 ${Math.round(now / 10000)}만원 · ${e.place === '서울역센터' ? '바디녹스 서울역센터' : e.place}. 지도자 과정 전에 가루다 움직임을 직접 경험해 볼 수 있습니다.`;
+  return { '@type': 'Event', name: `${e.title} — ${e.sub}`, startDate: KST(e.dates[0], t0), endDate: KST(e.dates[e.dates.length - 1], tl && addMin(tl, e.mins || 50)),
+    image: [SITE + img], inLanguage: 'ko',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
-    location: place(e.place), organizer: { '@id': SITE + '/#org' }, description: (e.desc || e.slots.map(s => s[1])).join(' '),
+    location: place(e.place), organizer: { '@id': SITE + '/#org' }, description: desc,
     offers: { '@type': 'Offer', price: now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: e.page ? SITE + e.page : e.apply ? `${SITE}/apply/?e=${e.id}` : `${SITE}/academy/#events` } };
 }
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
@@ -242,10 +253,15 @@ L.push(`# ${SEO.siteName} (가루다 아카데미 코리아)`, '',
   '- 교육 시작 일정 기준 얼리버드 20% 할인 (기간은 교육 일정 페이지 참고)',
   `- 취소·환불 규정: ${SITE}/refund/`, '',
   '## 지도자 과정 (기간 · 수강료 · 필요 장비)');
-for (const p of PG.programs.filter(p => p.ready)) {
+L.push(`- 총 ${PG.programs.length}개 과정 (아래 목록)`);
+for (const p of PG.programs) {
   const f = C[p.ref];
-  L.push(`- ${p.name} (${p.kr}): ${f ? `${f.d}일 ${f.h}시간 · ${won(f.c)} · 장비: ${f.eq}` : '기간·수강료 확정 후 공개'} — ${SITE}/programs/${p.id}/`);
+  L.push(`- ${p.name} (${p.kr}): ${f ? `${f.d}일 ${f.h}시간 · ${won(f.c)} · 장비: ${f.eq}` : p.days ? `${p.days}일 ${p.hours}시간 · 수강료 확정 후 공개` : '기간·수강료 확정 후 공개'}${p.ready ? '' : ' (소개 준비중)'} — ${SITE}/programs/${p.id}/`);
 }
+L.push('', '## 가루다 인증 (2018년 시작)',
+  '- 가루다 인증센터: 원장 또는 소속 강사가 Foundation 과정 (Mat, Barre, Apparatus)을 모두 이수한 스튜디오. 본사가 이수 기록을 확인해 명단에 올림. 가루다 공식 로고·수업 명칭 사용 가능',
+  '- 가루다 인증강사: 가루다 지도자 과정을 하나 이상 수료하고 인증시험에 합격한 강사. 강사가 홈페이지에서 등록을 요청하면 본사가 승인',
+  `- 인증센터·인증강사 찾기(지도): ${SITE}/studios/`);
 L.push('', `## 교육 일정 (${today} 기준, 진행 중·예정)`);
 const upS = SES.filter(s => PG.programs.some(p => p.id === s.prog && p.ready));
 if (!upS.length) L.push('- 현재 공개된 일정 없음');
@@ -259,6 +275,8 @@ L.push('', '## 페이지 안내',
   `- 바레 강사 교육: ${SITE}/barre/`,
   `- 전체 교육과정: ${SITE}/programs/`,
   `- 교육 일정·수강 신청: ${SITE}/academy/`,
-  `- 상시 체험수업: ${SITE}/trial/`, '');
+  `- 상시 체험수업: ${SITE}/trial/`,
+  `- 인증센터·인증강사 찾기: ${SITE}/studios/`,
+  `- 취소·환불 규정: ${SITE}/refund/`, '');
 write('llms.txt', L.join('\n'));
-console.log(`✓ llms.txt (과정 ${PG.programs.filter(p => p.ready).length}개 · 일정 ${upS.length}개)`);
+console.log(`✓ llms.txt (과정 ${PG.programs.length}개 · 일정 ${upS.length}개)`);

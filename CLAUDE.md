@@ -110,8 +110,8 @@
 Mat Foundation 수강료는 2026-09-27 교육일정표 기준으로 230만 → 250만으로 변경.
 
 **인증센터 · 인증강사** — 2018년 인증 시작. 2026-12-12 기준을 둘로 나눔 (`/studios/`).
-- **가루다 인증센터**: 원장 또는 소속 강사가 Mat Foundation · Barre Foundation · Garuda Apparatus
-  **세 파운데이션을 모두** 이수한 스튜디오. 명단은 본사가 자료를 받아 `assets/data/centers.js` 에 직접 적는다(홈페이지 신청 없음, 카톡 문의).
+- **가루다 인증센터**: 원장 또는 소속 강사가 **Foundation 과정 (Mat, Barre, Apparatus)을 모두** 이수한 스튜디오.
+  화면 표기는 항상 "Foundation 과정 (Mat, Barre, Apparatus)" (Apparatus Foundation = Apparatus A 과정). 명단은 본사가 자료를 받아 `assets/data/centers.js` 에 직접 적는다(홈페이지 신청 없음, 카톡 문의).
   인증 시 가루다 로고와 공식 수업 명칭 사용 가능.
 - **가루다 인증강사**: 가루다 지도자 과정을 **하나 이상** 수료한 강사. 강사가 `/studios/#join` 에서 등록·수정·삭제를 **요청**하고,
   본사가 수료 기록과 대조해 시트 '인증강사' 탭에서 줄을 선택 → [가루다 관리 → 인증강사: 선택한 요청 승인/반려]. 승인된 최신 내용만 공개.
@@ -266,7 +266,7 @@ python3 -m http.server 8000
 - 홈·`/barre/`·`/pilates/` FAQ 는 `tools/seo.json` 의 `faq` 에 쓴다. `node tools/build.mjs` 가 화면(`<!--faq:start-->…<!--faq:end-->`)과
   FAQPage JSON-LD 를 같은 글자로 만든다. 페이지 HTML 의 FAQ 를 직접 고치지 말 것(덮어씀). 홈 FAQ 는 llms.txt 에도 들어간다
 - `/experience/` 는 화면의 기존 `<details>` 를 읽어 FAQPage 만 만든다(`faqFromPage`)
-- 대표 확인 사실(2026-12-12): 과정 수 **10개** · 필라테스 지도 경험 없어도 수강 가능 · **영어 교육 가능** ·
+- 대표 확인 사실(2026-12-12): 과정 수 **12개**(소개 준비중 과정 포함, 대표 결정) · 브릭 과정 영문 표기 **Graha** · 필라테스 지도 경험 없어도 수강 가능 · **영어 교육 가능** ·
   한국에서는 바디녹스만 교육 권한 · 해외 교육센터 자카르타·방콕(한국 마스터 직접 교육) · 인스타 @garuda.korea ·
   환불 FAQ 는 /refund/ 공개 규정을 그대로 옮김 (대표가 수정 없이 FAQ 에 포함, 위 "예시 데이터" 표시는 확인 후 정리할 것)
 - Organization JSON-LD 에 창시자(제임스 디실바)·임용호 마스터·서울역센터 위치·사용 언어(ko·en)를 넣었다. 서울역 사이트와 서로 링크
