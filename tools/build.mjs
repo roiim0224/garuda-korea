@@ -38,7 +38,7 @@ const SES = X.upcoming(X.D.sessions);
 const ORG = {
   '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: SEO.siteName,
   alternateName: ['가루다 아카데미 코리아', 'GARUDA Method Korea', '가루다 메소드 코리아'],
-  url: SITE + '/', logo: SITE + SEO.defaultImage,
+  url: SITE + '/', logo: SITE + '/assets/img/logo/icon-192.png',
   description: 'The GARUDA Method 공식 아시아 교육인증센터. 필라테스·바레·기구 지도자 자격과정 운영. 한국에서는 바디녹스만 가루다 교육 권한이 있다.',
   parentOrganization: { '@type': 'Organization', name: 'The GARUDA Method', alternateName: '가루다 메소드', url: 'https://www.thegaruda.net/',
     founder: { '@type': 'Person', name: "James D'Silva", alternateName: '제임스 디실바', jobTitle: '현대무용가 · GARUDA Method 창시자' } },
