@@ -8,6 +8,8 @@
    - 한 강사 = 강사번호(GI-0001) 하나. 수정·삭제 요청은 이름 + 본인 연락처로 기존 강사를 찾는다
    - 수정 요청의 빈 칸은 기존 값을 유지한다
    - 승인 때 주소(없으면 시·군·구)를 지도 좌표로 바꿔 둔다 (Apps Script 내장 Maps 서비스)
+   - '수료 과정' 칸은 과정마다 수료 연도를 함께 적는다: "Mat Foundation:2018, Sling (Tara):2020"
+     (연도 없이 과정 이름만 있어도 된다. 시트에서 직접 고칠 때도 같은 형식)
    ============================================================ */
 
 const SHEET_INST = '인증강사';
@@ -67,15 +69,25 @@ function instructorsPublic() {
       const o = { id };
       INST_PUBLIC.forEach(h => o[h] = String(r[h] || ''));
       const lat = Number(r['위도']), lng = Number(r['경도']);
+      const courses = parseCourses(o['수료 과정']);
+      const years = courses.map(c => Number(c.y)).filter(Boolean);
       return {
-        id, name: o['이름'], en: o['영문 이름'], courses: o['수료 과정'].split(/\s*,\s*/).filter(Boolean),
-        year: o['수료 연도'], studio: o['소속 스튜디오'], sido: o['시·도'], sigungu: o['시·군·구'], address: o['스튜디오 주소'],
+        id, name: o['이름'], en: o['영문 이름'], courses,
+        year: o['수료 연도'] || (years.length ? String(Math.min(...years)) : ''), studio: o['소속 스튜디오'], sido: o['시·도'], sigungu: o['시·군·구'], address: o['스튜디오 주소'],
         ig: o['인스타그램'], contact: o['수업 문의 연락처'], lat: isFinite(lat) && lat ? lat : null, lng: isFinite(lng) && lng ? lng : null
       };
     }).filter(Boolean);
   }
   cache.put(INST_CACHE, JSON.stringify(out), 300);
   return out;
+}
+
+/* "Mat Foundation:2018, Sling (Tara):2020" → [{n:'Mat Foundation', y:'2018'}, …] (연도순) */
+function parseCourses(v) {
+  return String(v || '').split(/\s*,\s*/).filter(Boolean).map(x => {
+    const m = x.match(/^(.*?)\s*[:：]\s*(\d{4})$/);
+    return m ? { n: m[1].trim(), y: m[2] } : { n: x.trim(), y: '' };
+  }).sort((a, b) => (a.y || '9999').localeCompare(b.y || '9999'));
 }
 
 /* 강사번호별 '지금 공개 중인 내용' = 승인된 요청을 차례로 덮어쓴 결과 (빈 칸은 이전 값 유지) */
