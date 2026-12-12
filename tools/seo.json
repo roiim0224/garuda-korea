@@ -47,7 +47,11 @@
           "환불 규정은 어떻게 되나요?",
           "지도자 과정은 교육 시작 14일 전까지 전액 환불, 13~7일 전 10%, 6~3일 전 30%, 2일 전~전날 50% 위약금을 공제하며, 교육 당일 이후는 환불되지 않아요. 자세한 내용은 <a href=\"/refund/\">취소·환불 규정</a>에 있어요."
         ]
-      ]
+      ],
+      "alternates": {
+        "ko": "/",
+        "en": "/en/"
+      }
     },
     "/experience/": {
       "file": "experience/index.html",
@@ -181,6 +185,49 @@
       "description": "GARUDA 마스터와 함께하는 상시 체험수업. 원하는 날짜·시간에 Apparatus·Reformer·Barre 등 8개 프로그램을 경험하세요.",
       "priority": "0.7",
       "service": true
+    },
+    "/en/": {
+      "file": "en/index.html",
+      "title": "GARUDA Academy Korea | GARUDA Instructor Training in English",
+      "description": "Official GARUDA Method academy for Asia. Instructor courses in Seoul, Jakarta and Bangkok, taught in English, with fees and dates.",
+      "priority": "0.7",
+      "prerender": true,
+      "locale": "en_US",
+      "alternates": {
+        "ko": "/",
+        "en": "/en/"
+      },
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ],
+      "note": "2026-12-12 영어 페이지. 과정·일정은 데이터 파일에서 읽음. 머리말·꼬리말은 페이지 안에 직접(site-shell.py 대상 아님)",
+      "faq": [
+        [
+          "What is the GARUDA Method?",
+          "A movement method created by contemporary dancer James D'Silva. It combines the precision of Pilates, the breath and postures of yoga, Feldenkrais, the Alexander Technique, tai chi and contemporary dance. GARUDA Academy Korea is the official Asian training centre of The GARUDA Method, London."
+        ],
+        [
+          "Can I take the instructor courses in English?",
+          "Yes. Instructor courses can be taught in English. Tell us which course and dates you are interested in when you contact us on Instagram or KakaoTalk."
+        ],
+        [
+          "How long are the courses and how much do they cost?",
+          "There are 12 courses. They run 3–6 days (12–24 hours) and cost KRW 1.2M–2.5M. Booking in the early-bird period (usually until 2–3 weeks before the start) gives 20% off. Every fee and date is listed on this page."
+        ],
+        [
+          "Do I need Pilates teaching experience?",
+          "No. There are no prerequisites except Advanced courses, and you do not need previous Pilates teaching experience."
+        ],
+        [
+          "Where are the courses held?",
+          "At Bodynox Seoul Station Centre (366 Hangang-daero, Yongsan-gu, Seoul). Our Korean master also teaches in person at partner centres in Jakarta and Bangkok. In Korea, only Bodynox is authorised to run GARUDA training."
+        ],
+        [
+          "Is the certificate recognised?",
+          "You receive a GARUDA certificate after passing the certification exam, and every course is recognised for PMA (Pilates Method Alliance, USA) continuing education credits. Keep your certification by taking one review course within 2 years."
+        ]
+      ]
     }
   },
   "limits": {
