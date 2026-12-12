@@ -241,7 +241,7 @@ footer a{color:inherit;text-decoration:none}
 </footer>
 
 <script src="/assets/js/track.js?v=aa318820"></script>
-<script src="/assets/data/config.js?v=4468ea93"></script>
+<script src="/assets/data/config.js?v=4e774169"></script>
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
 <script src="/assets/data/schedule.js?v=8f2cfb50"></script>
@@ -461,7 +461,33 @@ function linkPayment(res,payload){
   });
 }
 
-function loadToss(){return new Promise((ok,no)=>{if(window.TossPayments)return ok();const s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';s.onload=ok;s.onerror=()=>no(new Error('결제 모듈을 불러오지 못했습니다.'));document.head.appendChild(s)})}
+/* 토스 SDK: 페이지를 열 때 미리 불러 두고, 10초 안에 안 뜨면 실패로 본다 (인스타그램 앱 안 브라우저 대비 — 바디녹스 공통 결제 가이드) */
+let tossP=null;
+function loadToss(){
+  if(window.TossPayments) return Promise.resolve();
+  if(tossP) return tossP;
+  tossP=new Promise((ok,no)=>{
+    let done=false; const end=f=>{if(!done){done=true;clearTimeout(t);f()}};
+    const t=setTimeout(()=>end(()=>{tossP=null;no(new Error('결제창을 불러오지 못했습니다.'))}),10000);
+    const s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';
+    s.onload=()=>end(()=>window.TossPayments?ok():(tossP=null,no(new Error('결제창을 불러오지 못했습니다.'))));
+    s.onerror=()=>end(()=>{tossP=null;no(new Error('결제창을 불러오지 못했습니다.'))});
+    document.head.appendChild(s);
+  });
+  return tossP;
+}
+if(EVON&&CFG.tossClientKey) loadToss().catch(()=>{});
+/* 결제창이 안 뜰 때: 신청은 접수된 상태 → 결제 링크(있으면)·카톡으로 마무리 */
+function payFallback(res,msg){
+  const link=EV&&EVP&&EVP.link, kakao='https://pf.kakao.com/_xexjbUT/chat';
+  gaEvent('pay_sdk_fail',{course:EV?EV.title:'',reason:msg||''});
+  $('payment-method').innerHTML=`<div class="lstep"><h3><b>!</b>결제창이 열리지 않았습니다</h3>
+    <p>신청서는 접수되었습니다(신청번호 <b class="num">${esc(res.orderId||'')}</b>). ${link?'아래 결제 링크로 결제하시거나, ':''}카카오톡으로 신청번호를 보내 주시면 결제 방법을 바로 안내해 드립니다.
+    인스타그램 앱에서 보고 계시면 오른쪽 위 ⋯ 메뉴의 <b>외부 브라우저로 열기</b>로 다시 시도하실 수도 있습니다.</p>
+    <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${link?`<a class="go" href="${esc(link)}" target="_blank" rel="noopener">결제 링크로 ${won(res.amount)} 결제하기</a>`:''}
+    <a class="go" href="${kakao}" target="_blank" rel="noopener" style="background:#FEE500;color:#191919">카카오톡으로 문의하기</a></p></div>`;
+  $('agreement').hidden=true; $('payBtn').hidden=true;
+}
 async function startPayment(res,payload){
   if(EV&&!EVON) return eventPayment(res,payload);
   if(!EV&&CFG.depositPayLink) return linkPayment(res,payload);
@@ -471,7 +497,7 @@ async function startPayment(res,payload){
     $('payment-method').innerHTML='<p style="font-size:14px">온라인 결제를 준비하고 있습니다. 신청서는 정상 접수되었으며, 예약금 결제 방법을 문자·이메일로 안내해 드립니다.</p>';
     $('payBtn').hidden=true; return;
   }
-  await loadToss();
+  try{ await loadToss(); }catch(e){ return payFallback(res,e.message); }
   const toss=TossPayments(CFG.tossClientKey);
   const req={orderId:res.orderId, orderName:res.orderName,
     successUrl:location.origin+'/apply/success/', failUrl:location.origin+'/apply/fail/',
@@ -485,7 +511,8 @@ async function startPayment(res,payload){
     $('agreement').hidden=true; $('payBtn').textContent=label;
     $('payBtn').onclick=async()=>{
       $('payErr').classList.remove('show');
-      try{ await payment.requestPayment({method:'CARD', amount:{currency:'KRW',value:res.amount}, ...req}); }
+      try{ await payment.requestPayment({method:'CARD', amount:{currency:'KRW',value:res.amount}, ...req,
+        card:{flowMode:'DEFAULT',useEscrow:false,useCardPoint:false,useAppCardOnly:false}}); }
       catch(err){ $('payErr').textContent=err.message||'결제를 진행하지 못했습니다.'; $('payErr').classList.add('show'); }
     };
     return;

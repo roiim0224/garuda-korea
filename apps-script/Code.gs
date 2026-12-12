@@ -7,7 +7,7 @@
  * 설치 방법: 같은 폴더의 SETUP.md 참고
  *
  * 스크립트 속성 (프로젝트 설정 → 스크립트 속성)
- *   TOSS_SECRET_KEY : 토스페이먼츠 시크릿 키 (test_gsk_… / live_gsk_…)
+ *   TOSS_SECRET_KEY : 토스페이먼츠 시크릿 키 — config.js tossClientKey 와 같은 종류·같은 MID (live_ck_ ↔ live_sk_, live_gck_ ↔ live_gsk_)
  *   ADMIN_EMAIL     : 새 신청·결제 알림을 받을 이메일 (쉼표로 여러 명)
  *   DEPOSIT         : 과정당 예약금 (기본 300000)
  */
