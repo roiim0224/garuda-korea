@@ -20,6 +20,7 @@ HEADER = f'''<header id="hdr"><div class="wrap hd">
   <nav class="gnav" id="gnav" aria-label="주 메뉴">
     <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">인증센터·강사</a><a href="/en/" class="glang" hreflang="en" lang="en"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>English</a><a href="{KAKAO}" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
   </nav>
+  <a href="/en/" class="mlang" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>EN</a>
   <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="메뉴 열기"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>'''
 
