@@ -107,6 +107,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .tabdesc{font-size:14px;color:var(--soft);margin-bottom:16px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .filters .lbl{font:400 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-right:4px}
+.filters[hidden]{display:none}
 .filters select{font:500 13.5px/1 'IBM Plex Sans KR',sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--text)}
 .chip{font:500 13px/1 'IBM Plex Sans KR',sans-serif;padding:9px 15px;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--soft);transition:.18s}
 .chip:hover{border-color:var(--ink-2);color:var(--text)}
@@ -167,6 +168,7 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:6px}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .jform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--text)}
+.jform .lt{display:block}
 .jform label>small{font-weight:400;color:var(--soft);font-size:12px}
 .jform input:not([type=radio]):not([type=checkbox]),.jform select,.jform textarea{font:400 15px/1.4 'IBM Plex Sans KR',sans-serif;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--text);width:100%}
 .jform input:focus,.jform select:focus,.jform textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
@@ -341,38 +343,38 @@ footer nav a:hover{color:#fff}
       <fieldset>
         <legend>본인 확인 <small>공개되지 않습니다</small></legend>
         <div class="grid2">
-          <label>이름 <b class="rq">*</b><input name="name" autocomplete="name" maxlength="30" required></label>
-          <label class="k-nd">영문 이름<input name="en" autocomplete="off" maxlength="40" placeholder="KIM HANA"></label>
-          <label>본인 연락처 <b class="rq">*</b><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required><small>수정·삭제 때 본인 확인에 씁니다</small></label>
-          <label>이메일 <b class="rq k-new-rq">*</b><input name="email" type="email" autocomplete="email" maxlength="80"><small>검토 결과를 보내 드립니다</small></label>
+          <label><span class="lt">이름 <b class="rq">*</b></span><input name="name" autocomplete="name" maxlength="30" required></label>
+          <label class="k-nd"><span class="lt">영문 이름</span><input name="en" autocomplete="off" maxlength="40" placeholder="KIM HANA"></label>
+          <label><span class="lt">본인 연락처 <b class="rq">*</b></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000" required><small>수정·삭제 때 본인 확인에 씁니다</small></label>
+          <label><span class="lt">이메일 <b class="rq k-new-rq">*</b></span><input name="email" type="email" autocomplete="email" maxlength="80"><small>검토 결과를 보내 드립니다</small></label>
         </div>
       </fieldset>
 
       <fieldset class="k-nd">
         <legend>수료 과정 <b class="rq k-new-rq">*</b> <small>수료한 과정을 모두 고르세요</small></legend>
         <div class="courses" id="jcourses"></div>
-        <label class="short">마지막 수료 연도<select name="year" id="jyear"><option value="">선택</option></select></label>
+        <label class="short"><span class="lt">마지막 수료 연도</span><select name="year" id="jyear"><option value="">선택</option></select></label>
       </fieldset>
 
       <fieldset class="k-nd">
         <legend>소속 · 지역 <small>공개됩니다</small></legend>
         <div class="grid2">
-          <label>소속 스튜디오 <b class="rq k-new-rq">*</b><input name="studio" maxlength="60" placeholder="스튜디오 이름 (프리랜서면 '프리랜서')"></label>
-          <label>시·도 <b class="rq k-new-rq">*</b><select name="sido" id="jsido"><option value="">선택</option></select></label>
-          <label>시·군·구<input name="sigungu" maxlength="30" placeholder="예: 용산구, 성남시 분당구"></label>
-          <label>스튜디오 주소 <small class="inl">선택 · 지도 핀 위치</small><input name="address" maxlength="120" placeholder="비우면 시·군·구 중심에 표시"></label>
+          <label><span class="lt">소속 스튜디오 <b class="rq k-new-rq">*</b></span><input name="studio" maxlength="60" placeholder="스튜디오 이름 (프리랜서면 '프리랜서')"></label>
+          <label><span class="lt">시·도 <b class="rq k-new-rq">*</b></span><select name="sido" id="jsido"><option value="">선택</option></select></label>
+          <label><span class="lt">시·군·구</span><input name="sigungu" maxlength="30" placeholder="예: 용산구, 성남시 분당구"></label>
+          <label><span class="lt">스튜디오 주소 <small class="inl">선택 · 지도 핀 위치</small></span><input name="address" maxlength="120" placeholder="비우면 시·군·구 중심에 표시"></label>
         </div>
       </fieldset>
 
       <fieldset class="k-nd">
         <legend>수업 문의 <small>공개됩니다 · 선택</small></legend>
         <div class="grid2">
-          <label>인스타그램<input name="ig" maxlength="40" placeholder="@garuda.korea" autocomplete="off"></label>
-          <label>수업 문의 연락처<input name="contact" maxlength="80" placeholder="전화번호 또는 카카오톡 오픈채팅 주소"></label>
+          <label><span class="lt">인스타그램</span><input name="ig" maxlength="40" placeholder="@garuda.korea" autocomplete="off"></label>
+          <label><span class="lt">수업 문의 연락처</span><input name="contact" maxlength="80" placeholder="전화번호 또는 카카오톡 오픈채팅 주소"></label>
         </div>
       </fieldset>
 
-      <label class="memo">요청 메모<textarea name="memo" rows="3" maxlength="300" id="jmemo" placeholder="수료 기수·시기를 적어 주시면 확인이 빨라집니다"></textarea></label>
+      <label class="memo"><span class="lt">요청 메모</span><textarea name="memo" rows="3" maxlength="300" id="jmemo" placeholder="수료 기수·시기를 적어 주시면 확인이 빨라집니다"></textarea></label>
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <label class="consent k-nd"><input type="checkbox" name="consent">
