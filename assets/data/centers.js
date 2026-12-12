@@ -1,7 +1,7 @@
 /* ============================================================
    GARUDA 인증센터 명단 — /studios/ [인증센터] 탭이 읽는다 (2026-12-12)
    ------------------------------------------------------------
-   인증센터 = Mat Foundation · Barre Foundation · Garuda Apparatus
+   인증센터 = Foundation 과정 (Mat, Barre, Apparatus) — Mat Foundation · Barre Foundation · Apparatus Foundation(Apparatus A)
              세 파운데이션 코스를 모두 이수한 원장 또는 소속 강사가 있는 스튜디오.
    명단은 본사(우리)가 자료를 받아 여기에 직접 적는다. 강사 자기 등록과 달리 홈페이지 신청 없음.
    ※ 게재 전 각 스튜디오에서 게재 동의를 받을 것 (상호·주소·연락처 공개)
