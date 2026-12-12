@@ -187,6 +187,11 @@ Mat Foundation 수강료는 2026-09-27 교육일정표 기준으로 230만 → 2
 **새 다크 섹션을 추가하면 그 목록에도 선택자를 넣을 것.**
 버튼은 마젠타 배경 + 흰 글자(대비 4.25:1, 본사와 동일).
 
+**로고 (2026-12-12)** — 본사 원본 벡터(iCloud `Bodynox /Logo/Garuda_*_spot_431U.eps.pdf`)를 SVG로 옮긴 파일이 `assets/img/logo/`에 있다.
+`garuda-mark(-white).svg`(원형 새 마크), `garuda-logo(-white).svg`(GARUDA + 슬로건), 파비콘(`favicon.svg`·`icon-48/192.png`·`apple-touch-icon.png`).
+헤더 마크·파비콘은 `site-shell.py` 가 넣는다. `/studios/` 는 마크를 `<symbol id="gmark">` 로 한 번 정의해 히어로 인증 마크·카드 배지·지도 핀·인증 기준에 쓴다.
+로고 모양·비율을 바꾸거나 다시 그리지 말 것(D'Silva Ltd. 등록상표). 공식 회색은 Pantone 431 ≈ `#5B6770`.
+
 - 제목: `Gowun Batang` (고운바탕, 한글 명조)
 - 본문·UI: `IBM Plex Sans KR`
 - **모든 숫자: `IBM Plex Mono`** + `font-variant-numeric: tabular-nums`

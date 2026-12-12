@@ -16,7 +16,7 @@ KAKAO = 'https://pf.kakao.com/_xexjbUT/chat'
 IG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
 
 HEADER = f'''<header id="hdr"><div class="wrap hd">
-  <a href="/" class="logo">GARUDA <span>ACADEMY</span> KOREA</a>
+  <a href="/" class="logo"><svg class="lm" viewBox="0 0 508 508" aria-hidden="true"><path d="M417.3 170.8C389.2 161.9 396.9 140.6 396.9 140.6C396.9 140.6 376.8 158.4 386.2 177.4C341.7 192.1 324.1 239.4 324.1 239.4C302.4 158.1 195 53.9 85.7 123.7C158.3 94.2 238.9 126.3 260.7 202C229 188.2 195 190.9 167.9 213.6C215.8 194.1 296.2 228.8 294.8 305.7C293.4 378.6 211.3 457.1 81.8 351.5C152.5 479 323.1 442.2 360.3 331.7C379 283.6 373.4 213.7 409.2 204.5C438.2 197.1 447.4 216.9 447.4 216.9C447.4 216.9 457.2 178.5 417.3 170.8ZM0 254.1C0 113.8 113.7 0.1 253.9 0.1C394.2 0.1 507.9 113.8 507.9 254.1C507.9 394.4 394.2 508 253.9 508C113.7 508 0 394.4 0 254.1"/></svg>GARUDA <span>ACADEMY</span> KOREA</a>
   <nav class="gnav" id="gnav" aria-label="주 메뉴">
     <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">인증센터·강사</a><a href="{KAKAO}" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
   </nav>
@@ -45,6 +45,10 @@ FOOTER = f'''<footer>
 
 CSS = '<link rel="stylesheet" href="/assets/css/site.css">'
 JS = '<script src="/assets/js/site.js" defer></script>'
+# 파비콘 = 가루다 공식 마크 (assets/img/logo/ — 원본: Garuda_bird_spot_431U.eps.pdf)
+ICON = ('<link rel="icon" href="/assets/img/logo/favicon.svg" type="image/svg+xml">\n'
+        '<link rel="icon" href="/assets/img/logo/icon-48.png" sizes="48x48" type="image/png">\n'
+        '<link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">')
 
 for rel in PAGES:
     p = ROOT / rel
@@ -54,6 +58,7 @@ for rel in PAGES:
     s, nh = re.subn(r'<header\b.*?</header>', lambda m: HEADER, s, count=1, flags=re.S)
     s, nf = re.subn(r'<footer\b.*?</footer>', lambda m: FOOTER, s, count=1, flags=re.S)
     if '/assets/css/site.css' not in s: s = s.replace('</head>', CSS + '\n</head>', 1)
+    if '/assets/img/logo/favicon.svg' not in s: s = s.replace('</head>', ICON + '\n</head>', 1)
     if '/assets/js/site.js' not in s: s = s.replace('</body>', JS + '\n</body>', 1)
     p.write_text(s, encoding='utf-8')
     print('✓', rel, '' if nh else '(header 없음)', '' if nf else '(footer 없음)')

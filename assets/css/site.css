@@ -88,3 +88,7 @@ footer .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .gfaq .faq details[open] summary::after{content:"−"}
 .gfaq .faq details p{padding:0 2px 18px;font-size:14.5px;color:var(--soft);max-width:70ch}
 .gfaq .faq details p a{color:var(--accent-tx);font-weight:600}
+
+/* 헤더 로고 앞 가루다 공식 마크 */
+.logo{display:inline-flex;align-items:center;gap:9px}
+.logo .lm{width:24px;height:24px;fill:#F4F5F5;flex:none}
