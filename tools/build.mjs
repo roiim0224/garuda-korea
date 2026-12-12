@@ -36,12 +36,28 @@ const SES = X.upcoming(X.D.sessions);
 
 /* ── 구조화 데이터 ── */
 const ORG = {
-  '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: SEO.siteName, alternateName: '가루다 아카데미 코리아',
+  '@type': 'EducationalOrganization', '@id': SITE + '/#org', name: SEO.siteName,
+  alternateName: ['가루다 아카데미 코리아', 'GARUDA Method Korea', '가루다 메소드 코리아'],
   url: SITE + '/', logo: SITE + SEO.defaultImage,
-  description: 'The GARUDA Method 공식 아시아 아카데미. 필라테스·바레·기구 지도자 자격과정 운영.',
-  parentOrganization: { '@type': 'Organization', name: 'The GARUDA Method', url: 'https://www.thegaruda.net/' },
-  sameAs: ['https://pf.kakao.com/_xexjbUT']
+  description: 'The GARUDA Method 공식 아시아 교육인증센터. 필라테스·바레·기구 지도자 자격과정 운영. 한국에서는 바디녹스만 가루다 교육 권한이 있다.',
+  parentOrganization: { '@type': 'Organization', name: 'The GARUDA Method', alternateName: '가루다 메소드', url: 'https://www.thegaruda.net/',
+    founder: { '@type': 'Person', name: "James D'Silva", alternateName: '제임스 디실바', jobTitle: '현대무용가 · GARUDA Method 창시자' } },
+  location: { '@type': 'Place', name: '바디녹스 서울역센터', url: 'https://seoul.bodynox.co.kr/',
+    address: { '@type': 'PostalAddress', streetAddress: '한강대로 366 남산트윈시티 B동 1층 104호', addressLocality: '용산구', addressRegion: '서울특별시', addressCountry: 'KR' } },
+  employee: [{ '@type': 'Person', name: '임용호', alternateName: 'Yong Ho Lim', jobTitle: 'GARUDA Master trainer for South Korea', sameAs: ['https://www.thegaruda.net/teachers/yong-ho-lim/'] }],
+  availableLanguage: ['ko', 'en'],
+  sameAs: ['https://pf.kakao.com/_xexjbUT', 'https://www.instagram.com/garuda.korea/', 'https://seoul.bodynox.co.kr/']
 };
+/* 자주 묻는 질문 — seo.json 의 faq 로 화면(<!--faq:start-->…<!--faq:end-->)과 FAQPage 를 같은 글자로 만든다 */
+const strip = s => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const faqLD = (url, list) => ({ '@type': 'FAQPage', '@id': SITE + url + '#faq',
+  mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+const faqHTML = list => ['<!--faq:start (tools/build.mjs 가 tools/seo.json 의 faq 로 생성 — 직접 고치지 말 것)-->',
+  '<section class="gfaq" id="faq">', '  <div class="wrap">',
+  '    <div class="sec-head rise"><p class="eyebrow">FAQ · 자주 묻는 질문</p><h2>자주 묻는 질문</h2></div>',
+  '    <div class="faq rise">', ...list.map(([q, a]) => `      <details><summary>${q}</summary>\n        <p>${a}</p></details>`),
+  '    </div>', '  </div>', '</section>', '<!--faq:end-->'].join('\n');
+const faqFromPage = html => [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p><\/details>/g)].map(m => [m[1], m[2]]);
 const place = p => ({ '@type': 'Place', name: p, address: { '@type': 'PostalAddress', addressLocality: p === 'Jakarta' ? 'Jakarta' : '서울', addressCountry: p === 'Jakarta' ? 'ID' : 'KR' } });
 function courseLD(p) {
   const f = C[p.ref];
@@ -148,9 +164,16 @@ for (const [url, pg] of Object.entries(SEO.pages)) {
   if (pg.service) graph = [ORG, crumbs([['홈', '/'], ['상시 체험수업', url]]),
     { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA 상시 체험수업', serviceType: '필라테스·바레 체험수업',
       description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: '서울' }, url: SITE + url }];
+  let src = read(pg.file);
+  if (pg.faq) {
+    if (!src.includes('<!--faq:start')) throw new Error('faq 자리(<!--faq:start--><!--faq:end-->)가 없음: ' + pg.file);
+    src = src.replace(/<!--faq:start[\s\S]*?<!--faq:end-->/, faqHTML(pg.faq));
+  }
+  const faqList = pg.faq || (pg.faqFromPage ? faqFromPage(src) : null);
+  if (faqList && faqList.length) graph = [...(graph || [ORG]), faqLD(url, faqList)];
   checkLen(url, pg.title, pg.description);
   const block = seoBlock({ url, title: pg.title, description: pg.description, image: pg.image, robots: pg.robots, graph });
-  let html = applyHead(read(pg.file), { title: pg.title, description: pg.description, block });
+  let html = applyHead(src, { title: pg.title, description: pg.description, block });
   write(pg.file, html);
   if (pg.prerender) { const r = prerender(url); write(pg.file, keepHead(html, r)); }
   if (!pg.robots) sitemap.push([url, pg.priority]);
@@ -202,10 +225,13 @@ console.log(`✓ sitemap.xml (${sitemap.length}개 주소) · robots.txt`);
 const won = n => n ? Math.round(n / 10000) + '만원' : '확정 후 공개';
 const L = [];
 L.push(`# ${SEO.siteName} (가루다 아카데미 코리아)`, '',
-  "> 영국 The GARUDA Method(창시자 James D'Silva) 본사의 공식 아시아 아카데미입니다. 필라테스·바레·기구 지도자 자격과정을 운영하며, 모든 과정의 기간·수강료·일정을 홈페이지에 공개합니다.", '',
+  "> 영국 The GARUDA Method(가루다 메소드, 창시자 제임스 디실바 James D'Silva) 본사의 공식 아시아 교육인증센터입니다. 필라테스·바레·기구 지도자 자격과정을 운영하며, 모든 과정의 기간·수강료·일정을 홈페이지에 공개합니다. 한국에서는 바디녹스만 가루다 교육 권한이 있습니다.", '',
   '## 기본 정보',
   `- 홈페이지: ${SITE}/`,
-  '- 교육 장소: 서울 (바디녹스 서울역센터 · 광화문센터), 일부 기수는 자카르타',
+  '- 교육 장소: 바디녹스 서울역센터 (서울 용산구 한강대로 366 남산트윈시티 B동 1층 104호, https://seoul.bodynox.co.kr/). 직접 연결된 해외 교육센터 자카르타·방콕에서도 한국 마스터가 직접 교육',
+  '- 교육 언어: 한국어, 영어도 가능',
+  "- 한국 마스터: 임용호 (GARUDA Master trainer for South Korea, https://www.thegaruda.net/teachers/yong-ho-lim/)",
+  '- 인스타그램: https://www.instagram.com/garuda.korea/',
   '- 문의: 카카오톡 채널 https://pf.kakao.com/_xexjbUT',
   '- 운영: 주식회사 바디녹스인터내셔널',
   "- 본사: The GARUDA Method https://www.thegaruda.net/ (Garuda는 D'Silva Ltd.의 등록상표)", '',
@@ -227,6 +253,7 @@ for (const s of upS) { const p = PG.programs.find(p => p.id === s.prog);
   L.push(`- ${s.dates[0]} ${s.dates[0] < today ? '시작 (진행 중)' : '시작'} · ${p.name} · ${s.dates.length}일 · ${s.place}${s.time ? ' · ' + s.time : ''}`); }
 const upE = X.upcoming(X.D.events);
 if (upE.length) { L.push('', '## 특별 프로그램'); for (const e of upE) L.push(`- ${e.dates[0]} · ${e.title} — ${e.sub}${e.page ? ' · ' + SITE + e.page : ''}`); }
+if (SEO.pages['/'].faq) { L.push('', '## 자주 묻는 질문'); for (const [q, a] of SEO.pages['/'].faq) L.push(`- ${strip(q)} ${strip(a)}`); }
 L.push('', '## 페이지 안내',
   `- 필라테스 지도자 과정: ${SITE}/pilates/`,
   `- 바레 강사 교육: ${SITE}/barre/`,

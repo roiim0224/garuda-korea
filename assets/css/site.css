@@ -77,3 +77,14 @@ footer .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:760px){.gwfeat{grid-template-columns:1fr}.gwfeat .gf-r{border-left:0;border-top:1px solid rgba(255,255,255,.12)}.gf-facts{grid-template-columns:repeat(2,auto)}}
 .subhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-family:'Gowun Batang',serif;font-size:19px;font-weight:700}
 .subhd small{font:500 12.5px/1 'IBM Plex Sans KR',sans-serif;color:var(--soft)}
+
+/* 자주 묻는 질문 (홈·바레·필라테스 — tools/build.mjs 가 seo.json 의 faq 로 생성) */
+.gfaq{border-top:1px solid var(--line)}
+.gfaq .faq{margin-top:26px;border-top:1px solid var(--line);max-width:860px}
+.gfaq .faq details{border-bottom:1px solid var(--line)}
+.gfaq .faq summary{cursor:pointer;list-style:none;padding:17px 30px 17px 2px;font-weight:600;font-size:15.5px;position:relative}
+.gfaq .faq summary::-webkit-details-marker{display:none}
+.gfaq .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 20px/1 'IBM Plex Mono',monospace;color:var(--accent-tx)}
+.gfaq .faq details[open] summary::after{content:"−"}
+.gfaq .faq details p{padding:0 2px 18px;font-size:14.5px;color:var(--soft);max-width:70ch}
+.gfaq .faq details p a{color:var(--accent-tx);font-weight:600}

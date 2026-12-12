@@ -247,3 +247,15 @@ python3 -m http.server 8000
 
 `file://`로 직접 열면 `/assets/data/courses.js`를 못 읽어 `/academy/`가 빈 화면이 된다.
 반드시 로컬 서버로 확인할 것.
+
+---
+
+## 자주 묻는 질문 · AEO (2026-12-12)
+
+- 홈·`/barre/`·`/pilates/` FAQ 는 `tools/seo.json` 의 `faq` 에 쓴다. `node tools/build.mjs` 가 화면(`<!--faq:start-->…<!--faq:end-->`)과
+  FAQPage JSON-LD 를 같은 글자로 만든다. 페이지 HTML 의 FAQ 를 직접 고치지 말 것(덮어씀). 홈 FAQ 는 llms.txt 에도 들어간다
+- `/experience/` 는 화면의 기존 `<details>` 를 읽어 FAQPage 만 만든다(`faqFromPage`)
+- 대표 확인 사실(2026-12-12): 과정 수 **10개** · 필라테스 지도 경험 없어도 수강 가능 · **영어 교육 가능** ·
+  한국에서는 바디녹스만 교육 권한 · 해외 교육센터 자카르타·방콕(한국 마스터 직접 교육) · 인스타 @garuda.korea ·
+  환불 FAQ 는 /refund/ 공개 규정을 그대로 옮김 (대표가 수정 없이 FAQ 에 포함, 위 "예시 데이터" 표시는 확인 후 정리할 것)
+- Organization JSON-LD 에 창시자(제임스 디실바)·임용호 마스터·서울역센터 위치·사용 언어(ko·en)를 넣었다. 서울역 사이트와 서로 링크
