@@ -18,7 +18,7 @@ IG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="
 HEADER = f'''<header id="hdr"><div class="wrap hd">
   <a href="/" class="logo">GARUDA <span>ACADEMY</span> KOREA</a>
   <nav class="gnav" id="gnav" aria-label="주 메뉴">
-    <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">공식 스튜디오</a><a href="{KAKAO}" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
+    <a href="/#what">가루다란</a><a href="/experience/">체험 수업</a><a href="/programs/">지도자과정</a><a href="/academy/">일정·신청</a><a href="/studios/">인증센터·강사</a><a href="{KAKAO}" class="gcta" target="_blank" rel="noopener">카톡 문의</a>
   </nav>
   <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="메뉴 열기"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>'''
@@ -31,7 +31,7 @@ FOOTER = f'''<footer>
       <div><h4>지도자과정</h4>
         <a href="/programs/">전체 과정 소개</a><a href="/academy/">교육 일정·신청</a><a href="/academy/#notes">자격·인증 안내</a><a href="/pilates/">필라테스 스튜디오 도입</a><a href="/barre/">바레 스튜디오 도입</a></div>
       <div><h4>GARUDA</h4>
-        <a href="/#what">가루다란</a><a href="/#founder">창시자 인터뷰</a><a href="/studios/">공식 스튜디오</a><a href="https://www.thegaruda.net/" rel="noopener">영국 본사 사이트</a></div>
+        <a href="/#what">가루다란</a><a href="/#founder">창시자 인터뷰</a><a href="/studios/">인증센터·강사</a><a href="https://www.thegaruda.net/" rel="noopener">영국 본사 사이트</a></div>
       <div><h4>문의</h4>
         <a href="{KAKAO}" target="_blank" rel="noopener">카카오톡 상담</a><a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener">{IG}Instagram</a><a href="tel:01023644499">전화 010-2364-4499</a></div>
     </div>

@@ -49,6 +49,7 @@ function doPost(e) {
     if (body.action === 'apply') return json(apply(body));
     if (body.action === 'confirm') return json(confirmPayment(body));
     if (body.action === 'fail') return json(markFail(body));
+    if (body.action === 'instructor') return json(instructorRequest(body));   // Instructors.gs
     return json({ ok: false, error: '알 수 없는 요청' });
   } catch (err) {
     console.error(err);
@@ -58,6 +59,7 @@ function doPost(e) {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'seats') return json({ ok: true, taken: seatsTaken() });
+  if (e && e.parameter && e.parameter.action === 'instructors') return json(instructorsPublic());   // Instructors.gs
   return json({ ok: true, service: 'GARUDA apply', time: new Date().toISOString() });
 }
 
@@ -229,7 +231,11 @@ function onOpen() {
     .addItem('선택한 행에 잔금 링크 보내기', 'sendBalanceLinks')
     .addItem('선택한 행 잔금 완납 처리', 'markBalanceDone')
     .addSeparator()
+    .addItem('인증강사: 선택한 요청 승인', 'approveInstructorRequests')
+    .addItem('인증강사: 선택한 요청 반려', 'rejectInstructorRequests')
+    .addSeparator()
     .addItem('시트 초기 설정 (처음 한 번)', 'setup')
+    .addItem('인증강사 탭 만들기 (처음 한 번)', 'setupInstructors')
     .addToUi();
 }
 
