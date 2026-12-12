@@ -108,6 +108,13 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 @media(max-width:520px){.jump a.sched{margin-left:0}}
 
 .block{padding-top:clamp(36px,5vw,58px);scroll-margin-top:190px}
+#b-q .faq{border-top:1px solid var(--line);max-width:860px}
+#b-q details{border-bottom:1px solid var(--line)}
+#b-q summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:600;font-size:15px;position:relative}
+#b-q summary::-webkit-details-marker{display:none}
+#b-q summary::after{content:'+';position:absolute;right:4px;top:14px;color:var(--accent-tx);font:400 18px/1 'IBM Plex Mono',monospace}
+#b-q details[open] summary::after{content:'−'}
+#b-q details p{margin:0 0 16px;color:var(--soft);font-size:14.5px;line-height:1.75}
 .bh{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
 .bh .n{font:500 12px/1 'IBM Plex Mono',monospace;color:var(--c);letter-spacing:.14em}
 .bh h3{font-size:clamp(20px,2.6vw,26px)}
@@ -322,6 +329,7 @@ footer nav a:hover{color:#fff}
 <script src="/assets/data/courses.js?v=3bf0b90d"></script>
 <script src="/assets/data/programs.js?v=a1e3f8b4"></script>
 <script src="/assets/data/schedule.js?v=8f2cfb50"></script>
+<script src="/assets/data/faq.js?v=f7348282"></script>
 <script>
 (function(){
 const D=window.GARUDA_PROGRAMS, C=window.GARUDA_COURSES||[];
@@ -444,6 +452,7 @@ function render(id,{scroll}={}){
   parts.push(['i','과정 소개'],['c','커리큘럼']);
   if(p.values.length) parts.push(['k','교육의 핵심가치']);
   if(photos.length&&!reel) parts.push(['g','교육 현장']);
+  parts.push(['q','자주 묻는 질문']);
   h+=`<nav class="jump" aria-label="이 과정 안에서 이동">${parts.map(([k,t])=>`<a href="#b-${k}" data-jump="${k}">${t}</a>`).join('')}</nav>`;
   h+=sesHTML(p);
 
@@ -461,6 +470,9 @@ function render(id,{scroll}={}){
     ${p.closing?`<p class="closing">${esc(p.closing)}</p>`:''}`);
   if(photos.length&&!reel) h+=B('g','교육 현장',`<div class="gal"><div class="slides" tabindex="0" aria-label="교육 현장 사진">${photos.map((x,i)=>`<figure><img src="${esc(photoSrc(x))}"${x.w?` width="${x.w}" height="${x.h}"`:''} alt="${esc(p.name)} 교육 현장 ${i+1}" loading="lazy"></figure>`).join('')}</div>
     <div class="galnav"><button type="button" data-g="-1" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" data-g="1" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><span class="cnt num">1 / ${photos.length}</span></div></div>`);
+  // 자주 묻는 질문 — assets/data/faq.js (빌드의 FAQPage 구조화 데이터와 같은 글)
+  const fq=window.GARUDA_FAQ?window.GARUDA_FAQ(p,f,SES,X):[];
+  if(fq.length) h+=B('q','자주 묻는 질문',`<div class="faq">${fq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`);
   h+=askHTML(p)+pnHTML(id);
   $d.innerHTML=h; afterRender(scroll);
 }

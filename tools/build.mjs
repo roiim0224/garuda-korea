@@ -29,7 +29,7 @@ const clip = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.len
 
 /* ── 데이터 불러오기 (브라우저와 같은 파일) ── */
 const ctx = { window: {}, Date, Math, JSON, console }; vm.createContext(ctx);
-for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/data/schedule.js']) vm.runInContext(read(f), ctx);
+for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/data/schedule.js', 'assets/data/faq.js']) vm.runInContext(read(f), ctx);
 const C = Object.fromEntries(ctx.window.GARUDA_COURSES.map(c => [c.id, c]));
 const PG = ctx.window.GARUDA_PROGRAMS, X = ctx.window.GARUDA_SCHED;
 const SES = X.upcoming(X.D.sessions);
@@ -196,6 +196,8 @@ for (const p of PG.programs) {
   const url = `/programs/${p.id}/`, f = C[p.ref];
   const { title, description } = metaOf(p); checkLen(url, title, description);
   const graph = [ORG, crumbs([['홈', '/'], ['교육과정 소개', '/programs/'], [p.name, url]]), courseLD(p)];
+  // 과정 FAQ — 화면과 같은 함수(assets/data/faq.js)로 만든다. 소개 준비중 과정은 화면에 FAQ가 없으므로 넣지 않는다
+  if (p.ready) graph.push(faqLD(url, ctx.window.GARUDA_FAQ(p, f, SES, X)));
   const block = seoBlock({ url, title, description, image: ogImage(p), robots: p.ready ? '' : 'noindex, follow', graph });
   const html = applyHead(TPL, { title, description, block });
   const file = `programs/${p.id}/index.html`;
