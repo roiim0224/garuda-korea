@@ -44,7 +44,8 @@ const ORG = {
     founder: { '@type': 'Person', name: "James D'Silva", alternateName: '제임스 디실바', jobTitle: '현대무용가 · GARUDA Method 창시자' } },
   location: { '@type': 'Place', name: '바디녹스 서울역센터', url: 'https://seoul.bodynox.co.kr/',
     address: { '@type': 'PostalAddress', streetAddress: '한강대로 366 남산트윈시티 B동 1층 104호', addressLocality: '용산구', addressRegion: '서울특별시', addressCountry: 'KR' } },
-  employee: [{ '@type': 'Person', name: '임용호', alternateName: 'Yong Ho Lim', jobTitle: 'GARUDA Master trainer for South Korea', sameAs: ['https://www.thegaruda.net/teachers/yong-ho-lim/'] }],
+  employee: [{ '@type': 'Person', name: '임용호', alternateName: 'Yong Ho Lim', jobTitle: 'GARUDA Master trainer for South Korea', sameAs: ['https://www.thegaruda.net/teachers/yong-ho-lim/'] },
+    { '@type': 'Person', name: '홍지영', alternateName: 'Hong Ji Young', jobTitle: 'GARUDA Master trainer for South Korea', sameAs: ['https://www.thegaruda.net/teachers/hong-ji-young/'] }],
   availableLanguage: ['ko', 'en'],
   sameAs: ['https://pf.kakao.com/_xexjbUT', 'https://www.instagram.com/garuda.korea/', 'https://seoul.bodynox.co.kr/']
 };
@@ -249,7 +250,7 @@ L.push(`# ${SEO.siteName} (가루다 아카데미 코리아)`, '',
   `- 홈페이지: ${SITE}/`,
   '- 교육 장소: 바디녹스 서울역센터 (서울 용산구 한강대로 366 남산트윈시티 B동 1층 104호, https://seoul.bodynox.co.kr/). 직접 연결된 해외 교육센터 자카르타·방콕에서도 한국 마스터가 직접 교육',
   '- 교육 언어: 한국어. 모든 수업(지도자 과정·원데이 클래스·Gateway) 영어로 진행 가능',
-  "- 한국 마스터: 임용호 (GARUDA Master trainer for South Korea, https://www.thegaruda.net/teachers/yong-ho-lim/)",
+  "- 한국 마스터 트레이너 (영국 본사 등록, Master trainer for South Korea): 임용호 Yong Ho Lim (https://www.thegaruda.net/teachers/yong-ho-lim/), 홍지영 Hong Ji Young (https://www.thegaruda.net/teachers/hong-ji-young/)",
   '- 인스타그램: https://www.instagram.com/garuda.korea/',
   '- 문의: 카카오톡 채널 https://pf.kakao.com/_xexjbUT',
   '- 운영: 주식회사 바디녹스인터내셔널',
