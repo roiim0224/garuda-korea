@@ -11,7 +11,10 @@
      sido:'서울', sigungu:'용산구',            // 지역 필터에 쓰임 (시·도는 '서울' '경기' '부산'처럼 짧게)
      address:'서울 용산구 한강대로 366 …',     // 공개 주소
      lat:37.55, lng:126.97,                   // 지도 핀 좌표 (주소를 주면 Claude가 채움)
-     since:2018,                              // 인증 연도
+     courses:[['Mat Foundation',2018], ['Barre Foundation',2019], ['Apparatus A',2020]],
+                                              // 이수한 과정과 연도 → 화면에 '2018 Mat Foundation' 처럼 연도순 표시
+                                              // (세 파운데이션 외 과정도 넣을 수 있음. 과정 이름은 programs.js 의 name 과 같게)
+     since:2018,                              // 인증 연도 (비우면 가장 이른 이수 연도)
      ig:'instagram_id', tel:'02-000-0000', url:'https://…' }   // 모두 선택
    ============================================================ */
 window.GARUDA_CENTERS = {

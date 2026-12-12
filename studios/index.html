@@ -128,7 +128,8 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .sname small{display:block;font:400 12.5px/1.5 'IBM Plex Sans KR',sans-serif;color:var(--soft);margin-top:3px}
 .since{font:500 11px/1 'IBM Plex Mono',monospace;color:var(--soft);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:5px 9px}
 .certs{display:flex;gap:6px;flex-wrap:wrap}
-.cert{font:500 11.5px/1 'IBM Plex Sans KR',sans-serif;padding:6px 10px;border-radius:999px;color:#fff;background:var(--c)}
+.cert{font:500 12px/1 'IBM Plex Sans KR',sans-serif;padding:6px 10px;border-radius:999px;color:#fff;background:var(--c);display:inline-flex;align-items:center;gap:6px}
+.cert .yr{font:600 11.5px/1 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;opacity:.85}
 .sinfo{border-top:1px solid var(--line-2);padding-top:11px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:4px}
 .sinfo b{color:var(--text);font-weight:500}
 .sinfo a{color:var(--accent-tx)}
@@ -174,6 +175,8 @@ header{position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px 
 .jform input:focus,.jform select:focus,.jform textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .rq{color:var(--accent-tx)}
 .courses{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.ci{display:flex;flex-direction:column;gap:6px}
+.ci .cy{padding:8px 10px!important;font-size:13.5px!important;border-color:var(--c)!important;width:auto!important}
 .courses label{flex-direction:row;cursor:pointer}
 .courses input{position:absolute;opacity:0;pointer-events:none}
 .courses span{display:inline-block;padding:9px 13px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:var(--r);font-size:13.5px;font-weight:500;color:var(--soft);background:#fff}
@@ -351,9 +354,8 @@ footer nav a:hover{color:#fff}
       </fieldset>
 
       <fieldset class="k-nd">
-        <legend>수료 과정 <b class="rq k-new-rq">*</b> <small>수료한 과정을 모두 고르세요</small></legend>
+        <legend>수료 과정 <b class="rq k-new-rq">*</b> <small>수료한 과정을 고르고 과정마다 수료 연도를 골라 주세요</small></legend>
         <div class="courses" id="jcourses"></div>
-        <label class="short"><span class="lt">마지막 수료 연도</span><select name="year" id="jyear"><option value="">선택</option></select></label>
       </fieldset>
 
       <fieldset class="k-nd">
@@ -378,7 +380,7 @@ footer nav a:hover{color:#fff}
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <label class="consent k-nd"><input type="checkbox" name="consent">
-        <span>이름·영문 이름·수료 과정·수료 연도·소속 스튜디오·지역·스튜디오 주소·인스타그램·수업 문의 연락처를 가루다 홈페이지 인증강사 명단과 지도에 공개하는 데 동의합니다. 본인 연락처·이메일은 공개되지 않으며 본인 확인과 결과 안내에만 씁니다. 삭제를 요청하면 명단에서 내립니다. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
+        <span>이름·영문 이름·수료 과정과 과정별 수료 연도·소속 스튜디오·지역·스튜디오 주소·인스타그램·수업 문의 연락처를 가루다 홈페이지 인증강사 명단과 지도에 공개하는 데 동의합니다. 본인 연락처·이메일은 공개되지 않으며 본인 확인과 결과 안내에만 씁니다. 삭제를 요청하면 명단에서 내립니다. <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
 
       <button type="submit" class="btn btn-p submit" id="jsubmit">등록 요청 보내기</button>
       <p class="formerr" id="jerr" role="alert"></p>
@@ -420,7 +422,7 @@ footer nav a:hover{color:#fff}
 
 <script src="/assets/data/config.js?v=4e774169"></script>
 <script src="/assets/data/programs.js?v=c2f55847"></script>
-<script src="/assets/data/centers.js?v=9d4702cb"></script>
+<script src="/assets/data/centers.js?v=83448a43"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -443,12 +445,20 @@ function contactHTML(c){
   return esc(c);
 }
 
+/* ── 수료 과정: "과정:연도" 문자열·{n,y}·[이름,연도] 모두 받아 [{n,y}] 연도순으로 ── */
+function norm(list){
+  return (list||[]).map(c=>Array.isArray(c)?{n:c[0],y:c[1]}:typeof c==='string'?(m=>m?{n:m[1].trim(),y:m[2]}:{n:c,y:''})(c.match(/^(.*?)\s*[:：]\s*(\d{4})$/)):c)
+    .map(c=>({n:String(c.n||''),y:String(c.y||'')})).filter(c=>c.n).sort((a,b)=>(a.y||'9999').localeCompare(b.y||'9999'));
+}
+const chips=list=>norm(list).map(c=>`<span class="cert" style="--c:${CATC[COURSE_CAT[c.n]]||'var(--ink-2)'}">${c.y?`<b class="yr">${esc(c.y)}</b>`:''}${esc(c.n)}</span>`).join('');
+function since(s){ const ys=norm(s.courses).map(c=>+c.y).filter(Boolean); return s.since||(ys.length?Math.min(...ys):'')||s.year||''; }
+
 /* ── 카드 ── */
 function centerCard(s,i){
   const ig=igURL(s.ig);
   return `<article class="scard" data-i="${i}">
-    <div class="stop"><h3 class="sname">${esc(s.name)}${s.en?`<small>${esc(s.en)}</small>`:''}</h3>${s.since?`<span class="since">since ${esc(s.since)}</span>`:''}</div>
-    <div class="certs"><span class="cert" style="--c:var(--mat)">Mat</span><span class="cert" style="--c:var(--barre)">Barre</span><span class="cert" style="--c:var(--app)">Apparatus</span></div>
+    <div class="stop"><h3 class="sname">${esc(s.name)}${s.en?`<small>${esc(s.en)}</small>`:''}</h3>${since(s)?`<span class="since">since ${esc(since(s))}</span>`:''}</div>
+    <div class="certs">${s.courses?chips(s.courses):'<span class="cert" style="--c:var(--mat)">Mat Foundation</span><span class="cert" style="--c:var(--barre)">Barre Foundation</span><span class="cert" style="--c:var(--app)">Garuda Apparatus</span>'}</div>
     <div class="sinfo">
       <span>지역 <b>${esc([s.sido,s.sigungu].filter(Boolean).join(' '))}</b></span>
       ${s.address?`<span>주소 <b>${esc(s.address)}</b></span>`:''}
@@ -460,8 +470,8 @@ function centerCard(s,i){
 function instCard(s,i){
   const ig=igURL(s.ig), ct=contactHTML(s.contact);
   return `<article class="scard" data-i="${i}">
-    <div class="stop"><h3 class="sname">${esc(s.name)}${s.en?`<small>${esc(s.en)}</small>`:''}</h3>${s.year?`<span class="since">${esc(s.year)} 수료</span>`:''}</div>
-    <div class="certs">${(s.courses||[]).map(c=>`<span class="cert" style="--c:${CATC[COURSE_CAT[c]]||'var(--ink-2)'}">${esc(c)}</span>`).join('')}</div>
+    <div class="stop"><h3 class="sname">${esc(s.name)}${s.en?`<small>${esc(s.en)}</small>`:''}</h3>${since(s)?`<span class="since">since ${esc(since(s))}</span>`:''}</div>
+    <div class="certs">${chips(s.courses)}</div>
     <div class="sinfo">
       <span>소속 <b>${esc(s.studio||'-')}</b></span>
       <span>지역 <b>${esc([s.sido,s.sigungu].filter(Boolean).join(' ')||'-')}</b></span>
@@ -515,7 +525,7 @@ function render(){
   if(F.region!=='all'&&!have.includes(F.region)) F.region='all';
   $('f-region').innerHTML='<span class="lbl">지역</span>'+[['all','전체'],...have.map(r=>[r,r])].map(([v,t])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${F.region===v}">${esc(t)}</button>`).join('');
   $('f-course').hidden=tab!=='instructors';
-  const list=all.filter(s=>(F.region==='all'||s.sido===F.region)&&(tab!=='instructors'||F.course==='all'||(s.courses||[]).includes(F.course)));
+  const list=all.filter(s=>(F.region==='all'||s.sido===F.region)&&(tab!=='instructors'||F.course==='all'||norm(s.courses).some(c=>c.n===F.course)));
   $('count').textContent=tab==='instructors'&&I===null?'명단을 불러오는 중…':`${tab==='centers'?'인증센터':'인증강사'} ${list.length}${tab==='centers'?'곳':'명'}`;
   $('slist').innerHTML=list.map(tab==='centers'?centerCard:instCard).join('');
   const em=$('empty');
@@ -562,11 +572,12 @@ new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ o.disconnec
 
 /* ── 등록·수정·삭제 요청 폼 ── */
 const form=$('jform');
-$('jcourses').innerHTML=PR.map(p=>`<label style="--c:${CATC[p.cat]}"><input type="checkbox" name="courses" value="${esc(p.name)}"><span>${esc(p.name)}</span></label>`).join('');
-const y=new Date().getFullYear(); for(let k=y;k>=2015;k--) $('jyear').insertAdjacentHTML('beforeend',`<option>${k}</option>`);
+const YEARS=(()=>{let o='<option value="">수료 연도</option>';for(let k=new Date().getFullYear();k>=2015;k--)o+=`<option value="${k}">${k}년</option>`;return o})();
+$('jcourses').innerHTML=PR.map(p=>`<div class="ci" style="--c:${CATC[p.cat]}"><label><input type="checkbox" name="courses" value="${esc(p.name)}"><span>${esc(p.name)}</span></label><select class="cy" aria-label="${esc(p.name)} 수료 연도" hidden>${YEARS}</select></div>`).join('');
+$('jcourses').addEventListener('change',e=>{ if(e.target.name==='courses'){ const sel=e.target.closest('.ci').querySelector('.cy'); sel.hidden=!e.target.checked; if(e.target.checked) sel.focus(); } });
 $('jsido').innerHTML+=SIDO.map(s=>`<option>${s}</option>`).join('');
 const HINT={new:'수료한 과정과 소속을 적어 주세요. 본사 확인 후 명단에 올라갑니다.',
-  edit:'바꿀 칸만 적어 주세요. 비운 칸은 지금 공개된 내용이 그대로 유지됩니다. 등록할 때 쓴 이름과 본인 연락처로 확인합니다.',
+  edit:'바꿀 칸만 적어 주세요. 비운 칸은 지금 공개된 내용이 그대로 유지됩니다. 수료 과정을 고르면 과정 목록 전체가 새로 고른 내용으로 바뀝니다(새 과정을 추가할 때는 기존 과정도 함께 골라 주세요). 등록할 때 쓴 이름과 본인 연락처로 확인합니다.',
   del:'등록할 때 쓴 이름과 본인 연락처를 적어 주세요. 확인 후 명단과 지도에서 내립니다.'};
 const BTN={new:'등록 요청 보내기',edit:'수정 요청 보내기',del:'삭제 요청 보내기'};
 function kind(){return form.kind.value}
@@ -581,20 +592,22 @@ syncKind();
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const k=kind(), v=n=>(form[n]&&form[n].value||'').trim(), err=$('jerr');
-  const courses=[...form.querySelectorAll('input[name=courses]:checked')].map(x=>x.value);
+  const picked=[...form.querySelectorAll('input[name=courses]:checked')].map(x=>({n:x.value,y:x.closest('.ci').querySelector('.cy').value}));
+  const courses=picked.map(c=>c.n+':'+c.y);
   const fail=m=>{err.textContent=m;err.classList.add('show')};
   err.classList.remove('show');
   if(!v('name')) return fail('이름을 적어 주세요.');
   if(v('phone').replace(/\D/g,'').length<9) return fail('본인 연락처를 정확히 적어 주세요.');
   if(k==='new'){
     if(!/^\S+@\S+\.\S+$/.test(v('email'))) return fail('검토 결과를 받을 이메일을 적어 주세요.');
-    if(!courses.length) return fail('수료한 과정을 하나 이상 골라 주세요.');
+    if(!picked.length) return fail('수료한 과정을 하나 이상 골라 주세요.');
     if(!v('studio')||!v('sido')) return fail('소속 스튜디오와 시·도를 적어 주세요.');
   }
+  const noYear=picked.find(c=>!c.y); if(k!=='del'&&noYear) return fail(`${noYear.n} 과정의 수료 연도를 골라 주세요.`);
   if(k!=='del'&&!form.consent.checked) return fail('공개 동의에 체크해 주세요.');
   if(!CFG.applyEndpoint) return fail('지금은 온라인 접수를 준비 중입니다. 카카오톡으로 요청해 주세요.');
   const body={action:'instructor',kind:k,name:v('name'),phone:v('phone'),email:v('email'),memo:v('memo'),website:v('website')};
-  if(k!=='del') Object.assign(body,{en:v('en'),courses:courses.join(', '),year:v('year'),studio:v('studio'),sido:v('sido'),sigungu:v('sigungu'),address:v('address'),ig:v('ig'),contact:v('contact'),consent:form.consent.checked});
+  if(k!=='del') Object.assign(body,{en:v('en'),courses:courses.join(', '),studio:v('studio'),sido:v('sido'),sigungu:v('sigungu'),address:v('address'),ig:v('ig'),contact:v('contact'),consent:form.consent.checked});
   const btn=$('jsubmit'); btn.disabled=true; btn.textContent='보내는 중…';
   try{
     const r=await fetch(CFG.applyEndpoint,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());
