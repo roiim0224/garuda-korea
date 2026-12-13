@@ -280,6 +280,15 @@ const pairOf = url => { const ko = /^\/(en|ja)\//.test(url) ? url.slice(3) : url
 /* 과정 페이지 짝 (틀이 있는 언어만) */
 const progAlt = id => ({ ko: `/programs/${id}/`, ...(TPL_EN ? { en: `/en/programs/${id}/` } : {}), ...(TPL_JA ? { ja: `/ja/programs/${id}/` } : {}) });
 
+/* 안내 글(/guide/…) — Article + 이동 경로. seo.json 의 article(제목), published·modified(날짜) */
+const GUIDE_LABEL = { ko: ['홈', '안내 글'], en: ['Home', 'Guides'], ja: ['ホーム', 'ガイド記事'] };
+function articleGraph(url, pg, lang) {
+  const pre = lang === 'ko' ? '' : '/' + lang, [h, gl] = GUIDE_LABEL[lang];
+  return [crumbs([[h, pre + '/'], [gl, pre + '/guide/'], [pg.article, url]]),
+    { '@type': 'Article', '@id': SITE + url + '#article', headline: pg.article, description: pg.description, inLanguage: lang,
+      datePublished: pg.published, dateModified: pg.modified || pg.published, image: [SITE + (pg.image || SEO.defaultImage)],
+      author: { '@id': SITE + '/#org' }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: SITE + url, isPartOf: { '@id': SITE + '/#site' } }];
+}
 /* 일본어 페이지 구조화 데이터 — 영어판과 같은 종류, 글자는 일본어 */
 function jaGraph(url, pg, faqList) {
   const page = { '@type': 'WebPage', '@id': SITE + url + '#page', url: SITE + url, name: pg.title, inLanguage: 'ja',
@@ -295,6 +304,7 @@ function jaGraph(url, pg, faqList) {
   if (pg.service) g.push(crumbs([home, ['随時体験レッスン', url]]),
     { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA 随時体験レッスン', serviceType: 'ピラティス・Barre 体験レッスン',
       description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: 'Seoul' }, url: SITE + url, availableLanguage: ['en', 'ko'] });
+  if (pg.article) g.push(...articleGraph(url, pg, 'ja'));
   if (faqList && faqList.length) g.push(faqLD(url, faqList));
   return g;
 }
@@ -313,6 +323,7 @@ function enGraph(url, pg, faqList) {
   if (pg.service) g.push(crumbs([home, ['Taster sessions', url]]),
     { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA taster sessions on request', serviceType: 'Pilates and barre taster class',
       description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: 'Seoul' }, url: SITE + url, availableLanguage: ['en', 'ko'] });
+  if (pg.article) g.push(...articleGraph(url, pg, 'en'));
   if (faqList && faqList.length) g.push(faqLD(url, faqList));
   return g;
 }
@@ -335,6 +346,7 @@ for (const [url, pg] of Object.entries(SEO.pages)) {
   if (pg.service) graph = [ORG, crumbs([['홈', '/'], ['상시 체험수업', url]]),
     { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA 상시 체험수업', serviceType: '필라테스·바레 체험수업',
       description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: '서울' }, url: SITE + url }];
+  if (pg.article && !/^\/(en|ja)\//.test(url)) graph = [ORG, ...articleGraph(url, pg, 'ko')];
   let src = read(pg.file);
   if (pg.faq) {
     if (!src.includes('<!--faq:start')) throw new Error('faq 자리(<!--faq:start--><!--faq:end-->)가 없음: ' + pg.file);
@@ -482,6 +494,8 @@ L.push('', '## 페이지 안내',
   `- 교육 일정·수강 신청: ${SITE}/academy/`,
   `- 상시 체험수업: ${SITE}/trial/`,
   `- 인증센터·인증강사 찾기: ${SITE}/studios/`,
+  `- 안내 글: ${SITE}/guide/`,
+  ...Object.entries(SEO.pages).filter(([u, p]) => p.article && u.startsWith('/guide/')).map(([u, p]) => `  - ${p.article}: ${SITE}${u}`),
   `- English: ${SITE}/en/`,
   `- 日本語: ${SITE}/ja/`,
   `- 취소·환불 규정: ${SITE}/refund/`, '');

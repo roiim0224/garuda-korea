@@ -175,6 +175,103 @@
       "description": "가루다 아카데미 코리아의 개인정보 처리 목적·항목·보유 기간, 처리 위탁, 쿠키 등 자동 수집 장치와 정보주체의 권리를 안내합니다.",
       "priority": "0.3"
     },
+    "/guide/": {
+      "file": "guide/index.html",
+      "priority": "0.5",
+      "title": "필라테스·바레 지도자 과정 안내 글 | 가루다 아카데미",
+      "description": "지도자 과정 기간과 비용, 바레 강사 자격증, PMA 보수교육 학점까지 자주 묻는 질문에 답하는 안내 글입니다."
+    },
+    "/guide/instructor-course-cost/": {
+      "file": "guide/instructor-course-cost/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/mat-foundation.jpg",
+      "published": "2026-12-13",
+      "article": "필라테스 지도자 과정, 기간과 비용은 얼마나 들까?",
+      "title": "필라테스 지도자 과정 기간·비용 총정리 | 가루다 아카데미",
+      "description": "가루다 지도자 과정 12개의 기간·총 시간·수강료, 얼리버드 20% 할인과 다가오는 교육 일정을 한 번에 정리했습니다.",
+      "faq": [
+        [
+          "가장 짧은 지도자 과정은 며칠인가요?",
+          "폼롤러(Chakra)·브릭(Graha)·슬링(Tara) 같은 소도구 과정이 3일 12시간으로 가장 짧고, 수강료는 120만원이에요. 매트·바·기구 과정은 6일 24시간이에요."
+        ],
+        [
+          "얼리버드 할인은 언제까지인가요?",
+          "기수마다 정해진 얼리버드 기간(보통 교육 시작 2~3주 전까지)에 신청하면 수강료의 20%가 할인돼요. 기간이 지나면 정상가로 바뀌어요. 기수별 마감일은 <a href=\"/academy/\">교육 일정</a>에 있어요."
+        ],
+        [
+          "장비를 새로 사야 하나요?",
+          "많은 과정이 스튜디오에 있는 장비로 시작할 수 있어요. Barre Foundation은 지금 있는 바를 그대로 쓰고, 매트·폼롤러·슬링·Garuda Apparatus는 가루다 정품을 구매할 수도 있어요."
+        ],
+        [
+          "필라테스 지도 경험이 없어도 되나요?",
+          "네, 가능해요. Advanced 과정을 빼면 선행 조건이 없고, 가루다 메소드만의 티칭법을 연습과 수련으로 익혀요."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "자주 묻는 질문"
+      ]
+    },
+    "/guide/barre-instructor-certification/": {
+      "file": "guide/barre-instructor-certification/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/barre-foundation.jpg",
+      "published": "2026-12-13",
+      "article": "바레 강사 자격증, 어떻게 따나요?",
+      "title": "바레 강사 자격증 따는 법 | 가루다 Barre 과정",
+      "description": "바레 강사 교육을 고를 때 확인할 것과 가루다 Barre Foundation 과정의 기간·수강료·자격 취득 순서를 정리했습니다.",
+      "faq": [
+        [
+          "바레를 가르쳐 본 적이 없어도 되나요?",
+          "네. 선행 조건 없이 들을 수 있어요. 가루다 메소드만의 티칭법이 있어 연습과 수련을 거쳐 충분히 강사로 활동할 수 있어요."
+        ],
+        [
+          "가루다 바 과정 기간과 수강료는요?",
+          "Barre Foundation은 6일 24시간, 250만원(1인 기준)이에요. 얼리버드 기간에 신청하면 20% 할인돼요."
+        ],
+        [
+          "바를 새로 사야 하나요?",
+          "아니요. 지금 스튜디오에 있는 바를 그대로 써요. 추가 장비 비용이 없어요."
+        ],
+        [
+          "자격은 어떻게 유지하나요?",
+          "인증시험에 합격하면 자격증이 발급되고, 발급 후 2년 안에 리뷰 과정을 1회 들으면 자격이 유지돼요. 미국 PMA 보수교육 학점으로도 인정돼요."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "자주 묻는 질문"
+      ]
+    },
+    "/guide/pma-continuing-education/": {
+      "file": "guide/pma-continuing-education/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "published": "2026-12-13",
+      "article": "필라테스 강사 보수교육, PMA 학점이란?",
+      "title": "필라테스 강사 보수교육, PMA 학점이란? | 가루다",
+      "description": "PMA 보수교육 학점(CEC)이 무엇이고 왜 필요한지, 가루다 지도자 과정과 가루다 자격 유지 방법을 정리했습니다.",
+      "faq": [
+        [
+          "가루다 지도자 과정은 모두 PMA 학점으로 인정되나요?",
+          "네. 매트·소도구·기구 과정 모두 미국 PMA 보수교육 학점으로 인정돼요."
+        ],
+        [
+          "과정별로 몇 학점이 인정되나요?",
+          "과정마다 다를 수 있어 신청 전에 카카오톡 채널로 물어보시면 확인해 드려요."
+        ],
+        [
+          "PMA 학점과 가루다 자격증은 다른가요?",
+          "네, 별개예요. 가루다 자격증은 각 과정의 인증시험에 합격하면 발급되고, 발급 후 2년 안에 리뷰 과정을 1회 들으면 유지돼요."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "자주 묻는 질문"
+      ]
+    },
     "/trial/": {
       "file": "trial/index.html",
       "title": "GARUDA 상시 체험수업 신청 | 가루다 아카데미",
@@ -384,6 +481,107 @@
       "description": "How GARUDA Academy Korea handles personal information: purposes, items, retention, processors, cookies and your rights.",
       "locale": "en_US"
     },
+    "/en/guide/": {
+      "file": "en/guide/index.html",
+      "priority": "0.5",
+      "locale": "en_US",
+      "title": "Pilates & Barre Instructor Course Guides | GARUDA Academy",
+      "description": "Answers to common questions about instructor courses: length and cost, barre instructor certification and PMA continuing education credits."
+    },
+    "/en/guide/instructor-course-cost/": {
+      "file": "en/guide/instructor-course-cost/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/mat-foundation.jpg",
+      "published": "2026-12-13",
+      "locale": "en_US",
+      "article": "How long does Pilates instructor training take, and what does it cost?",
+      "title": "Pilates Instructor Training: Length & Cost | GARUDA",
+      "description": "Length, total hours and fees of all 12 GARUDA instructor courses, the 20% early-bird discount and upcoming course dates in Seoul, all in one place.",
+      "faq": [
+        [
+          "What is the shortest instructor course?",
+          "The small-equipment courses such as foam roller (Chakra), brick (Graha) and sling (Tara) are the shortest at 3 days / 12 hours, with a fee of KRW 1,200,000. Mat, barre and apparatus courses run 6 days / 24 hours."
+        ],
+        [
+          "Until when does the early-bird discount apply?",
+          "Book within the early-bird period set for each intake (usually up to 2–3 weeks before the course starts) and you save 20% on the fee. After that, the regular fee applies. Deadlines for each intake are on the <a href=\"/en/academy/\">course dates</a> page."
+        ],
+        [
+          "Do I need to buy new equipment?",
+          "Many courses can start with equipment your studio already has. Barre Foundation uses the barre you already own, and for the mat, foam roller, sling and Garuda Apparatus courses you can also buy genuine GARUDA equipment."
+        ],
+        [
+          "Can I join without Pilates teaching experience?",
+          "Yes. Apart from the Advanced courses there are no prerequisites, and you learn the GARUDA Method's own teaching approach through practice and training."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ]
+    },
+    "/en/guide/barre-instructor-certification/": {
+      "file": "en/guide/barre-instructor-certification/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/barre-foundation.jpg",
+      "published": "2026-12-13",
+      "locale": "en_US",
+      "article": "How do you become a certified barre instructor?",
+      "title": "How to Become a Certified Barre Instructor | GARUDA Barre",
+      "description": "What to check when choosing barre instructor training, plus the length, fee and steps to certification on the GARUDA Barre Foundation course.",
+      "faq": [
+        [
+          "Can I join if I have never taught barre?",
+          "Yes. There are no prerequisites. The GARUDA Method has its own teaching approach, so with practice and training you can work confidently as an instructor."
+        ],
+        [
+          "How long is the GARUDA barre course and how much does it cost?",
+          "Barre Foundation runs 6 days / 24 hours and costs KRW 2,500,000 per person. Book within the early-bird period and you save 20%."
+        ],
+        [
+          "Do I need to buy a new barre?",
+          "No. You use the barre already in your studio, so there is no extra equipment cost."
+        ],
+        [
+          "How do I keep the qualification?",
+          "Pass the certification exam and you receive a certificate; take one review course within 2 years of issue to keep it valid. The course is also recognised for US PMA continuing education credits."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ]
+    },
+    "/en/guide/pma-continuing-education/": {
+      "file": "en/guide/pma-continuing-education/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "published": "2026-12-13",
+      "locale": "en_US",
+      "article": "Pilates instructor continuing education: what are PMA credits?",
+      "title": "Pilates Continuing Education: What Are PMA Credits? | GARUDA",
+      "description": "What PMA continuing education credits (CECs) are, why they matter, how GARUDA instructor courses count towards them and how to keep your GARUDA qualification.",
+      "faq": [
+        [
+          "Are all GARUDA instructor courses recognised for PMA credits?",
+          "Yes. Mat, small equipment and apparatus courses are all recognised for US PMA continuing education credits."
+        ],
+        [
+          "How many credits does each course give?",
+          "It can differ by course, so ask us on <a href=\"https://wa.me/821023644499\" target=\"_blank\" rel=\"noopener\">WhatsApp (+82 10-2364-4499)</a> before you apply and we will confirm."
+        ],
+        [
+          "Are PMA credits and the GARUDA certificate different?",
+          "Yes, they are separate. A GARUDA certificate is issued when you pass the certification exam for each course, and stays valid if you take one review course within 2 years of issue."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ]
+    },
     "/ja/": {
       "file": "ja/index.html",
       "priority": "0.8",
@@ -585,6 +783,107 @@
       "title": "個人情報保護方針 | GARUDA Academy Korea",
       "description": "GARUDA Academy Korea の個人情報の取り扱い：処理目的、収集項目、保有期間、処理委託、クッキー、情報主体の権利。",
       "locale": "ja_JP"
+    },
+    "/ja/guide/": {
+      "file": "ja/guide/index.html",
+      "priority": "0.5",
+      "locale": "ja_JP",
+      "title": "ピラティス・Barre 指導者コース ガイド | GARUDA Academy Korea",
+      "description": "指導者コースの期間と費用、Barre インストラクター資格、PMA 継続教育単位まで、よくある質問にお答えするガイド記事です。"
+    },
+    "/ja/guide/instructor-course-cost/": {
+      "file": "ja/guide/instructor-course-cost/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/mat-foundation.jpg",
+      "published": "2026-12-13",
+      "locale": "ja_JP",
+      "article": "ピラティス指導者コース、期間と費用はどれくらい？",
+      "title": "ピラティス指導者コースの期間と費用まとめ | GARUDA Academy Korea",
+      "description": "GARUDA 指導者コース全12コースの期間・総時間・受講料、20%の早期割引と今後の開講日程をひとつにまとめました。",
+      "faq": [
+        [
+          "いちばん短い指導者コースは何日間ですか？",
+          "フォームローラー（Chakra）・ブリック（Graha）・スリング（Tara）などの小道具コースが3日間12時間でいちばん短く、受講料は120万ウォンです。マット・バー・マシンのコースは6日間24時間です。"
+        ],
+        [
+          "早期割引はいつまでですか？",
+          "期ごとに定められた早期割引期間（通常は開講の2〜3週間前まで）にお申込みいただくと、受講料が20%割引になります。期間を過ぎると通常価格に戻ります。期ごとの締切日は<a href=\"/ja/academy/\">開講日程</a>でご確認いただけます。"
+        ],
+        [
+          "器具を新しく購入する必要はありますか？",
+          "多くのコースはスタジオにある器具で始められます。Barre Foundation は今あるバーをそのまま使い、マット・フォームローラー・スリング・Garuda Apparatus は GARUDA 純正品を購入することもできます。"
+        ],
+        [
+          "ピラティスの指導経験がなくても大丈夫ですか？",
+          "はい、受講できます。Advanced コースを除いて前提条件はなく、GARUDA メソッド独自の指導法を練習と修練を通して身につけます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ]
+    },
+    "/ja/guide/barre-instructor-certification/": {
+      "file": "ja/guide/barre-instructor-certification/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "image": "/assets/img/og/barre-foundation.jpg",
+      "published": "2026-12-13",
+      "locale": "ja_JP",
+      "article": "Barre インストラクターの資格はどう取る？",
+      "title": "Barre インストラクター資格の取り方 | GARUDA Barre コース",
+      "description": "Barre インストラクター養成を選ぶときに確認したいことと、GARUDA Barre Foundation コースの期間・受講料・資格取得の流れをまとめました。",
+      "faq": [
+        [
+          "Barre を教えた経験がなくても大丈夫ですか？",
+          "はい。前提条件なしで受講できます。GARUDA メソッド独自の指導法があり、練習と修練を重ねればインストラクターとして十分に活動できます。"
+        ],
+        [
+          "GARUDA Barre コースの期間と受講料は？",
+          "Barre Foundation は6日間24時間、250万ウォン（1名あたり）です。早期割引期間にお申込みいただくと20%割引になります。"
+        ],
+        [
+          "バーを新しく購入する必要はありますか？",
+          "いいえ。今スタジオにあるバーをそのまま使います。追加の器具費用はかかりません。"
+        ],
+        [
+          "資格はどのように維持しますか？",
+          "認定試験に合格すると資格証が発行され、発行後2年以内にレビューコースを1回受講すると資格が維持されます。米国 PMA 継続教育単位（CEC）としても認められます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ]
+    },
+    "/ja/guide/pma-continuing-education/": {
+      "file": "ja/guide/pma-continuing-education/index.html",
+      "priority": "0.6",
+      "prerender": true,
+      "published": "2026-12-13",
+      "locale": "ja_JP",
+      "article": "ピラティスインストラクターの継続教育、PMA 単位とは？",
+      "title": "ピラティスの継続教育、PMA 単位とは？ | GARUDA",
+      "description": "PMA 継続教育単位（CEC）とは何か、なぜ必要か、GARUDA 指導者コースとの関係と GARUDA 資格の維持方法をまとめました。",
+      "faq": [
+        [
+          "GARUDA 指導者コースはすべて PMA 単位として認められますか？",
+          "はい。マット・小道具・マシンのどのコースも米国 PMA 継続教育単位として認められます。"
+        ],
+        [
+          "コースごとに何単位認められますか？",
+          "コースによって異なる場合があるため、お申込み前に <a href=\"https://wa.me/821023644499\" target=\"_blank\" rel=\"noopener\">WhatsApp（+82 10-2364-4499）</a>でお問い合わせいただければご案内します。"
+        ],
+        [
+          "PMA 単位と GARUDA の資格証は別のものですか？",
+          "はい、別のものです。GARUDA の資格証は各コースの認定試験に合格すると発行され、発行後2年以内にレビューコースを1回受講すると維持されます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ]
     }
   },
   "limits": {
