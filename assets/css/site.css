@@ -107,3 +107,21 @@ footer .fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:360px){.mlang svg{display:none}}
 @media(max-width:430px){.hd .logo{font-size:14.5px!important;letter-spacing:.02em!important;gap:7px!important}.hd .logo .lm{width:21px;height:21px}.mlang{margin-left:8px;margin-right:2px}}
 @media(max-width:360px){.hd .logo{font-size:13px!important}}
+
+/* 영어 페이지: 메뉴 글자가 길어 1180px 이하에서는 모바일 메뉴(☰)로 */
+html[lang="en"] .hd .gnav{gap:clamp(12px,1.4vw,20px)}
+html[lang="en"] .hd .logo{margin-right:20px;flex:none}
+@media(max-width:1180px){
+  html[lang="en"] .menu-btn{display:inline-flex}
+  html[lang="en"] .hd .gnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--ink);padding:4px clamp(18px,5vw,60px) 20px;border-bottom:1px solid rgba(255,255,255,.12);
+    max-height:calc(100svh - 60px);overflow:auto;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+  html[lang="en"] header.menu-open .gnav{display:flex}
+  html[lang="en"] .hd .gnav a{padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px;opacity:.92}
+  html[lang="en"] .hd .gnav a[aria-current="page"]{box-shadow:none;color:var(--accent-lt)}
+  html[lang="en"] .hd .gnav .gcta{margin-top:16px;padding:15px;text-align:center;border-bottom:0}
+  html[lang="en"] .mlang{display:inline-flex;align-items:center;gap:4px;margin-left:auto;margin-right:6px;padding:5px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;
+    color:#fff;text-decoration:none;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;flex:none}
+  html[lang="en"] .hd .gnav .glang{display:none}
+}
+@media(max-width:430px){html[lang="en"] .hd .logo{margin-right:0}}
