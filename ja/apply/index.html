@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/js/analytics.js?v=3e06ae81"></script>
+<script src="/assets/js/engagement.js?v=94d9ee80" defer></script>
+<title>受講申込・予約金のお支払い | GARUDA Academy Korea</title>
+<meta name="description" content="GARUDA 指導者コースの受講申込書です。コースと開始日を選び、1コースにつき予約金30万ウォンをお支払いいただくと、1営業日以内に残金のお支払いリンクをお送りします。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://garudakorea.com/ja/apply/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#32383E;--ink-2:#3D444B;
+  --paper:#F4F5F5;--card:#FFFFFF;--line:#D6D6D6;--line-2:#E6E7E7;
+  --text:#222222;--soft:#62686D;--accent:#EC008C;--accent-tx:#C8007A;--accent-lt:#FF7AC2;
+  --mat:#5C6E67;--app:#4A6072;--aux:#8E4A72;--ok:#3C6B52;--warn:#B4552C;
+  --r:2px;--pad:clamp(16px,4vw,56px);
+}
+header,.top,footer{--accent-tx:var(--accent-lt)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:'IBM Plex Sans KR',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.wrap{max-width:860px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,select,textarea{font-family:inherit}
+
+header{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1140px}
+.logo{font-family:'Gowun Batang',serif;font-weight:700;font-size:16.5px;letter-spacing:.04em;text-decoration:none;color:#fff}
+.logo span{color:var(--accent-tx)}
+.hd nav{display:flex;gap:22px;font-size:13.5px}
+.hd nav a{color:#fff;text-decoration:none;opacity:.75}.hd nav a:hover{opacity:1}
+@media(max-width:700px){.hd nav{display:none}}
+
+.top{background:var(--ink);color:#fff;padding:clamp(30px,4.5vw,50px) 0 clamp(26px,3.5vw,36px)}
+.top .eyebrow{color:var(--accent-tx);margin-bottom:14px}
+.top h1{font-size:clamp(24px,4vw,36px);color:#fff}
+.top p{margin-top:12px;font-size:14.5px;font-weight:300;color:rgba(255,255,255,.78);max-width:56ch}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px;font-size:12.5px}
+.flow span{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.8)}
+.flow b{font-family:'IBM Plex Mono',monospace;color:var(--accent-tx);margin-right:5px}
+
+main{padding:clamp(26px,4vw,44px) 0 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3.5vw,32px);margin-bottom:14px}
+.card h2{font-size:20px;display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.card h2 .n{font:500 12px/1 'IBM Plex Mono',monospace;color:var(--accent-tx);letter-spacing:.12em}
+.card .desc{font-size:13.5px;color:var(--soft);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld label em{font-style:normal;color:var(--accent-tx);margin-left:3px}
+.fld small{display:block;font-size:12px;color:var(--soft);margin-top:5px}
+.fld input,.fld select{width:100%;padding:12px 13px;border:1px solid var(--line);background:#fff;border-radius:var(--r);font-size:15px;color:var(--text)}
+.fld input:focus,.fld select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(50,56,62,.1)}
+.fld.bad input,.fld.bad select{border-color:var(--warn)}
+.fld .err{display:none;color:var(--warn);font-size:12px;margin-top:5px}
+.fld.bad .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.cat{margin-top:18px}
+.cat:first-of-type{margin-top:0}
+.cat h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.course{border:1px solid var(--line);border-radius:var(--r);margin-bottom:6px;background:#fff;transition:border-color .15s}
+.course.on{border-color:var(--c);box-shadow:inset 3px 0 0 var(--c)}
+.course>label{display:flex;gap:12px;align-items:center;padding:13px 14px;cursor:pointer}
+.course input[type=checkbox]{width:19px;height:19px;accent-color:var(--c);flex:none}
+.course .nm{flex:1;min-width:0}
+.course .nm b{display:block;font-size:15px}
+.course .nm small{color:var(--soft);font-size:12.5px}
+.course .fee{font:500 13px/1.3 'IBM Plex Mono',monospace;color:var(--soft);text-align:right;white-space:nowrap}
+.course .pick{display:none;padding:0 14px 14px 45px}
+.course.on .pick{display:block}
+.pick .fld label{font-size:12.5px}
+.pick .manual{margin-top:8px;display:none}
+.pick .manual.show{display:block}
+.pick .none{font-size:12.5px;color:var(--soft);margin-bottom:8px}
+
+.sum{border-top:1px solid var(--line-2);margin-top:6px}
+.sum .li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.sum .li span:last-child{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sum .li small{display:block;color:var(--soft);font-size:12px}
+.sum .tot{font-weight:700;font-size:16px;border-bottom:0}
+.sum .tot span:last-child{color:var(--accent-tx)}
+.notice{margin-top:14px;padding:14px 16px;background:#FDF0F7;border:1px solid #F3C4DF;border-radius:var(--r);font-size:13.5px;line-height:1.7}
+.notice b{color:var(--accent-tx)}
+.agree{margin-top:10px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;font-size:14px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.agree details{border-top:1px solid var(--line-2);padding:10px 14px;font-size:12.5px;color:var(--soft)}
+.agree summary{cursor:pointer;font-weight:600;color:var(--text)}
+.agree dl{margin-top:8px;display:grid;grid-template-columns:80px 1fr;gap:4px 10px}
+
+.submit{width:100%;margin-top:18px;padding:18px;background:var(--accent);color:#fff;border:0;border-radius:var(--r);font:700 16px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
+.submit:hover{filter:brightness(.92)}
+.submit[disabled]{opacity:.55;cursor:wait}
+.formerr{display:none;margin-top:12px;color:var(--warn);font-size:13.5px;font-weight:600}
+.formerr.show{display:block}
+
+.lstep{border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:10px;background:#fff}
+.lstep h3{font-family:'IBM Plex Sans KR',sans-serif;font-size:15.5px;display:flex;gap:9px;align-items:center;margin-bottom:6px}
+.lstep h3 b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px/22px 'IBM Plex Mono',monospace;text-align:center}
+.lstep p{font-size:13.5px;color:var(--soft)}
+.lstep .go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:15px;border-radius:var(--r);font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:var(--accent)}
+.lstep .go.k{background:var(--ink)}
+.lstep .go:hover{filter:brightness(.92)}
+.copybox{margin-top:10px;display:none}.copybox.show{display:block}
+.copybox p{font-size:12.5px;font-weight:600;margin-bottom:6px;color:var(--ok)}.copybox p.err{color:var(--warn)}
+.copybox textarea{width:100%;height:170px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);font:400 12.5px/1.6 'IBM Plex Sans KR',sans-serif;resize:vertical}
+#payStep{display:none}
+#payStep.show{display:block}
+.paid-head{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#EFF6F1;border:1px solid #B9CBC0;border-radius:var(--r);font-size:13.5px;margin-bottom:14px;color:var(--ok);font-weight:600}
+#payment-method,#agreement{margin:0 -8px}
+
+.off{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:22px;margin-bottom:14px;font-size:14px}
+.off b{display:block;font-family:'Gowun Batang',serif;font-size:18px;margin-bottom:6px}
+.kbtn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:13px 18px;background:var(--accent);color:#fff;border-radius:var(--r);font-weight:600;font-size:14px;text-decoration:none}
+
+footer{background:var(--ink);color:rgba(255,255,255,.45);padding:26px 0;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:inherit;text-decoration:none}
+</style>
+<!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=b3699726">
+<link rel="icon" href="/assets/img/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header id="hdr"><div class="wrap hd">
+  <a href="/ja/" class="logo"><svg class="lm" viewBox="0 0 508 508" aria-hidden="true"><path d="M417.3 170.8C389.2 161.9 396.9 140.6 396.9 140.6C396.9 140.6 376.8 158.4 386.2 177.4C341.7 192.1 324.1 239.4 324.1 239.4C302.4 158.1 195 53.9 85.7 123.7C158.3 94.2 238.9 126.3 260.7 202C229 188.2 195 190.9 167.9 213.6C215.8 194.1 296.2 228.8 294.8 305.7C293.4 378.6 211.3 457.1 81.8 351.5C152.5 479 323.1 442.2 360.3 331.7C379 283.6 373.4 213.7 409.2 204.5C438.2 197.1 447.4 216.9 447.4 216.9C447.4 216.9 457.2 178.5 417.3 170.8ZM0 254.1C0 113.8 113.7 0.1 253.9 0.1C394.2 0.1 507.9 113.8 507.9 254.1C507.9 394.4 394.2 508 253.9 508C113.7 508 0 394.4 0 254.1"/></svg>GARUDA <span>ACADEMY</span> KOREA</a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー">
+    <a href="/ja/#what">GARUDAとは</a><a href="/ja/experience/">体験レッスン</a><a href="/ja/programs/">指導者コース</a><a href="/ja/academy/">日程・申込</a><a href="/ja/studios/">認定スタジオ</a><span class="glang"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><a href="/apply/" hreflang="ko" lang="ko">한국어</a><i>·</i><a href="/en/apply/" hreflang="en" lang="en">English</a></span><a href="https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81GARUDA%20Academy%20Korea%20%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" class="gcta" target="_blank" rel="noopener">WhatsAppで相談</a>
+  </nav>
+  <span class="mlang"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><a href="/apply/" hreflang="ko" lang="ko">KO</a><i>·</i><a href="/en/apply/" hreflang="en" lang="en">EN</a></span>
+  <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div></header>
+
+<section class="top"><div class="wrap">
+  <p class="eyebrow">Application</p>
+  <h1>受講申込書</h1>
+  <p>申込書のご記入とあわせて、1コースにつき予約金 <b class="num">30万ウォン</b> をお支払いいただきます。予約金のお支払いを確認後、1営業日以内に残金のお支払いリンクをお送りします。</p>
+  <div class="flow"><span><b>1</b>申込書を記入</span><span><b>2</b>予約金30万ウォンを決済</span><span><b>3</b>1営業日以内に残金リンクを送付</span><span><b>4</b>残金決済・登録完了</span></div>
+</div></section>
+
+<main><div class="wrap">
+
+  <div class="off" id="offline" hidden>
+    <b>オンライン申込は準備中です</b>
+    現在は WhatsApp で申込を受け付けています。ご希望のコースと開始日をお知らせいただければ、お支払い方法をご案内します。
+    <br><a class="kbtn" href="https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81GARUDA%20Academy%20Korea%20%E3%81%AE%E3%82%B3%E3%83%BC%E3%82%B9%E3%81%AB%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" target="_blank" rel="noopener">WhatsApp で申し込む</a> <a class="kbtn" href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener" style="background:var(--ink)">KakaoTalk</a>
+  </div>
+
+  <form id="form" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <section class="card">
+      <h2><span class="n">01</span>申込者情報</h2>
+      <p class="desc">資格証は英字のお名前で発行されます。パスポート、またはご希望の表記どおりにご記入ください。</p>
+      <div class="grid2">
+        <div class="fld"><label for="nameKo">お名前<em>*</em></label><input id="nameKo" name="nameKo" autocomplete="name" required maxlength="30"><small>漢字・かななど、ふだんお使いの表記でご記入ください。</small><p class="err">お名前をご記入ください。</p></div>
+        <div class="fld"><label for="nameEn">お名前（英字）<em>*</em></label><input id="nameEn" name="nameEn" autocomplete="off" required maxlength="60" placeholder="HANAKO YAMADA" style="text-transform:uppercase"><small>資格証にはこの表記を使用します。</small><p class="err">英字でご記入ください。（例：HANAKO YAMADA）</p></div>
+        <div class="fld"><label for="phone">携帯電話 / WhatsApp 番号<em>*</em></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+81 90 1234 5678"><small>国番号から入力してください（例：+81）。韓国の番号（010-…）でも構いません。ご連絡は WhatsApp で行います。</small><p class="err">番号をご確認ください。国番号から入力してください（例：+81 90 1234 5678）。</p></div>
+        <div class="fld"><label for="email">メールアドレス<em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"><small>決済の確認と残金のお支払いリンクをこのアドレスにお送りします。</small><p class="err">メールアドレスをご確認ください。</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">02</span>コース・開始日の選択</h2>
+      <p class="desc">お申し込みになるコースにチェックを入れ、開始日をお選びください。複数のコースを同時にお申し込みいただけます。</p>
+      <div id="courses"></div>
+      <p class="formerr" id="courseErr">コースを1つ以上選び、開始日をお選びください。</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">03</span>予約金のお支払い</h2>
+      <div class="sum" id="sum"></div>
+      <p class="notice">申込書とあわせて <b>1コースにつき予約金30万ウォン</b> をお支払いいただきます。<br><span id="balNotice"></span></p>
+      <div class="agree">
+        <label><input type="checkbox" id="agree" required><span><b>[必須]</b> 個人情報の収集・利用に同意します。</span></label>
+        <details><summary>内容を見る</summary>
+          <dl>
+            <dt>収集項目</dt><dd>お名前（英字表記を含む）、電話番号、メールアドレス、申込コース・開始日、決済履歴</dd>
+            <dt>利用目的</dt><dd>申込の確認、予約金・残金のお支払いのご案内、コース運営上のご連絡、資格証の発行</dd>
+            <dt>保有期間</dt><dd>資格維持の管理期間が終了するまで。関係法令により保存が必要な決済記録は、その期間保管します。</dd>
+          </dl>
+          同意を拒否することもできますが、その場合はお申し込みをお受けできません。
+        </details>
+      </div>
+      <div class="agree">
+        <label><input type="checkbox" id="agreeRefund" required><span><b>[必須]</b> キャンセル・返金規定を確認しました。</span></label>
+        <details><summary>規定を見る</summary>
+          <dl>
+            <dt>14日前まで</dt><dd>全額返金</dd>
+            <dt>13〜7日前</dt><dd>受講料の10%を違約金として差し引き</dd>
+            <dt>6〜3日前</dt><dd>受講料の30%を違約金として差し引き</dd>
+            <dt>2日前〜前日</dt><dd>受講料の50%を違約金として差し引き</dd>
+            <dt>当日以降</dt><dd>返金不可</dd>
+          </dl>
+          コース開始日を基準とし、違約金は受講料全額をもとに計算します。 <a href="/ja/refund/" target="_blank">規定の全文を見る</a>
+        </details>
+      </div>
+      <button class="submit" id="submit" type="submit">申し込んで予約金を決済する</button>
+      <p class="formerr" id="formErr"></p>
+    </section>
+  </form>
+
+  <section class="card" id="payStep">
+    <h2><span class="n">04</span>予約金の決済</h2>
+    <div class="paid-head">✓ 申込書を受け付けました・申込番号 <span class="num" id="orderIdTxt"></span></div>
+    <div id="payment-method"></div>
+    <div id="agreement"></div>
+    <button class="submit" id="payBtn" type="button">予約金を決済する</button>
+    <p class="formerr" id="payErr"></p>
+  </section>
+
+</div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <div><h4>体験レッスン</h4>
+        <a href="/ja/experience/#oneday">One Day クラス</a><a href="/ja/experience/#gateway">Gateway</a><a href="/ja/trial/">団体・随時体験レッスン</a></div>
+      <div><h4>指導者コース</h4>
+        <a href="/ja/programs/">全コース紹介</a><a href="/ja/academy/">日程・申込</a><a href="/ja/academy/#notes">資格・認定について</a><a href="/ja/pilates/">ピラティススタジオの方へ</a><a href="/ja/barre/">Barreスタジオの方へ</a></div>
+      <div><h4>GARUDA</h4>
+        <a href="/ja/#what">GARUDAとは</a><a href="/ja/#founder">創始者インタビュー</a><a href="/ja/studios/">認定センター・インストラクター</a><a href="https://www.thegaruda.net/" rel="noopener">英国本部サイト</a><a href="/apply/" hreflang="ko" lang="ko">한국어</a><a href="/en/apply/" hreflang="en" lang="en">English</a></div>
+      <div><h4>お問い合わせ</h4>
+        <a href="https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81GARUDA%20Academy%20Korea%20%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" target="_blank" rel="noopener">WhatsApp +82 10-2364-4499</a><a href="https://www.instagram.com/garuda.korea" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a><a href="https://pf.kakao.com/_xexjbUT/chat" target="_blank" rel="noopener">KakaoTalk</a></div>
+    </div>
+    <div class="fbot">
+      <span>GARUDA Academy Korea &amp; Asia</span>
+      <span>The Garuda Method は D'Silva Ltd. の登録商標です。</span>
+    </div>
+  </div>
+<div class="bizinfo" style="max-width:1140px;margin:18px auto 0;padding:14px clamp(16px,4vw,60px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;line-height:1.8;color:rgba(255,255,255,.5)"><b style="color:rgba(255,255,255,.72);font-weight:600">株式会社ボディノックスインターナショナル（Bodynox International Co., Ltd.）</b>・代表 イム・ヨンホ（Yong Ho Lim）・事業者登録番号 884-81-01065・通信販売業申告 第2021-ソウル龍山-0111号・電話 <a href="tel:+821023644499" style="color:inherit">+82 10-2364-4499</a><br>韓国ソウル市龍山区漢江大路366 南山ツインシティ B棟1階104号・メール <a href="mailto:roiim@naver.com" style="color:inherit">roiim@naver.com</a><br><a href="/ja/refund/" style="color:rgba(255,255,255,.72);text-decoration:underline">キャンセル・返金規定</a>・<a href="/ja/privacy/" style="color:rgba(255,255,255,.72);text-decoration:underline;font-weight:600">個人情報保護方針</a>・<a href="https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81GARUDA%20Academy%20Korea%20%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a></div>
+</footer>
+
+
+<script src="/assets/js/track.js?v=aa318820"></script>
+<script src="/assets/data/config.js?v=4e774169"></script>
+<script src="/assets/data/courses.js?v=3bf0b90d"></script>
+<script src="/assets/data/programs.js?v=a1e3f8b4"></script>
+<script src="/assets/data/programs.ja.js?v=bfd3c086"></script>
+<script src="/assets/data/schedule.js?v=8f2cfb50"></script>
+<script>
+/* ja.js 가 화면용으로 일본어로 바꾸기 전에, 신청 시트로 보낼 한국어 원본 값을 보관한다.
+   (신청서가 서버로 보내는 값은 한국어 페이지와 글자 하나까지 같아야 함 — 반·장소·시간·행사 이름) */
+window.GARUDA_KO=new WeakMap();
+(function(D){[...(D.sessions||[]),...(D.events||[])].forEach(x=>window.GARUDA_KO.set(x,{cls:x.cls,place:x.place,time:x.time,title:x.title,sub:x.sub}))})(window.GARUDA_SCHEDULE);
+</script>
+<script src="/assets/data/ja.js?v=7403e203"></script>
+<script>
+(function(){
+const CFG=window.GARUDA_CONFIG, X=window.GARUDA_SCHED, JA=window.GARUDA_JA, KO=window.GARUDA_KO;
+const ko=x=>KO.get(x)||x;   // 서버로 보낼 한국어 원본
+const PG=window.GARUDA_PROGRAMS, P=Object.fromEntries(PG.programs.map(p=>[p.id,p]));
+const CF=Object.fromEntries(window.GARUDA_COURSES.map(c=>[c.id,c]));
+const COLOR={Mat:'var(--mat)',Apparatus:'var(--app)',Auxiliary:'var(--aux)'};
+const DEP=CFG.deposit||300000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const won=n=>JA.krw(n);
+const man=n=>JA.krw(n);
+const WA=t=>'https://wa.me/821023644499?text='+encodeURIComponent(t||'こんにちは、GARUDA Academy Korea への申込について質問があります。');
+/* 서버·토스가 돌려주는 한국어 오류 문구 → 일본어 (화면 표시만) */
+const ERR={'필수 항목이 비어 있습니다.':'必須項目が入力されていません。','영문 이름을 확인해 주세요.':'英字のお名前をご確認ください。',
+  '이메일 주소를 확인해 주세요.':'メールアドレスをご確認ください。','교육 과정과 시작일을 선택해 주세요.':'コースと開始日をお選びください。',
+  '정원이 있는 프로그램은 한 번에 하나씩 신청해 주세요.':'定員のあるプログラムは1つずつお申し込みください。',
+  '참가비가 맞지 않습니다. 페이지를 새로고침한 뒤 다시 신청해 주세요.':'参加費が一致しません。ページを再読み込みしてから、もう一度お申し込みください。',
+  '죄송합니다. 이 날짜는 정원이 모두 찼습니다. 다른 날짜를 선택해 주세요.':'申し訳ありません。この日程は満席になりました。別の日程をお選びください。',
+  '처리 중 오류가 발생했습니다. 카카오톡으로 문의해 주세요.':'申込の処理中にエラーが発生しました。'};
+const jaErr=(s,d)=>!s?d:ERR[s]||(/[가-힣]/.test(s)?d:s);
+const T0=(()=>{const t=new Date();t.setHours(0,0,0,0);return t})();
+$('balNotice').textContent=CFG.balanceNotice;
+
+/* 연결 설정이 없으면 온라인 신청을 막고 WhatsApp 안내 */
+if(!CFG.applyEndpoint&&!CFG.depositPayLink){ $('offline').hidden=false; $('form').hidden=true; return; }
+/* 결제 링크 방식: 링크 한 번 = 예약금 30만원 → 신청서 한 장에 과정 하나 */
+const ONE=!!CFG.depositPayLink;
+/* ── 특별 프로그램(워크숍) 신청: /ja/apply/?e=행사id — 참가비 전액을 결제 링크로 ── */
+const EVQ=new URLSearchParams(location.search).get('e');
+const EV=EVQ?X.upcoming(X.D.events).find(e=>e.id===EVQ&&e.apply):null;
+const EVP=EV?(EV.tiers?X.tierPrice(EV):{now:EV.price,until:null,link:EV.payLink||''}):null;
+const mdw=d=>`${d.getMonth()+1}月${d.getDate()}日(${JA.WD[d.getDay()]})`;
+const EVON=EV?X.online(EV):false;   // 정원 있는 행사 + 결제 키 → 홈페이지 안에서 결제(승인 직전 정원 확인)
+const EVK=EV?ko(EV):null;
+const EVITEM=EV?{el:null,p:{id:'event:'+EV.id,name:`${EVK.title} (${EVK.sub})`},s:null,start:EV.dates[0],manual:false,
+  fee:EVP.now,pay:EVP.now,session:`${EVK.place} · ${EV.slots.map(x=>x[0]+' '+x[1]).join(' / ')}`}:null;
+if(EVQ&&!EV){ $('offline').hidden=false; $('offline').querySelector('b').textContent='受付が終了したか、存在しないプログラムです'; $('form').hidden=true; return; }
+if(EV){
+  document.querySelector('.top h1').textContent='特別プログラム申込';
+  document.querySelector('.top .eyebrow').textContent='Special Program';
+  document.querySelector('.top p:not(.eyebrow)').innerHTML=`申込書のご記入とあわせて、参加費 <b class="num">${man(EVP.now)}</b> をお支払いいただきます。`;
+  document.querySelector('.flow').innerHTML='<span><b>1</b>申込書を記入</span><span><b>2</b>参加費を決済</span><span><b>3</b>参加確定</span>';
+  const c2=$('courses').closest('.card');
+  c2.querySelector('h2').innerHTML='<span class="n">02</span>お申し込みのプログラム';
+  c2.querySelector('.desc').textContent='';
+  $('courses').innerHTML=`<div class="course on" style="--c:var(--accent)"><label style="cursor:default"><span class="nm"><b>${esc(EV.title)}</b><small>${esc(EV.sub)}・${X.rangeText(EV.dates)}・${esc(EV.place)}</small></span><span class="fee">${man(EVP.now)}</span></label>
+    <div class="pick" style="display:block">${EV.slots.map(x=>`<p style="font-size:13.5px;margin-bottom:4px"><b class="num">${esc(x[0])}</b> ${esc(x[1])}</p>`).join('')}
+    ${EV.tiers&&EV.tiers.length>1?`<p style="font-size:12.5px;color:var(--soft);margin-top:8px">申込時期別の参加費：${EV.tiers.map(([u,a])=>`${u?mdw(X.day(u))+'まで':'それ以降'} ${man(a)}`).join('・')}</p>`:''}</div></div>`;
+  $('courseErr').style.display='none';
+  const rf=$('agreeRefund').closest('.agree').querySelector('details');
+  if(rf) rf.innerHTML=`<summary>規定を見る</summary><dl><dt>レッスン開始前</dt><dd>お申し出により100%返金</dd><dt>レッスン開始後</dt><dd>返金不可</dd><dt>無断欠席</dt><dd>返金不可</dd></dl>キャンセルは <a href="${esc(WA('こんにちは、GARUDA Academy Korea の予約をキャンセルしたいです。'))}" target="_blank" rel="noopener">WhatsApp</a> または <a href="${esc(PG.kakao)}" target="_blank" rel="noopener">KakaoTalk</a> でご連絡ください。 <a href="/ja/refund/" target="_blank">規定の全文を見る</a>`;
+  /* 정규 과정용 문구 정리 (자격증·잔금 안내는 특별 프로그램에 해당 없음) */
+  document.querySelector('#nameKo').closest('.card').querySelector('.desc').textContent='参加確認のため、申込者情報をご記入ください。';
+  const em=$('email').parentNode.querySelector('small'); if(em) em.textContent='決済の確認をこのアドレスにお送りします。';
+  const en=$('nameEn').parentNode.querySelector('small'); if(en) en.textContent='';
+  const h3=[...document.querySelectorAll('.card h2')].find(h=>/予約金のお支払い/.test(h.textContent)); if(h3) h3.innerHTML='<span class="n">03</span>参加費のお支払い';
+  document.querySelector('.card .notice').innerHTML=`申込書とあわせて <b>参加費 ${man(EVP.now)}</b> をお支払いいただきます。${EVP.until?`（${mdw(EVP.until)}までのお申し込み価格）`:''}${EVON?`<br>申込書を送信すると、すぐに決済画面が開きます。定員${EV.cap}名に達した場合は決済できません。`:EVP.link?'':'<br>申込内容を確認後、1営業日以内に決済リンクをSMSとメールでお送りします。'}`;
+}
+/* 정원 있는 행사: 이미 마감이면 신청서를 막는다 (최종 확인은 결제 승인 직전 서버에서) */
+if(EV&&EV.cap) X.seats().then(t=>{ if(t&&(t[EV.id]||0)>=EV.cap){ const o=$('offline'); o.hidden=false; $('form').hidden=true;
+  o.innerHTML=`<b>この日程は満席です</b>別の日程をお選びください。この日程のキャンセル待ちをご希望の方は、WhatsApp でお知らせください。<br><a class="kbtn" href="/ja/academy/#oneday">ほかの日程を見る</a> <a class="kbtn" href="${esc(WA('こんにちは、GARUDA Academy Korea の '+mdw(X.day(EV.dates[0]))+' '+EV.title+' のキャンセル待ちを希望します。'))}" target="_blank" rel="noopener" style="background:var(--ink)">WhatsApp で問い合わせる</a>`; } });
+if(ONE&&!EV) document.querySelector('#courses').previousElementSibling.textContent='コースを1つ選び、開始日をお選びください。ほかのコースにもお申し込みの場合は、申込書をもう一度ご記入ください。';
+
+/* ── 과정 목록: 교육 일정(schedule.js)에서 시작일을 자동으로 가져온다 ── */
+const SES=X.upcoming(X.D.sessions).filter(x=>X.day(x.dates[0])>T0);   // 이미 시작한 기수는 제외
+const LIST=PG.categories.map(cat=>({cat,items:cat.courses.map(id=>P[id]).filter(p=>p&&(p.ready||p.ref)&&(p.ref||SES.some(s=>s.prog===p.id)||p.ready))}));
+const sessOf=id=>SES.filter(s=>s.prog===id);
+const feeOf=(p,s)=>{const c=CF[p.ref]; if(s) return X.price(s,c&&c.c).now; return c?c.c:0};
+const q=new URLSearchParams(location.search), preC=q.get('c'), preS=q.get('s');
+
+if(!EV) $('courses').innerHTML=LIST.filter(g=>g.items.length).map(g=>`<div class="cat" style="--c:${COLOR[g.cat.key]}"><h3>${esc(g.cat.key)}${g.cat.kr&&g.cat.kr!==g.cat.key?'・'+esc(g.cat.kr):''}</h3>${g.items.map(p=>{
+  const ss=sessOf(p.id), c=CF[p.ref];
+  return `<div class="course" data-id="${p.id}">
+    <label><input type="checkbox" value="${p.id}"><span class="nm"><b>${esc(p.name)}</b><small>${c?`${c.d}日間・${c.h}時間`:''}</small></span><span class="fee">${c?man(c.c):'受講料は確定後に公開'}</span></label>
+    <div class="pick"><div class="fld">
+      <label for="s-${p.id}">開始日</label>
+      ${ss.length?'':`<p class="none">まだ日程が決まっていません。ご希望の開始日を入力いただければ、日程が決まり次第ご連絡します。</p>`}
+      <select id="s-${p.id}" ${ss.length?'':'hidden'}>
+        <option value="">開始日を選択</option>
+        ${ss.map((s,k)=>{const pr=X.price(s,c&&c.c),d=X.day(s.dates[0]);
+          return `<option value="${k}">${JA.dmy(d)}(${X.wd(s.dates[0])})開始・${esc(s.cls)}・${esc(s.place)}${pr.regular?`・${man(pr.now)}${pr.until?'（早期割引）':''}`:''}</option>`}).join('')}
+        <option value="manual">希望日がない・日付を入力</option>
+      </select>
+      <div class="manual ${ss.length?'':'show'}"><input type="date" id="m-${p.id}" min="${X.iso(T0)}" aria-label="希望開始日"></div>
+      <p class="err">開始日をお選びください。</p>
+    </div></div></div>`}).join('')}</div>`).join('');
+
+function selected(){
+  if(EV) return [EVITEM];
+  return [...document.querySelectorAll('.course.on')].map(el=>{
+    const p=P[el.dataset.id], sel=$('s-'+p.id), ss=sessOf(p.id);
+    const useManual=!ss.length||sel.value==='manual';
+    const s=useManual?null:ss[+sel.value];
+    const start=useManual?$('m-'+p.id).value:(s?s.dates[0]:'');
+    return {el,p,s,start,manual:useManual,fee:feeOf(p,s)};
+  });
+}
+const sd=v=>v?JA.dmy(X.day(v)):'';
+function drawSum(){
+  if(EV){
+    $('sum').innerHTML=`<div class="li"><span>${esc(EV.title)}<small>${X.rangeText(EV.dates)}・${esc(EV.place)}</small></span><span>${won(EVP.now)}</span></div><div class="li tot"><span>お支払い参加費</span><span>${won(EVP.now)}</span></div>`;
+    $('submit').textContent=EVON||EVP.link?`申し込んで ${man(EVP.now)} を決済する`:'申込書を送信する';
+    return;
+  }
+  const it=selected();
+  $('sum').innerHTML=it.length?it.map(x=>`<div class="li"><span>${esc(x.p.name)}<small>${x.start?`開始 ${sd(x.start)}${x.s?`・${esc(x.s.cls)}・${esc(x.s.place)}`:'（希望日）'}`:'開始日未選択'}${x.fee?`・受講料 ${man(x.fee)}、残金 ${man(x.fee-DEP)}`:''}</small></span><span>${won(DEP)}</span></div>`).join('')
+    +`<div class="li tot"><span>今回お支払いの予約金</span><span>${won(DEP*it.length)}</span></div>`
+    :`<div class="li"><span style="color:var(--soft)">コースを選ぶと予約金が表示されます。</span><span></span></div>`;
+  $('submit').textContent=it.length?`申し込んで予約金 ${man(DEP*it.length)} を決済する`:'申し込んで予約金を決済する';
+  $('balNotice').textContent=(it[0]&&it[0].s&&it[0].s.balance)||CFG.balanceNotice;   // 기수마다 잔금 안내가 다를 수 있음
+}
+if(!EV) document.querySelectorAll('.course').forEach(el=>{
+  const cb=el.querySelector('input[type=checkbox]'),sel=el.querySelector('select'),man_=el.querySelector('.manual');
+  cb.addEventListener('change',()=>{
+    if(ONE&&cb.checked) document.querySelectorAll('.course.on').forEach(o=>{if(o!==el){o.classList.remove('on');o.querySelector('input[type=checkbox]').checked=false}});
+    el.classList.toggle('on',cb.checked);drawSum()});
+  sel.addEventListener('change',()=>{man_.classList.toggle('show',sel.value==='manual');el.querySelector('.fld').classList.remove('bad');drawSum()});
+  el.querySelector('input[type=date]').addEventListener('change',()=>{el.querySelector('.fld').classList.remove('bad');drawSum()});
+});
+/* 일정 페이지에서 넘어온 경우 과정·시작일 미리 선택 */
+if(preC&&document.querySelector(`.course[data-id="${preC}"]`)){
+  const el=document.querySelector(`.course[data-id="${preC}"]`),cb=el.querySelector('input'),sel=el.querySelector('select');
+  cb.checked=true;el.classList.add('on');
+  const k=sessOf(preC).findIndex(s=>s.dates[0]===preS); if(k>=0) sel.value=String(k);
+}
+drawSum();
+
+/* ── 검증 ── */
+const rules={
+  nameKo:v=>v.trim().length>=2,
+  nameEn:v=>/^[A-Za-z][A-Za-z .'-]{1,58}$/.test(v.trim()),
+  /* 한국 휴대폰(010…) 또는 국가번호를 포함한 해외 번호(숫자 8~15자리) */
+  phone:v=>{const d=v.replace(/\D/g,'');return /^01[016789]\d{7,8}$/.test(d)||(/^\s*(\+|00)/.test(v)&&d.length>=8&&d.length<=15)||(d.length>=10&&d.length<=15);},
+  email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())
+};
+Object.keys(rules).forEach(k=>$(k).addEventListener('input',()=>$(k).closest('.fld').classList.remove('bad')));
+function validate(){
+  let ok=true,first=null;
+  for(const [k,f] of Object.entries(rules)){const bad=!f($(k).value);$(k).closest('.fld').classList.toggle('bad',bad);if(bad){ok=false;first=first||$(k)}}
+  const it=selected(); $('courseErr').classList.toggle('show',!it.length); if(!it.length){ok=false;first=first||$('courses')}
+  it.forEach(x=>{if(!x.el)return;const bad=!x.start;x.el.querySelector('.pick .fld').classList.toggle('bad',bad);if(bad){ok=false;first=first||x.el}});
+  if(!$('agree').checked||!$('agreeRefund').checked){ok=false;$('formErr').textContent=!$('agree').checked?'個人情報の収集・利用に同意してください。':'キャンセル・返金規定をご確認のうえ、チェックを入れてください。';$('formErr').classList.add('show');first=first||(!$('agree').checked?$('agree'):$('agreeRefund'))}
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});if(first.focus)first.focus({preventScroll:true})}
+  return ok;
+}
+
+/* ── 제출 → 시트 저장 → 토스 결제 ── */
+async function post(data){
+  // Apps Script 웹 앱은 text/plain 으로 보내야 사전요청(CORS) 없이 응답을 읽을 수 있다
+  const r=await fetch(CFG.applyEndpoint,{method:'POST',body:JSON.stringify(data)});
+  return r.json();
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); $('formErr').classList.remove('show');
+  if(!validate()) return;
+  const btn=$('submit'); btn.disabled=true; btn.textContent='送信中…';
+  let src={}; try{src=JSON.parse(localStorage.getItem('garuda_src')||'{}')}catch(_){}
+  const it=selected();
+  /* 서버로 보내는 값은 한국어 페이지와 같다 (반·장소·시간은 ja.js 이전의 한국어 원본) */
+  const payload={action:'apply',website:$('form').website.value,
+    nameKo:$('nameKo').value.trim(),nameEn:$('nameEn').value.trim().toUpperCase(),
+    phone:$('phone').value.trim(),email:$('email').value.trim(),src,
+    items:it.map(x=>({progId:x.p.id,progName:x.p.name,start:x.start,manual:x.manual,fee:x.fee||'',pay:x.pay||'',
+      session:x.s?`${ko(x.s).cls} · ${ko(x.s).place} · ${ko(x.s).time}`:(x.session||'')}))};
+  try{
+    const res=CFG.applyEndpoint?await post(payload):{ok:true,orderId:'',amount:DEP*payload.items.length,local:true};
+    if(!res.ok) throw new Error(jaErr(res.error,'申込を受け付けることができませんでした。'));
+    gaEvent('generate_lead',{currency:'KRW',value:res.amount,course:payload.items.map(i=>i.progName).join(', '),start_date:payload.items.map(i=>i.start).join(', ')});
+    sessionStorage.setItem('garuda_order',JSON.stringify({orderId:res.orderId,amount:res.amount,name:payload.nameKo,event:!!EV,
+      items:EV?[`${EV.title} ${EV.sub}・${mdw(X.day(EV.dates[0]))} ${EV.slots[0][0]}・${EV.place}`]:payload.items.map(i=>i.progName+'・'+sd(i.start))}));
+    await startPayment(res,payload);
+  }catch(err){
+    $('formErr').textContent=jaErr(err.message,'申込を受け付けることができませんでした。')+' 繰り返し発生する場合は、WhatsApp でお問い合わせください。';
+    $('formErr').classList.add('show'); btn.disabled=false; drawSum();
+  }
+});
+
+/* ── 특별 프로그램 결제 ── */
+function eventPayment(res,payload){
+  $('form').hidden=true; $('payStep').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'});
+  $('agreement').hidden=true; $('payBtn').hidden=true;
+  $('orderIdTxt').textContent=res.orderId||'';
+  document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>参加費のお支払い';
+  $('payment-method').innerHTML=EVP.link
+    ?`<div class="lstep"><h3><b>1</b>参加費 ${won(EVP.now)} を決済</h3>
+       <p>トスペイメンツ（Toss Payments）の決済画面では、<b>申込書と同じお名前・携帯電話番号</b>でお支払いください。決済を確認後、参加確定のご案内をお送りします。</p>
+       <a class="go" id="payLinkGo" href="${esc(EVP.link)}" target="_blank" rel="noopener">${won(EVP.now)} を決済する</a></div>`
+    :`<div class="lstep"><h3><b>1</b>決済リンクのご案内</h3><p>申込を受け付けました。1営業日以内に ${won(EVP.now)} の決済リンクをSMSとメールでお送りします。</p></div>`;
+  const g=$('payLinkGo'); if(g) g.addEventListener('click',()=>gaEvent('begin_checkout',{currency:'KRW',value:EVP.now,course:EV.title,start_date:EV.dates[0]}));
+}
+
+/* ── 토스 결제 링크 방식 ── */
+function linkPayment(res,payload){
+  $('form').hidden=true; $('payStep').classList.add('show'); window.scrollTo({top:0,behavior:'smooth'});
+  $('agreement').hidden=true; $('payBtn').hidden=true;
+  const head=document.querySelector('.paid-head');
+  // 시트에 저장되지 않은 경우(연결 전)에는 '접수되었습니다'를 보여 주지 않는다
+  if(res.local) head.style.display='none'; else $('orderIdTxt').textContent=res.orderId;
+  document.querySelector('#payStep h2').innerHTML='<span class="n">04</span>申込を完了する';
+  const x=payload.items[0], p=P[x.progId];
+  const sx=(selected()[0]||{}).s||null;   // 고른 기수 — 전용 결제 링크·잔금 안내가 있으면 그것을 쓴다
+  const payLink=(sx&&sx.payLink)||CFG.depositPayLink, balNote=(sx&&sx.balance)||CFG.balanceNotice;
+  const text=['[GARUDA 受講申込]',
+    `コース：${p.name}`,
+    `開始日：${x.start}${x.manual?'（希望日）':''}`,
+    sx?`クラス・会場・時間：${sx.cls}・${sx.place}・${sx.time}`:'',
+    x.fee?`受講料：${won(x.fee)}（予約金 ${won(DEP)} + 残金 ${won(x.fee-DEP)}）`:'',
+    `お名前：${payload.nameKo}`,`お名前（英字）：${payload.nameEn}`,`携帯電話：${payload.phone}`,`メール：${payload.email}`,
+    res.orderId?`申込番号：${res.orderId}`:''].filter(Boolean).join('\n');
+  let n=0;
+  $('payment-method').innerHTML=
+    (res.local?`<div class="lstep"><h3><b>${++n}</b>WhatsApp で申込内容を送る</h3>
+      <p>ボタンを押すと、申込内容が入力された状態で WhatsApp が開きます。そのまま送信してください。（貼り付けが必要な場合に備えて、申込内容はコピーもされます。）</p>
+      <a class="go k" id="kakaoGo" href="${esc(WA(text))}" target="_blank" rel="noopener">WhatsApp で申込内容を送る</a>
+      <div class="copybox" id="copybox"><p id="copymsg"></p><textarea id="copytext" readonly></textarea></div></div>`:'')+
+    `<div class="lstep"><h3><b>${++n}</b>予約金 ${won(DEP)} を決済</h3>
+      <p>トスペイメンツ（Toss Payments）の決済画面では、<b>申込書と同じお名前・携帯電話番号</b>でお支払いください。決済画面は韓国語で表示されます。 ${esc(balNote)}</p>
+      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">予約金 ${won(DEP)} を決済する</a></div>`;
+  $('payLinkGo').addEventListener('click',()=>gaEvent('begin_checkout',{currency:'KRW',value:DEP,course:p.name,start_date:x.start}));
+  const k=$('kakaoGo');
+  if(k) k.addEventListener('click',()=>{
+    const box=$('copybox'),msg=$('copymsg'),ta=$('copytext'); ta.value=text; box.classList.add('show');
+    const ok=()=>{msg.className='';msg.textContent='✓ 申込内容をコピーしました。WhatsApp に入力されていない場合は、貼り付けて送信してください。'};
+    const fail=()=>{msg.className='err';msg.textContent='自動コピーができませんでした。下の文章を長押ししてコピーしてください。';ta.select()};
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(ok,()=>{try{ta.select();document.execCommand('copy')?ok():fail()}catch(e){fail()}});
+    else{try{ta.select();document.execCommand('copy')?ok():fail()}catch(e){fail()}}
+  });
+}
+
+/* 토스 SDK: 페이지를 열 때 미리 불러 두고, 10초 안에 안 뜨면 실패로 본다 (인스타그램 앱 안 브라우저 대비 — 바디녹스 공통 결제 가이드) */
+let tossP=null;
+function loadToss(){
+  if(window.TossPayments) return Promise.resolve();
+  if(tossP) return tossP;
+  tossP=new Promise((ok,no)=>{
+    let done=false; const end=f=>{if(!done){done=true;clearTimeout(t);f()}};
+    const t=setTimeout(()=>end(()=>{tossP=null;no(new Error('決済画面を読み込めませんでした。'))}),10000);
+    const s=document.createElement('script');s.src='https://js.tosspayments.com/v2/standard';
+    s.onload=()=>end(()=>window.TossPayments?ok():(tossP=null,no(new Error('決済画面を読み込めませんでした。'))));
+    s.onerror=()=>end(()=>{tossP=null;no(new Error('決済画面を読み込めませんでした。'))});
+    document.head.appendChild(s);
+  });
+  return tossP;
+}
+if(EVON&&CFG.tossClientKey) loadToss().catch(()=>{});
+/* 결제창이 안 뜰 때: 신청은 접수된 상태 → 결제 링크(있으면)·WhatsApp 으로 마무리 */
+function payFallback(res,msg){
+  const link=EV&&EVP&&EVP.link, wa=WA(`こんにちは、GARUDA Academy Korea の決済画面が開きませんでした。申込番号は ${res.orderId||''} です。`);
+  gaEvent('pay_sdk_fail',{course:EV?EV.title:'',reason:msg||''});
+  $('payment-method').innerHTML=`<div class="lstep"><h3><b>!</b>決済画面が開きませんでした</h3>
+    <p>申込は受け付けています（申込番号 <b class="num">${esc(res.orderId||'')}</b>）。${link?'下の決済リンクからお支払いいただくか、':''}申込番号を WhatsApp でお送りいただければ、すぐにお支払い方法をご案内します。
+    Instagram アプリでご覧の場合は、右上の ⋯ メニュー → <b>外部ブラウザで開く</b> から再度お試しいただくこともできます。</p>
+    <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${link?`<a class="go" href="${esc(link)}" target="_blank" rel="noopener">決済リンクで ${won(res.amount)} を支払う</a>`:''}
+    <a class="go" href="${esc(wa)}" target="_blank" rel="noopener" style="background:#25D366;color:#fff">WhatsApp で問い合わせる</a></p></div>`;
+  $('agreement').hidden=true; $('payBtn').hidden=true;
+}
+async function startPayment(res,payload){
+  if(EV&&!EVON) return eventPayment(res,payload);
+  if(!EV&&CFG.depositPayLink) return linkPayment(res,payload);
+  $('form').hidden=true; $('payStep').classList.add('show'); $('orderIdTxt').textContent=res.orderId;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(!CFG.tossClientKey){
+    $('payment-method').innerHTML='<p style="font-size:14px">オンライン決済は準備中です。申込は受け付けましたので、予約金のお支払い方法をSMSとメールでご案内します。</p>';
+    $('payBtn').hidden=true; return;
+  }
+  try{ await loadToss(); }catch(e){ return payFallback(res,e.message); }
+  /* '+82 10-1234-5678' · '010-1234-5678' → '01012345678', 그 밖의 번호는 '' */
+  const krMobile=v=>{let d=String(v).replace(/\D/g,'');if(/^8210/.test(d))d='0'+d.slice(2);return /^01[016789]\d{7,8}$/.test(d)?d:'';};
+  const toss=TossPayments(CFG.tossClientKey);
+  /* 결제 후 돌아올 주소만 일본어 페이지로 (서버는 이 주소를 쓰지 않는다). 나머지 값은 한국어 페이지와 같다 */
+  const req={orderId:res.orderId, orderName:res.orderName,
+    successUrl:location.origin+'/ja/apply/success/', failUrl:location.origin+'/ja/apply/fail/',
+    customerName:payload.nameKo, customerEmail:payload.email, ...(krMobile(payload.phone)?{customerMobilePhone:krMobile(payload.phone)}:{})};   // 토스에는 한국 휴대폰 번호일 때만 보낸다(해외 번호는 생략 — 선택 항목)
+  const label=`${EV?'参加費':'予約金'} ${won(res.amount)} を決済する`;
+  if(EV) document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>参加費のお支払い';
+  /* API 개별 연동 키(test_ck_/live_ck_) → 토스 결제창. 결제위젯 키(_gck_)면 아래 위젯 */
+  if(!/_gck_/.test(CFG.tossClientKey)){
+    const payment=toss.payment({customerKey:TossPayments.ANONYMOUS});
+    $('payment-method').innerHTML=`<div class="lstep"><h3><b>1</b>${EV?'参加費':'予約金'} ${won(res.amount)} を決済</h3><p>下のボタンを押すと、トスペイメンツ（Toss Payments）の決済画面が開きます。クレジットカードまたは簡易決済アプリでお支払いいただけます。恐れ入りますが、決済画面は韓国語のみの表示となります。${EV&&EV.cap?'決済の承認直前に、定員をもう一度確認します。':''}</p></div>`;
+    $('agreement').hidden=true; $('payBtn').textContent=label;
+    $('payBtn').onclick=async()=>{
+      $('payErr').classList.remove('show');
+      try{ await payment.requestPayment({method:'CARD', amount:{currency:'KRW',value:res.amount}, ...req,
+        card:{flowMode:'DEFAULT',useEscrow:false,useCardPoint:false,useAppCardOnly:false}}); }
+      catch(err){ $('payErr').textContent=jaErr(err.message,'決済を進めることができませんでした。'); $('payErr').classList.add('show'); }
+    };
+    return;
+  }
+  const widgets=toss.widgets({customerKey:TossPayments.ANONYMOUS});
+  await widgets.setAmount({currency:'KRW',value:res.amount});
+  await Promise.all([
+    widgets.renderPaymentMethods({selector:'#payment-method',variantKey:'DEFAULT'}),
+    widgets.renderAgreement({selector:'#agreement',variantKey:'AGREEMENT'})
+  ]);
+  $('payBtn').textContent=label;
+  $('payBtn').onclick=async()=>{
+    $('payErr').classList.remove('show');
+    try{
+      await widgets.requestPayment(req);
+    }catch(err){ $('payErr').textContent=jaErr(err.message,'決済を進めることができませんでした。'); $('payErr').classList.add('show'); }
+  };
+}
+})();
+</script>
+<script src="/assets/js/site.js?v=606a96d8" defer></script>
+</body>
+</html>
