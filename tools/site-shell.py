@@ -81,7 +81,7 @@ WA_JA = 'https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3
 HEADER_JA = '''<header id="hdr"><div class="wrap hd">
   <a href="/ja/" class="logo"><svg class="lm" viewBox="0 0 508 508" aria-hidden="true"><path d="M417.3 170.8C389.2 161.9 396.9 140.6 396.9 140.6C396.9 140.6 376.8 158.4 386.2 177.4C341.7 192.1 324.1 239.4 324.1 239.4C302.4 158.1 195 53.9 85.7 123.7C158.3 94.2 238.9 126.3 260.7 202C229 188.2 195 190.9 167.9 213.6C215.8 194.1 296.2 228.8 294.8 305.7C293.4 378.6 211.3 457.1 81.8 351.5C152.5 479 323.1 442.2 360.3 331.7C379 283.6 373.4 213.7 409.2 204.5C438.2 197.1 447.4 216.9 447.4 216.9C447.4 216.9 457.2 178.5 417.3 170.8ZM0 254.1C0 113.8 113.7 0.1 253.9 0.1C394.2 0.1 507.9 113.8 507.9 254.1C507.9 394.4 394.2 508 253.9 508C113.7 508 0 394.4 0 254.1"/></svg>GARUDA <span>ACADEMY</span> KOREA</a>
   <nav class="gnav" id="gnav" aria-label="メインメニュー">
-    <a href="/ja/#what">GARUDAとは</a><a href="/ja/experience/">体験レッスン</a><a href="/ja/programs/">指導者コース</a><a href="/ja/academy/">日程・申込</a><a href="/ja/studios/">認定スタジオ</a>{LANGS}<a href="{WA}" class="gcta" target="_blank" rel="noopener">WhatsAppで相談</a>
+    <a href="/ja/#what">GARUDAとは</a><a href="/ja/experience/">体験レッスン</a><a href="/ja/programs/">指導者コース</a><a href="/ja/academy/">日程・申込</a><a href="/ja/studios/">認定センター</a>{LANGS}<a href="{WA}" class="gcta" target="_blank" rel="noopener">WhatsAppで相談</a>
   </nav>
   {MLANGS}
   <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -91,7 +91,7 @@ FOOTER_JA = '''<footer>
   <div class="wrap">
     <div class="fnav">
       <div><h4>体験レッスン</h4>
-        <a href="/ja/experience/#oneday">One Day クラス</a><a href="/ja/experience/#gateway">Gateway</a><a href="/ja/trial/">団体・随時体験レッスン</a></div>
+        <a href="/ja/experience/#oneday">One Day クラス</a><a href="/ja/experience/#gateway">Gateway</a><a href="/ja/trial/">グループ・随時体験レッスン</a></div>
       <div><h4>指導者コース</h4>
         <a href="/ja/programs/">全コース紹介</a><a href="/ja/academy/">日程・申込</a><a href="/ja/academy/#notes">資格・認定について</a><a href="/ja/pilates/">ピラティススタジオの方へ</a><a href="/ja/barre/">Barreスタジオの方へ</a></div>
       <div><h4>GARUDA</h4>

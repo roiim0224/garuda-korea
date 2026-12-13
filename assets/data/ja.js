@@ -140,7 +140,7 @@
         ${e.desc ? `<p class="gf-desc">${esc(e.desc[e.desc.length - 1])}</p>` : ''}
       </div>
       <div class="gf-r">
-        <ol class="gf-tl">${slots.map(([t, n], i) => `<li><span class="t">${esc(t)}</span><span class="n">${esc(n)}<small>${i + 1}限目・50分</small></span></li>`).join('')}</ol>
+        <ol class="gf-tl">${slots.map(([t, n], i) => `<li><span class="t">${esc(t)}</span><span class="n">${esc(n)}<small>${i + 1}コマ目・50分</small></span></li>`).join('')}</ol>
         ${go}
         <p class="gf-note">${esc(e.place)}・${slots.length}つのレッスンすべてに参加</p>
       </div>
