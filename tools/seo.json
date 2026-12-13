@@ -47,11 +47,7 @@
           "환불 규정은 어떻게 되나요?",
           "지도자 과정은 교육 시작 14일 전까지 전액 환불, 13~7일 전 10%, 6~3일 전 30%, 2일 전~전날 50% 위약금을 공제하며, 교육 당일 이후는 환불되지 않아요. 자세한 내용은 <a href=\"/refund/\">취소·환불 규정</a>에 있어요."
         ]
-      ],
-      "alternates": {
-        "ko": "/",
-        "en": "/en/"
-      }
+      ]
     },
     "/experience/": {
       "file": "experience/index.html",
@@ -188,46 +184,205 @@
     },
     "/en/": {
       "file": "en/index.html",
-      "title": "GARUDA Academy Korea | GARUDA Instructor Training in English",
-      "description": "Official GARUDA Method academy for Asia. Instructor courses in Seoul, Jakarta and Bangkok, taught in English, with fees and dates.",
-      "priority": "0.7",
-      "prerender": true,
-      "locale": "en_US",
-      "alternates": {
-        "ko": "/",
-        "en": "/en/"
-      },
+      "priority": "0.8",
+      "title": "GARUDA Academy Korea | Pilates & Barre Instructor Training",
+      "description": "The official Asian academy of The GARUDA Method (London). Every instructor course's duration, fee and dates — Pilates, barre and apparatus — in Seoul and Asia. All classes can be taught in English.",
+      "faq": [
+        [
+          "What is GARUDA (the GARUDA Method)?",
+          "A movement method created by James D'Silva, a former contemporary dancer from the UK. It weaves together the precision of Pilates, the breath and asanas of yoga, Feldenkrais, the Alexander Technique, tai chi, Gyrotonic and the movement of contemporary dance. When Pilates alone did not help the lower-back and neck disc problems he developed as a dancer, he researched and built the method himself; it is now more than 20 years old. GARUDA Academy Korea is the official Asian training and certification centre of The GARUDA Method headquarters in London."
+        ],
+        [
+          "Which instructor courses are there?",
+          "12 courses covering mat, the dedicated GARUDA apparatus, barre and small equipment. Courses run 3–6 days (12–24 hours) and fees are KRW 1,200,000–2,500,000. Some course introductions are still being prepared; their duration and fee are published once confirmed. See every course's duration and fee on <a href=\"/en/programs/\">All courses</a>."
+        ],
+        [
+          "Are there any prerequisites?",
+          "None, except for the Advanced courses. You can start with any course."
+        ],
+        [
+          "Do I need Pilates teaching experience?",
+          "No. The GARUDA Method has its own way of teaching, so with practice and training you can work as an instructor."
+        ],
+        [
+          "How do I get and keep the certificate?",
+          "Pass the certification exam and you receive a certificate, recognised for PMA (USA) continuing education credits. Take one review course within two years of certification to keep it current."
+        ],
+        [
+          "Where are the courses held?",
+          "At Bodynox Seoul Station Centre (B-104, 1F, Namsan Twin City, 366 Hangang-daero, Yongsan-gu, Seoul). In Korea, only Bodynox is authorised to teach GARUDA. The Korean masters also teach in person at our directly connected training centres in Jakarta and Bangkok. Parking is free for 2 hours, then paid."
+        ],
+        [
+          "Can I take classes in English?",
+          "Yes. Every class — instructor courses, One Day classes and Gateway — can be taught in English."
+        ],
+        [
+          "Can I try GARUDA before an instructor course?",
+          "Yes — a 50-minute One Day class (KRW 50,000, up to 5 people) at Seoul Station Centre. Pick a date on <a href=\"/en/experience/\">Taster classes</a> and book straight away."
+        ],
+        [
+          "What is the refund policy?",
+          "For instructor courses: full refund up to 14 days before the start; 10% is deducted 13–7 days before, 30% 6–3 days before, and 50% from 2 days before to the day before. No refund from the first day of the course. Details: <a href=\"/en/refund/\">Cancellation &amp; refunds</a>."
+        ]
+      ],
       "faqHead": [
         "FAQ",
         "Frequently asked questions"
       ],
-      "note": "2026-12-12 영어 페이지. 과정·일정은 데이터 파일에서 읽음. 머리말·꼬리말은 페이지 안에 직접(site-shell.py 대상 아님)",
+      "locale": "en_US"
+    },
+    "/en/experience/": {
+      "file": "en/experience/index.html",
+      "priority": "0.7",
+      "faqFromPage": true,
+      "title": "GARUDA Taster Classes in Seoul | 50-min One Day class · Gateway",
+      "description": "50-minute GARUDA One Day classes (KRW 50,000) and Gateway (KRW 90,000) at the official GARUDA academy in Seoul. Check dates and places left, and book online.",
+      "locale": "en_US"
+    },
+    "/en/pilates/": {
+      "file": "en/pilates/index.html",
+      "priority": "0.7",
+      "image": "/assets/img/og/mat-foundation.jpg",
+      "courses": [
+        "chakra",
+        "brick-ghara",
+        "mat-foundation",
+        "mat-seated-standing"
+      ],
       "faq": [
         [
-          "What is the GARUDA Method?",
-          "A movement method created by contemporary dancer James D'Silva. It combines the precision of Pilates, the breath and postures of yoga, Feldenkrais, the Alexander Technique, tai chi and contemporary dance. GARUDA Academy Korea is the official Asian training centre of The GARUDA Method, London."
+          "Do I need to buy new equipment?",
+          "No. You can start with small equipment such as a mat, foam roller, blocks and sling. The shortest course is 3 days, 12 hours, KRW 1,200,000."
         ],
         [
-          "Can I take classes in English?",
-          "Yes. Every class can be taught in English — all instructor courses as well as the 50-minute taster classes and GARUDA Gateway. Tell us which course and dates you are interested in when you contact us on WhatsApp (+82 10-2364-4499), Instagram or KakaoTalk."
-        ],
-        [
-          "How long are the courses and how much do they cost?",
-          "There are 12 courses. They run 3–6 days (12–24 hours) and cost KRW 1.2M–2.5M. Booking in the early-bird period (usually until 2–3 weeks before the start) gives 20% off. Every fee and date is listed on this page."
+          "Can I run it as group classes?",
+          "Yes — the mat, foam roller, brick and barre courses can all be run as group classes."
         ],
         [
           "Do I need Pilates teaching experience?",
-          "No. There are no prerequisites except Advanced courses, and you do not need previous Pilates teaching experience."
+          "No. The GARUDA Method has its own way of teaching, so with practice and training you can work as an instructor."
         ],
         [
-          "Where are the courses held?",
-          "At Bodynox Seoul Station Centre (366 Hangang-daero, Yongsan-gu, Seoul). Our Korean master also teaches in person at partner centres in Jakarta and Bangkok. In Korea, only Bodynox is authorised to run GARUDA training."
-        ],
-        [
-          "Is the certificate recognised?",
-          "You receive a GARUDA certificate after passing the certification exam, and every course is recognised for PMA (Pilates Method Alliance, USA) continuing education credits. Keep your certification by taking one review course within 2 years."
+          "Are PMA credits recognised?",
+          "Every course is recognised for PMA (USA) continuing education credits. Pass the certification exam to receive a certificate, and keep it current with one review course within two years."
         ]
-      ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ],
+      "title": "Pilates Instructor Certification | GARUDA Academy Korea",
+      "description": "Add a new programme to your studio with one mat and a 3-day course. See GARUDA Pilates instructor course fees and work out when the course pays for itself.",
+      "locale": "en_US"
+    },
+    "/en/barre/": {
+      "file": "en/barre/index.html",
+      "priority": "0.7",
+      "image": "/assets/img/og/barre-foundation.jpg",
+      "courses": [
+        "barre-foundation",
+        "barre-advanced"
+      ],
+      "faq": [
+        [
+          "Do I need to buy a new barre?",
+          "No. You use the barre you already have in your studio. There is no extra equipment cost."
+        ],
+        [
+          "How long is the GARUDA Barre course and how much does it cost?",
+          "6 days, 24 hours, KRW 2,500,000 (per person)."
+        ],
+        [
+          "I've never taught barre — is that OK?",
+          "Yes. There are no prerequisites. The GARUDA Method has its own way of teaching, so with practice and training you can work as an instructor."
+        ],
+        [
+          "What changes for my studio after the course?",
+          "You join the worldwide network of GARUDA studios and become an internationally certified instructor, and you can use GARUDA Barre as the official class name."
+        ],
+        [
+          "Can I take classes in English?",
+          "Yes. Every class — instructor courses, One Day classes and Gateway — can be taught in English."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ],
+      "title": "Barre Instructor Training | GARUDA Barre Course",
+      "description": "GARUDA Barre instructor training that starts with the barre you already have. Dates and fees for the 6-day, 24-hour course, plus a member renewal calculator.",
+      "locale": "en_US"
+    },
+    "/en/programs/": {
+      "file": "en/programs/index.html",
+      "priority": "0.7",
+      "prerender": true,
+      "title": "GARUDA Instructor Courses | Mat · Small equipment · Apparatus",
+      "description": "All GARUDA instructor courses: mat, barre, chair, brick, chakra, sling and reformer — curriculum, dates and fees for each course.",
+      "locale": "en_US"
+    },
+    "/en/academy/": {
+      "file": "en/academy/index.html",
+      "priority": "0.7",
+      "prerender": true,
+      "title": "GARUDA Course Dates & Booking | 20% Early-bird",
+      "description": "GARUDA instructor course dates in Seoul and Jakarta: days, times, venues and fees for every intake, the 20% early-bird discount and special workshops.",
+      "locale": "en_US"
+    },
+    "/en/studios/": {
+      "file": "en/studios/index.html",
+      "priority": "0.5",
+      "faq": [
+        [
+          "What is a GARUDA Certified Center?",
+          "A studio whose owner or instructors have completed all the GARUDA Foundation courses (Mat, Barre, Apparatus). GARUDA headquarters checks the completion records before listing it, and Certified Centers may use the official GARUDA logo and official class names."
+        ],
+        [
+          "What is a GARUDA Certified Instructor?",
+          "An instructor who has completed at least one GARUDA instructor course and passed the certification exam. Instructors request to be listed on this page; headquarters checks the request against completion records, approves it and adds them to the list and map."
+        ],
+        [
+          "How do I register, update or remove an instructor listing?",
+          "Use the <a href=\"#join\">instructor request form</a> below: choose new listing, update or remove. Add the year you completed each course. We email you the result (usually within 2–3 business days)."
+        ],
+        [
+          "How does a studio become a Certified Center?",
+          "Once all three Foundation courses are complete, let us know on WhatsApp or KakaoTalk. Headquarters checks the completion records, asks for your consent to be listed and adds you. There is no online application form."
+        ],
+        [
+          "When did GARUDA certification start?",
+          "GARUDA Academy Korea began certifying instructors in 2018. Certification stays current with one review course within two years."
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "Frequently asked questions"
+      ],
+      "title": "Find GARUDA Certified Centers & Instructors | GARUDA Academy Korea",
+      "description": "Find GARUDA Certified Centers (Foundation courses Mat, Barre and Apparatus completed) and GARUDA Certified Instructors on the map, by region and course.",
+      "locale": "en_US"
+    },
+    "/en/trial/": {
+      "file": "en/trial/index.html",
+      "priority": "0.5",
+      "service": true,
+      "title": "GARUDA Taster Sessions on Request | GARUDA Academy Korea",
+      "description": "Taster sessions with a GARUDA master on the date and time you choose — 8 programmes including Apparatus, Reformer and Barre.",
+      "locale": "en_US"
+    },
+    "/en/refund/": {
+      "file": "en/refund/index.html",
+      "priority": "0.2",
+      "title": "Cancellation & Refund Policy | GARUDA Academy Korea",
+      "description": "GARUDA instructor course cancellation and refunds: full refund up to 14 days before the start, then cancellation fees of 10%, 30% and 50% by period.",
+      "locale": "en_US"
+    },
+    "/en/privacy/": {
+      "file": "en/privacy/index.html",
+      "priority": "0.2",
+      "title": "Privacy Policy | GARUDA Academy Korea",
+      "description": "How GARUDA Academy Korea handles personal information: purposes, items, retention, processors, cookies and your rights.",
+      "locale": "en_US"
     }
   },
   "limits": {

@@ -33,6 +33,13 @@ for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/da
 const C = Object.fromEntries(ctx.window.GARUDA_COURSES.map(c => [c.id, c]));
 const PG = ctx.window.GARUDA_PROGRAMS, X = ctx.window.GARUDA_SCHED;
 const SES = X.upcoming(X.D.sessions);
+/* 영어 페이지(/en/…)용 데이터 — en.js 가 장소·반 이름·과정 소개를 영어로 바꾼 상태 */
+const ctxE = { window: {}, Date, Math, JSON, console, navigator: { userAgent: 'build' } }; vm.createContext(ctxE);
+for (const f of ['assets/data/courses.js', 'assets/data/programs.js', 'assets/data/programs.en.js', 'assets/data/schedule.js',
+  'assets/data/faq.js', 'assets/data/faq.en.js', 'assets/data/en.js']) vm.runInContext(read(f), ctxE);
+const CE = Object.fromEntries(ctxE.window.GARUDA_COURSES.map(c => [c.id, c]));
+const PGE = ctxE.window.GARUDA_PROGRAMS, XE = ctxE.window.GARUDA_SCHED;
+const SESE = XE.upcoming(XE.D.sessions);
 
 /* ── 구조화 데이터 ── */
 const ORG = {
@@ -90,6 +97,58 @@ function eventLD(e) {
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
     location: place(e.place), organizer: { '@id': SITE + '/#org' }, description: desc,
     offers: { '@type': 'Offer', price: now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: e.page ? SITE + e.page : e.apply ? `${SITE}/apply/?e=${e.id}` : `${SITE}/academy/#events` } };
+}
+/* 영어판 Course·Event (en 데이터) */
+const ADDR_EN = { '@type': 'PostalAddress', streetAddress: 'B-104, 1F, Namsan Twin City, 366 Hangang-daero', addressLocality: 'Yongsan-gu', addressRegion: 'Seoul', addressCountry: 'KR' };
+const placeEn = p => (p === 'Seoul Station Centre' || p === '서울역센터')
+  ? { '@type': 'Place', name: 'Bodynox Seoul Station Centre', address: ADDR_EN }
+  : { '@type': 'Place', name: p, address: { '@type': 'PostalAddress', addressLocality: p === 'Jakarta' ? 'Jakarta' : 'Seoul', addressCountry: p === 'Jakarta' ? 'ID' : 'KR' } };
+function descOfEn(p) {
+  const f = CE[p.ref], body = (p.intro || []).filter(t => !t.startsWith('### ')).join(' ');
+  const facts = f ? ` ${f.d} days, ${f.h} hours · KRW ${f.c.toLocaleString('en-US')}.` : '';
+  return clip((p.ready && body ? body : `The ${p.name} instructor course introduction is being prepared.`), 160 - facts.length) + facts;
+}
+function courseLDen(p) {
+  const f = CE[p.ref];
+  const inst = SESE.filter(s => s.prog === p.id).map(s => {
+    const pr = XE.price(s, f && f.c);
+    return { '@type': 'CourseInstance', courseMode: 'Onsite', startDate: s.dates[0], endDate: s.dates[s.dates.length - 1], location: placeEn(s.place),
+      courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1D', repeatCount: s.dates.length },
+      ...(pr.regular ? { offers: { '@type': 'Offer', price: pr.now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: `${SITE}/en/apply/?c=${p.id}&s=${s.dates[0]}`, category: 'Paid', ...(pr.until ? { priceValidUntil: ymd(pr.until) } : {}) } } : {}) };
+  });
+  return { '@type': 'Course', '@id': `${SITE}/en/programs/${p.id}/#course`, name: `${p.name} Instructor Course`, description: descOfEn(p),
+    url: `${SITE}/en/programs/${p.id}/`, provider: { '@id': SITE + '/#org' }, inLanguage: 'en', courseCode: p.id,
+    ...(f ? { timeRequired: `PT${f.h}H`, offers: { '@type': 'Offer', price: f.c, priceCurrency: 'KRW', category: 'Paid' } } : {}),
+    ...(inst.length ? { hasCourseInstance: inst } : {}) };
+}
+function eventLDen(e) {
+  const now = e.tiers ? XE.tierPrice(e).now : e.price;
+  const slots = e.slots || [], t0 = slots[0] && slots[0][0], tl = slots.length && slots[slots.length - 1][0];
+  const prog = slots[0] && slots[0][2];
+  const img = prog && fs.existsSync(path.join(ROOT, `assets/img/og/${prog}.jpg`)) ? `/assets/img/og/${prog}.jpg` : SEO.defaultImage;
+  const desc = e.desc ? e.desc.join(' ')
+    : `A ${e.mins || 50}-minute GARUDA ${e.sub} One Day class led by a GARUDA master. Up to ${e.cap} people · KRW ${now.toLocaleString('en-US')} · ${e.place === 'Seoul Station Centre' ? 'Bodynox Seoul Station Centre, Seoul' : e.place}. Experience GARUDA movement before an instructor course. Can be taught in English.`;
+  return { '@type': 'Event', name: `${e.title} — ${e.sub}`, startDate: KST(e.dates[0], t0), endDate: KST(e.dates[e.dates.length - 1], tl && addMin(tl, e.mins || 50)),
+    image: [SITE + img], inLanguage: 'en',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+    location: placeEn(e.place), organizer: { '@id': SITE + '/#org' }, description: desc,
+    offers: { '@type': 'Offer', price: now, priceCurrency: 'KRW', availability: 'https://schema.org/InStock', url: e.apply ? `${SITE}/en/apply/?e=${e.id}` : `${SITE}/en/academy/#events` } };
+}
+function metaOfEn(p) {
+  const f = CE[p.ref], d = f ? f.d : p.days, h = f ? f.h : p.hours;
+  const title = `${p.name} Instructor Course | GARUDA Academy Korea`;
+  const facts = d ? `${d} days, ${h} hours${f ? ` · KRW ${f.c.toLocaleString('en-US')}` : ''}. ` : '';
+  const description = p.ready
+    ? `GARUDA ${p.name} instructor course in Seoul. ${facts}Curriculum, dates, photos and video. Can be taught in English.`
+    : `The GARUDA ${p.name} instructor course introduction is being prepared. Ask us on WhatsApp about dates.`;
+  return { title, description };
+}
+/* 한글이 남은 영어 페이지 경고 (머리말·스크립트·주석·폼 값 제외, 강사가 직접 입력한 명단은 예외로 볼 것) */
+function checkHangul(url, html) {
+  let b = html.replace(/<head>[\s\S]*<\/head>/, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<header\b[\s\S]*?<\/header>/, '').replace(/<footer\b[\s\S]*?<\/footer>/, '').replace(/\svalue="[^"]*"/g, '');
+  const hits = (b.match(/[^<>]{0,25}[가-힣][^<>]{0,25}/g) || []).map(x => x.trim()).filter(Boolean);
+  if (hits.length) console.warn(`  ⚠ ${url} 한글 ${hits.length}곳: ${hits.slice(0, 4).join(' | ')}`);
 }
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) });
 const ld = graph => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
@@ -160,6 +219,29 @@ function prerender(url) {
 const keepHead = (fresh, rendered) => rendered.replace(/<head>[\s\S]*<\/head>/, fresh.match(/<head>[\s\S]*<\/head>/)[0]);
 
 const TPL = read('programs/index.html');   // 과정 페이지 틀 (개요 페이지를 미리 그리기 전에 읽어 둔다)
+const TPL_EN = fs.existsSync(path.join(ROOT, 'en/programs/index.html')) ? read('en/programs/index.html') : null;   // 영어 과정 페이지 틀
+/* 한국어 /x/ ↔ 영어 /en/x/ 짝 — 둘 다 seo.json 에 있으면 hreflang 을 자동으로 붙인다 */
+const pairOf = url => { const ko = url.startsWith('/en/') ? url.slice(3) : url, en = '/en' + ko;
+  return SEO.pages[ko] && SEO.pages[en] ? { ko, en } : null; };
+
+/* 영어 페이지 구조화 데이터 — 한국어와 같은 종류, 글자는 영어 */
+function enGraph(url, pg, faqList) {
+  const page = { '@type': 'WebPage', '@id': SITE + url + '#page', url: SITE + url, name: pg.title, inLanguage: 'en',
+    about: { '@id': SITE + '/#org' }, isPartOf: { '@id': SITE + '/#site' } };
+  const home = ['Home', '/en/'];
+  let g = [ORG, page];
+  if (url === '/en/') g = [ORG, { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: SEO.siteName, inLanguage: ['ko', 'en'], publisher: { '@id': SITE + '/#org' } }, page];
+  if (url === '/en/programs/') g.push(crumbs([home, ['All courses', url]]),
+    { '@type': 'ItemList', itemListElement: PGE.programs.filter(p => p.ready).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/en/programs/${p.id}/`, name: p.name })) });
+  if (url === '/en/academy/') g.push(crumbs([home, ['Dates & booking', url]]),
+    ...PGE.programs.filter(p => SESE.some(s => s.prog === p.id)).map(courseLDen), ...XE.upcoming(XE.D.events).map(eventLDen));
+  if (pg.courses) g.push(crumbs([home, [pg.title.split(' | ')[0], url]]), ...pg.courses.map(id => PGE.programs.find(p => p.id === id)).filter(Boolean).map(courseLDen));
+  if (pg.service) g.push(crumbs([home, ['Taster sessions', url]]),
+    { '@type': 'Service', '@id': SITE + url + '#service', name: 'GARUDA taster sessions on request', serviceType: 'Pilates and barre taster class',
+      description: pg.description, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'City', name: 'Seoul' }, url: SITE + url, availableLanguage: ['en', 'ko'] });
+  if (faqList && faqList.length) g.push(faqLD(url, faqList));
+  return g;
+}
 
 /* ── 1) 기본 페이지 ── */
 const sitemap = [];
@@ -187,13 +269,13 @@ for (const [url, pg] of Object.entries(SEO.pages)) {
   const faqList = pg.faq || (pg.faqFromPage ? faqFromPage(src) : null);
   if (faqList && faqList.length) graph = [...(graph || [ORG]), faqLD(url, faqList)];
   if (!pg.locale || pg.locale === 'ko_KR') checkLen(url, pg.title, pg.description);   // 글자 수 기준은 한국어용
-  if (url === '/en/') graph = [ORG, { '@type': 'WebPage', '@id': SITE + '/en/#page', url: SITE + '/en/', name: pg.title, inLanguage: 'en',
-    about: { '@id': SITE + '/#org' }, isPartOf: { '@id': SITE + '/#site' } }];
+  if (url.startsWith('/en/')) graph = enGraph(url, pg, faqList);
   const block = seoBlock({ url, title: pg.title, description: pg.description, image: pg.image, robots: pg.robots, graph,
-    locale: pg.locale, alternates: pg.alternates });
+    locale: pg.locale, alternates: pg.alternates || pairOf(url) });
   let html = applyHead(src, { title: pg.title, description: pg.description, block });
   write(pg.file, html);
   if (pg.prerender) { const r = prerender(url); write(pg.file, keepHead(html, r)); }
+  if (url.startsWith('/en/')) checkHangul(url, pg.prerender ? read(pg.file) : prerender(url));
   if (!pg.robots) sitemap.push([url, pg.priority]);
   console.log('✓', url);
 }
@@ -205,12 +287,30 @@ for (const p of PG.programs) {
   const graph = [ORG, crumbs([['홈', '/'], ['교육과정 소개', '/programs/'], [p.name, url]]), courseLD(p)];
   // 과정 FAQ — 화면과 같은 함수(assets/data/faq.js)로 만든다. 소개 준비중 과정은 화면에 FAQ가 없으므로 넣지 않는다
   if (p.ready) graph.push(faqLD(url, ctx.window.GARUDA_FAQ(p, f, SES, X)));
-  const block = seoBlock({ url, title, description, image: ogImage(p), robots: p.ready ? '' : 'noindex, follow', graph });
-  const html = applyHead(TPL, { title, description, block });
+  const alt = TPL_EN ? { ko: url, en: '/en' + url } : null;
+  const block = seoBlock({ url, title, description, image: ogImage(p), robots: p.ready ? '' : 'noindex, follow', graph, alternates: alt });
+  // 언어 버튼은 과정 페이지끼리 짝으로 (틀에는 /en/programs/ 로 들어 있음)
+  const html = applyHead(TPL, { title, description, block }).replaceAll('href="/en/programs/"', `href="/en/programs/${p.id}/"`);
   const file = `programs/${p.id}/index.html`;
   write(file, html);
   write(file, keepHead(html, prerender(url)));
   if (p.ready) sitemap.push([url, '0.8']);
+  console.log('✓', url, p.ready ? '' : '(noindex: 소개 준비중)');
+}
+
+/* ── 2-en) 영어 과정 페이지 /en/programs/<id>/ — en/programs/index.html(틀)에서 ── */
+if (TPL_EN) for (const p of PGE.programs) {
+  const url = `/en/programs/${p.id}/`, f = CE[p.ref];
+  const { title, description } = metaOfEn(p);
+  const graph = [ORG, crumbs([['Home', '/en/'], ['All courses', '/en/programs/'], [p.name, url]]), courseLDen(p)];
+  if (p.ready) graph.push(faqLD(url, ctxE.window.GARUDA_FAQ(p, f, SESE, XE)));
+  const block = seoBlock({ url, title, description, image: ogImage(p), robots: p.ready ? '' : 'noindex, follow', graph,
+    locale: 'en_US', alternates: { ko: `/programs/${p.id}/`, en: url } });
+  const html = applyHead(TPL_EN, { title, description, block }).replaceAll('href="/programs/"', `href="/programs/${p.id}/"`);
+  const file = `en/programs/${p.id}/index.html`;
+  write(file, html);
+  const r = keepHead(html, prerender(url)); write(file, r); checkHangul(url, r);
+  if (p.ready) sitemap.push([url, '0.6']);
   console.log('✓', url, p.ready ? '' : '(noindex: 소개 준비중)');
 }
 
@@ -238,7 +338,7 @@ console.log(`✓ 파일 버전 표시 갱신 (${bumped}개 페이지)`);
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   sitemap.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join('\n') + '\n</urlset>\n');
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /apply/\nDisallow: /apps-script/\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /apply/\nDisallow: /en/apply/\nDisallow: /apps-script/\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`✓ sitemap.xml (${sitemap.length}개 주소) · robots.txt`);
 
 /* ── 5) llms.txt — AI 검색(ChatGPT·Claude·Perplexity 등)이 읽는 요약. 데이터에서 자동 생성 ── */
@@ -283,7 +383,7 @@ L.push('', '## English summary',
   "- GARUDA Academy Korea is the official Asian training centre of The GARUDA Method (London, founder James D'Silva). Instructor courses run in Seoul (Bodynox Seoul Station Centre, 366 Hangang-daero, Yongsan-gu) and the Korean master also teaches at partner centres in Jakarta and Bangkok.",
   `- ${PG.programs.length} instructor courses, 3–6 days (12–24 hours), KRW 1.2M–2.5M. No prerequisites except Advanced courses. PMA continuing education credits. Certificate after passing the exam; renew with one review course within 2 years.`,
   '- Every class can be taught in English (instructor courses and taster classes). Contact in English: WhatsApp +82 10-2364-4499 (https://wa.me/821023644499), Instagram @garuda.korea or KakaoTalk channel https://pf.kakao.com/_xexjbUT',
-  `- English page with courses, fees and dates: ${SITE}/en/`);
+  `- English site (same content as the Korean site): ${SITE}/en/ · courses ${SITE}/en/programs/ · dates & booking ${SITE}/en/academy/ · taster classes ${SITE}/en/experience/ · certified studios & instructors ${SITE}/en/studios/ · Pilates studios ${SITE}/en/pilates/ · barre studios ${SITE}/en/barre/ · refunds ${SITE}/en/refund/`);
 L.push('', '## 페이지 안내',
   `- 필라테스 지도자 과정: ${SITE}/pilates/`,
   `- 바레 강사 교육: ${SITE}/barre/`,
