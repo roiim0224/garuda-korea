@@ -11,7 +11,9 @@ import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'experience/index.html', 'pilates/index.html', 'barre/index.html', 'academy/index.html',
          'programs/index.html', 'trial/index.html', 'studios/index.html', 'apply/index.html',
-         'apply/success/index.html', 'apply/fail/index.html', 'refund/index.html', 'privacy/index.html']
+         'apply/success/index.html', 'apply/fail/index.html', 'refund/index.html', 'privacy/index.html',
+         'guide/index.html', 'guide/instructor-course-cost/index.html', 'guide/barre-instructor-certification/index.html',
+         'guide/pma-continuing-education/index.html']
 
 KAKAO = 'https://pf.kakao.com/_xexjbUT/chat'
 IG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>'
@@ -31,7 +33,7 @@ FOOTER_KO = '''<footer>
       <div><h4>체험 수업</h4>
         <a href="/experience/#oneday">원데이 클래스</a><a href="/experience/#gateway">Gateway</a><a href="/trial/">단체·상시 체험수업</a></div>
       <div><h4>지도자과정</h4>
-        <a href="/programs/">전체 과정 소개</a><a href="/academy/">교육 일정·신청</a><a href="/academy/#notes">자격·인증 안내</a><a href="/pilates/">필라테스 스튜디오 도입</a><a href="/barre/">바레 스튜디오 도입</a></div>
+        <a href="/programs/">전체 과정 소개</a><a href="/academy/">교육 일정·신청</a><a href="/academy/#notes">자격·인증 안내</a><a href="/pilates/">필라테스 스튜디오 도입</a><a href="/barre/">바레 스튜디오 도입</a><a href="/guide/">지도자과정 안내 글</a></div>
       <div><h4>GARUDA</h4>
         <a href="/#what">가루다란</a><a href="/#founder">창시자 인터뷰</a><a href="/studios/">인증센터·강사</a><a href="https://www.thegaruda.net/" rel="noopener">영국 본사 사이트</a>{FLANGS}</div>
       <div><h4>문의</h4>
@@ -62,7 +64,7 @@ FOOTER_EN = '''<footer>
       <div><h4>Taster classes</h4>
         <a href="/en/experience/#oneday">One Day classes</a><a href="/en/experience/#gateway">Gateway</a><a href="/en/trial/">Group &amp; private taster classes</a></div>
       <div><h4>Instructor courses</h4>
-        <a href="/en/programs/">All courses</a><a href="/en/academy/">Dates &amp; booking</a><a href="/en/academy/#notes">Certification</a><a href="/en/pilates/">For Pilates studios</a><a href="/en/barre/">For barre studios</a></div>
+        <a href="/en/programs/">All courses</a><a href="/en/academy/">Dates &amp; booking</a><a href="/en/academy/#notes">Certification</a><a href="/en/pilates/">For Pilates studios</a><a href="/en/barre/">For barre studios</a><a href="/en/guide/">Guides</a></div>
       <div><h4>GARUDA</h4>
         <a href="/en/#what">About GARUDA</a><a href="/en/#founder">Founder interview</a><a href="/en/studios/">Certified studios &amp; instructors</a><a href="https://www.thegaruda.net/" rel="noopener">The GARUDA Method (London)</a>{FLANGS}</div>
       <div><h4>Contact</h4>
@@ -93,7 +95,7 @@ FOOTER_JA = '''<footer>
       <div><h4>体験レッスン</h4>
         <a href="/ja/experience/#oneday">One Day クラス</a><a href="/ja/experience/#gateway">Gateway</a><a href="/ja/trial/">グループ・随時体験レッスン</a></div>
       <div><h4>指導者コース</h4>
-        <a href="/ja/programs/">全コース紹介</a><a href="/ja/academy/">日程・申込</a><a href="/ja/academy/#notes">資格・認定について</a><a href="/ja/pilates/">ピラティススタジオの方へ</a><a href="/ja/barre/">Barreスタジオの方へ</a></div>
+        <a href="/ja/programs/">全コース紹介</a><a href="/ja/academy/">日程・申込</a><a href="/ja/academy/#notes">資格・認定について</a><a href="/ja/pilates/">ピラティススタジオの方へ</a><a href="/ja/barre/">Barreスタジオの方へ</a><a href="/ja/guide/">ガイド記事</a></div>
       <div><h4>GARUDA</h4>
         <a href="/ja/#what">GARUDAとは</a><a href="/ja/#founder">創始者インタビュー</a><a href="/ja/studios/">認定センター・インストラクター</a><a href="https://www.thegaruda.net/" rel="noopener">英国本部サイト</a>{FLANGS}</div>
       <div><h4>お問い合わせ</h4>

@@ -287,6 +287,13 @@ python3 -m http.server 8000
 - 신청서(/ja/apply/)는 한국어판과 같은 값을 보낸다(시트·메일은 한국어). 환불·개인정보 일본어판은 번역본이며 한국어판이 우선
 - **언어 안내 띠**(2026-12-13, `site.js`·`site.css` 의 `.lhint`): 브라우저 첫 언어가 일본어면 日本語판, 한국어·일본어가 아닌 외국어면 English판을 화면 아래 띠로 권한다. 자동 이동은 하지 않는다(검색 노출·해외 거주 한국인 때문). 짝 주소는 머리말 `.glang` 링크에서 읽고, 닫거나 누르면 localStorage `garuda-lang-hint` 로 다시 안 뜬다
 
+## 안내 글 /guide/ (2026-12-13)
+
+- 검색 질문에 답하는 글: `guide/<slug>/index.html` (+ `en/guide/…`, `ja/guide/…` 같은 구성). 목록은 `guide/index.html`
+- **숫자는 HTML에 쓰지 않는다** — `data-c`·`data-agg`·`data-table`·`data-sessions` 를 `assets/js/guide.js` 가 공통 데이터로 채운다(세 언어 지원). 디자인은 `assets/css/guide.css`
+- 제목·설명·FAQ·발행일은 `tools/seo.json` (`article`=제목, `published`/`modified`, `prerender:true`). 빌드가 Article·이동경로·FAQPage 구조화 데이터를 만든다
+- 새 글: 페이지 3개(ko·en·ja) + seo.json 3항목 + `site-shell.py` PAGES + 목록·관련 글 링크. 사실은 이 문서의 확정 데이터만 쓰고, 경쟁 브랜드 비교·근거 없는 효과 주장 금지
+
 ## 자주 묻는 질문 · AEO (2026-12-12)
 
 - 홈·`/barre/`·`/pilates/` FAQ 는 `tools/seo.json` 의 `faq` 에 쓴다. `node tools/build.mjs` 가 화면(`<!--faq:start-->…<!--faq:end-->`)과
