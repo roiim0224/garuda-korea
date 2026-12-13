@@ -383,6 +383,208 @@
       "title": "Privacy Policy | GARUDA Academy Korea",
       "description": "How GARUDA Academy Korea handles personal information: purposes, items, retention, processors, cookies and your rights.",
       "locale": "en_US"
+    },
+    "/ja/": {
+      "file": "ja/index.html",
+      "priority": "0.8",
+      "title": "GARUDA Academy Korea | ピラティス・Barre 指導者養成",
+      "description": "英国 The GARUDA Method 公式アジアアカデミー。ピラティス・Barre・マシンの指導者コースの期間・受講料・日程をすべて公開。ソウルで受講でき、すべてのレッスンを英語で行えます。",
+      "faq": [
+        [
+          "GARUDA（GARUDA Method）とは何ですか？",
+          "英国のコンテンポラリーダンサー出身のジェームズ・ディシルバ（James D'Silva）が創ったムーブメントメソッドです。ピラティスの正確さ、ヨガの呼吸とアーサナ、フェルデンクライス、アレクサンダー・テクニーク、太極拳、ジャイロトニックなど、コンテンポラリーダンスの動きを一つに組み合わせています。ダンス活動で生じた腰と首の椎間板ヘルニアにピラティスだけでは効果がなかったことから、自ら研究して開発したメソッドで、20年以上の歴史があります。GARUDA Academy Korea は英国本部 The GARUDA Method の公式アジア教育認定センターです。"
+        ],
+        [
+          "どんな指導者コースがありますか？",
+          "マット、GARUDA 専用マシンを使うコース、バー、小道具など12のコースがあり、期間は3〜6日間（12〜24時間）、受講料は120万〜250万ウォンです。一部のコースは紹介を準備中で、期間・受講料が確定し次第公開します。コースごとの期間と受講料は<a href=\"/ja/programs/\">全コース紹介</a>でご確認いただけます。"
+        ],
+        [
+          "前提条件はありますか？",
+          "Advanced コースを除いてありません。お好きなコースから受講できます。"
+        ],
+        [
+          "ピラティスの指導経験がなくても大丈夫ですか？",
+          "はい、大丈夫です。GARUDA メソッド独自の指導法があり、練習と修練を重ねればインストラクターとして十分に活動できます。"
+        ],
+        [
+          "資格はどのように取得・維持しますか？",
+          "認定試験に合格すると資格証が発行され、米国 PMA の継続教育単位として認められます。発行から2年以内にレビューコースを1回受講すると資格が維持されます。"
+        ],
+        [
+          "どこで受講できますか？",
+          "ボディノックス ソウル駅センター（ソウル市龍山区漢江大路366 南山ツインシティ B棟1階104号）で行います。韓国で GARUDA の教育権限を持つのはボディノックスだけです。直接提携している海外教育センターのジャカルタとバンコクでも、韓国のマスターが直接指導しています。駐車は2時間無料、以降は有料です。"
+        ],
+        [
+          "英語でも受講できますか？",
+          "はい。指導者コースから One Day クラス・Gateway まで、すべてのレッスンを英語で行うことができます。"
+        ],
+        [
+          "指導者コースの前に体験できますか？",
+          "50分の One Day クラス（5万ウォン、定員5名）をソウル駅センターで受講できます。<a href=\"/ja/experience/\">体験レッスンの日程</a>から日付を選んで、すぐにお申し込みいただけます。"
+        ],
+        [
+          "返金規定はどうなっていますか？",
+          "指導者コースは、開講14日前まで全額返金、13〜7日前は10%、6〜3日前は30%、2日前〜前日は50%のキャンセル料を差し引きます。開講当日以降は返金できません。詳しくは<a href=\"/ja/refund/\">キャンセル・返金規定</a>をご覧ください。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ],
+      "locale": "ja_JP"
+    },
+    "/ja/experience/": {
+      "file": "ja/experience/index.html",
+      "priority": "0.7",
+      "faqFromPage": true,
+      "title": "ソウルで GARUDA 体験レッスン | 50分 One Day クラス・Gateway",
+      "description": "GARUDA 公式アカデミー（ソウル）の50分 One Day クラス（5万ウォン）と Gateway（9万ウォン）。日程と残席を確認して、オンラインでお申し込みいただけます。",
+      "locale": "ja_JP"
+    },
+    "/ja/pilates/": {
+      "file": "ja/pilates/index.html",
+      "priority": "0.7",
+      "image": "/assets/img/og/mat-foundation.jpg",
+      "courses": [
+        "chakra",
+        "brick-ghara",
+        "mat-foundation",
+        "mat-seated-standing"
+      ],
+      "faq": [
+        [
+          "新しいマシンを導入する必要がありますか？",
+          "いいえ。マット、フォームローラー、ブロック、スリングなどの小道具から始められます。最も短いコースは3日間12時間、120万ウォンです。"
+        ],
+        [
+          "グループレッスンで運営できますか？",
+          "マット・フォームローラー・ブリック・バー系のコースは、複数名で行うグループレッスンとして運営できます。"
+        ],
+        [
+          "ピラティスの指導経験がなくても大丈夫ですか？",
+          "はい、大丈夫です。GARUDA メソッド独自の指導法があり、練習と修練を重ねればインストラクターとして十分に活動できます。"
+        ],
+        [
+          "PMA の単位は認められますか？",
+          "すべてのコースが米国 PMA の継続教育単位として認められます。認定試験に合格すると資格証が発行され、発行から2年以内にレビューコースを1回受講すると資格が維持されます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ],
+      "title": "ピラティス指導者資格 | GARUDA Academy Korea",
+      "description": "マット1枚と3日間のコースでスタジオに新しいプログラムを。GARUDA ピラティス指導者コースの受講料を確認し、受講費用を何か月で回収できるか計算できます。",
+      "locale": "ja_JP"
+    },
+    "/ja/barre/": {
+      "file": "ja/barre/index.html",
+      "priority": "0.7",
+      "image": "/assets/img/og/barre-foundation.jpg",
+      "courses": [
+        "barre-foundation",
+        "barre-advanced"
+      ],
+      "faq": [
+        [
+          "バーを新しく買う必要がありますか？",
+          "いいえ。今スタジオにあるバーをそのまま使います。追加の機器費用はかかりません。"
+        ],
+        [
+          "GARUDA Barre コースの期間と受講料は？",
+          "6日間24時間、250万ウォン（1名あたり）です。"
+        ],
+        [
+          "Barre を教えた経験がなくても大丈夫ですか？",
+          "はい。前提条件なしで受講できます。GARUDA メソッド独自の指導法があり、練習と修練を重ねればインストラクターとして十分に活動できます。"
+        ],
+        [
+          "修了するとスタジオにどんな変化がありますか？",
+          "世界中の GARUDA スタジオとつながり、国際公式認定インストラクターになります。「GARUDA Barre クラス」を公式のレッスン名として使えます。"
+        ],
+        [
+          "英語でも受講できますか？",
+          "はい。指導者コースから One Day クラス・Gateway まで、すべてのレッスンを英語で行うことができます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ],
+      "title": "Barre 指導者養成 | GARUDA Barre コース",
+      "description": "お持ちのバーで始められる GARUDA Barre 指導者養成。6日間24時間コースの日程と受講料、会員の継続率シミュレーター。",
+      "locale": "ja_JP"
+    },
+    "/ja/programs/": {
+      "file": "ja/programs/index.html",
+      "priority": "0.7",
+      "prerender": true,
+      "title": "GARUDA 指導者コース | マット・小道具・マシン",
+      "description": "GARUDA の全指導者コース：マット、Barre、チェア、ブリック、フォームローラー、スリング、リフォーマー。コースごとのカリキュラム・日程・受講料。",
+      "locale": "ja_JP"
+    },
+    "/ja/academy/": {
+      "file": "ja/academy/index.html",
+      "priority": "0.7",
+      "prerender": true,
+      "title": "GARUDA 指導者コース日程・申込 | 早期割引20%",
+      "description": "ソウルとジャカルタで開催する GARUDA 指導者コースの日程。各期の日数・時間・会場・受講料、20%早期割引、特別ワークショップ。",
+      "locale": "ja_JP"
+    },
+    "/ja/studios/": {
+      "file": "ja/studios/index.html",
+      "priority": "0.5",
+      "faq": [
+        [
+          "GARUDA 認定センターとは何ですか？",
+          "オーナーまたは所属インストラクターが GARUDA の Foundation コース（Mat、Barre、Apparatus）をすべて修了したスタジオです。GARUDA 本部が修了記録を確認して掲載し、認定センターは GARUDA 公式ロゴと公式レッスン名を使用できます。"
+        ],
+        [
+          "GARUDA 認定インストラクターとは何ですか？",
+          "GARUDA 指導者コースを1つ以上修了し、認定試験に合格したインストラクターです。インストラクター本人がこのページから掲載を申請すると、本部が修了記録と照合して承認し、一覧と地図に掲載します。"
+        ],
+        [
+          "認定インストラクターの登録・修正・削除はどうすればよいですか？",
+          "このページ下の<a href=\"#join\">認定インストラクター申請フォーム</a>で、新規登録・内容の修正・一覧からの削除のいずれかを選んで送信してください。修了したコースごとに修了年もご記入ください。結果はメールでお知らせします（通常2〜3営業日）。"
+        ],
+        [
+          "認定センターになるにはどうすればよいですか？",
+          "3つの Foundation コースをすべて修了したら、WhatsApp またはカカオトークでお知らせください。本部が修了記録を確認し、掲載への同意をいただいたうえで一覧に掲載します。ホームページからの申請フォームはありません。"
+        ],
+        [
+          "GARUDA の認定はいつから始まりましたか？",
+          "GARUDA Academy Korea の指導者認定は2018年に始まりました。資格は発行から2年以内にレビューコースを1回受講すると維持されます。"
+        ]
+      ],
+      "faqHead": [
+        "FAQ",
+        "よくある質問"
+      ],
+      "title": "GARUDA 認定センター・インストラクターを探す | GARUDA Academy Korea",
+      "description": "GARUDA 認定センター（Foundation コース Mat・Barre・Apparatus 修了）と GARUDA 認定インストラクターを、地図・地域・コースから探せます。",
+      "locale": "ja_JP"
+    },
+    "/ja/trial/": {
+      "file": "ja/trial/index.html",
+      "priority": "0.5",
+      "service": true,
+      "title": "GARUDA 随時体験レッスン | GARUDA Academy Korea",
+      "description": "ご希望の日時に GARUDA マスターが行う体験レッスン。Apparatus・Reformer・Barre など8つのプログラム。",
+      "locale": "ja_JP"
+    },
+    "/ja/refund/": {
+      "file": "ja/refund/index.html",
+      "priority": "0.2",
+      "title": "キャンセル・返金規定 | GARUDA Academy Korea",
+      "description": "GARUDA 指導者コースのキャンセルと返金：開講14日前まで全額返金、以降は期間に応じて10%・30%・50%のキャンセル料。",
+      "locale": "ja_JP"
+    },
+    "/ja/privacy/": {
+      "file": "ja/privacy/index.html",
+      "priority": "0.2",
+      "title": "個人情報保護方針 | GARUDA Academy Korea",
+      "description": "GARUDA Academy Korea の個人情報の取り扱い：処理目的、収集項目、保有期間、処理委託、クッキー、情報主体の権利。",
+      "locale": "ja_JP"
     }
   },
   "limits": {

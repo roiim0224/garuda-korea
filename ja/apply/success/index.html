@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/js/analytics.js?v=3e06ae81"></script>
+<script src="/assets/js/engagement.js?v=94d9ee80" defer></script>
+<title>決済完了 | GARUDA Academy Korea</title>
+<meta name="description" content="GARUDA 指導者コースの受講申込書です。コースと開始日を選び、1コースにつき予約金30万ウォンをお支払いいただくと、1営業日以内に残金のお支払いリンクをお送りします。">
+<meta name="robots" content="noindex">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#32383E;--ink-2:#3D444B;
+  --paper:#F4F5F5;--card:#FFFFFF;--line:#D6D6D6;--line-2:#E6E7E7;
+  --text:#222222;--soft:#62686D;--accent:#EC008C;--accent-tx:#C8007A;--accent-lt:#FF7AC2;
+  --mat:#5C6E67;--app:#4A6072;--aux:#8E4A72;--ok:#3C6B52;--warn:#B4552C;
+  --r:2px;--pad:clamp(16px,4vw,56px);
+}
+header,.top,footer{--accent-tx:var(--accent-lt)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--text);font-family:'IBM Plex Sans KR',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:'Gowun Batang',serif;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.wrap{max-width:860px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,select,textarea{font-family:inherit}
+
+header{position:sticky;top:0;z-index:60;background:var(--ink);border-bottom:1px solid rgba(255,255,255,.12)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1140px}
+.logo{font-family:'Gowun Batang',serif;font-weight:700;font-size:16.5px;letter-spacing:.04em;text-decoration:none;color:#fff}
+.logo span{color:var(--accent-tx)}
+.hd nav{display:flex;gap:22px;font-size:13.5px}
+.hd nav a{color:#fff;text-decoration:none;opacity:.75}.hd nav a:hover{opacity:1}
+@media(max-width:700px){.hd nav{display:none}}
+
+.top{background:var(--ink);color:#fff;padding:clamp(30px,4.5vw,50px) 0 clamp(26px,3.5vw,36px)}
+.top .eyebrow{color:var(--accent-tx);margin-bottom:14px}
+.top h1{font-size:clamp(24px,4vw,36px);color:#fff}
+.top p{margin-top:12px;font-size:14.5px;font-weight:300;color:rgba(255,255,255,.78);max-width:56ch}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px;font-size:12.5px}
+.flow span{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:rgba(255,255,255,.8)}
+.flow b{font-family:'IBM Plex Mono',monospace;color:var(--accent-tx);margin-right:5px}
+
+main{padding:clamp(26px,4vw,44px) 0 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3.5vw,32px);margin-bottom:14px}
+.card h2{font-size:20px;display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.card h2 .n{font:500 12px/1 'IBM Plex Mono',monospace;color:var(--accent-tx);letter-spacing:.12em}
+.card .desc{font-size:13.5px;color:var(--soft);margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.fld label em{font-style:normal;color:var(--accent-tx);margin-left:3px}
+.fld small{display:block;font-size:12px;color:var(--soft);margin-top:5px}
+.fld input,.fld select{width:100%;padding:12px 13px;border:1px solid var(--line);background:#fff;border-radius:var(--r);font-size:15px;color:var(--text)}
+.fld input:focus,.fld select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(50,56,62,.1)}
+.fld.bad input,.fld.bad select{border-color:var(--warn)}
+.fld .err{display:none;color:var(--warn);font-size:12px;margin-top:5px}
+.fld.bad .err{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.cat{margin-top:18px}
+.cat:first-of-type{margin-top:0}
+.cat h3{font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.course{border:1px solid var(--line);border-radius:var(--r);margin-bottom:6px;background:#fff;transition:border-color .15s}
+.course.on{border-color:var(--c);box-shadow:inset 3px 0 0 var(--c)}
+.course>label{display:flex;gap:12px;align-items:center;padding:13px 14px;cursor:pointer}
+.course input[type=checkbox]{width:19px;height:19px;accent-color:var(--c);flex:none}
+.course .nm{flex:1;min-width:0}
+.course .nm b{display:block;font-size:15px}
+.course .nm small{color:var(--soft);font-size:12.5px}
+.course .fee{font:500 13px/1.3 'IBM Plex Mono',monospace;color:var(--soft);text-align:right;white-space:nowrap}
+.course .pick{display:none;padding:0 14px 14px 45px}
+.course.on .pick{display:block}
+.pick .fld label{font-size:12.5px}
+.pick .manual{margin-top:8px;display:none}
+.pick .manual.show{display:block}
+.pick .none{font-size:12.5px;color:var(--soft);margin-bottom:8px}
+
+.sum{border-top:1px solid var(--line-2);margin-top:6px}
+.sum .li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.sum .li span:last-child{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sum .li small{display:block;color:var(--soft);font-size:12px}
+.sum .tot{font-weight:700;font-size:16px;border-bottom:0}
+.sum .tot span:last-child{color:var(--accent-tx)}
+.notice{margin-top:14px;padding:14px 16px;background:#FDF0F7;border:1px solid #F3C4DF;border-radius:var(--r);font-size:13.5px;line-height:1.7}
+.notice b{color:var(--accent-tx)}
+.agree{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.agree label{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;font-size:14px;cursor:pointer}
+.agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.agree details{border-top:1px solid var(--line-2);padding:10px 14px;font-size:12.5px;color:var(--soft)}
+.agree summary{cursor:pointer;font-weight:600;color:var(--text)}
+.agree dl{margin-top:8px;display:grid;grid-template-columns:80px 1fr;gap:4px 10px}
+
+.submit{width:100%;margin-top:18px;padding:18px;background:var(--accent);color:#fff;border:0;border-radius:var(--r);font:700 16px/1 'IBM Plex Sans KR',sans-serif;cursor:pointer}
+.submit:hover{filter:brightness(.92)}
+.submit[disabled]{opacity:.55;cursor:wait}
+.formerr{display:none;margin-top:12px;color:var(--warn);font-size:13.5px;font-weight:600}
+.formerr.show{display:block}
+
+#payStep{display:none}
+#payStep.show{display:block}
+.paid-head{display:flex;gap:10px;align-items:center;padding:12px 14px;background:#EFF6F1;border:1px solid #B9CBC0;border-radius:var(--r);font-size:13.5px;margin-bottom:14px;color:var(--ok);font-weight:600}
+#payment-method,#agreement{margin:0 -8px}
+
+.off{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:22px;margin-bottom:14px;font-size:14px}
+.off b{display:block;font-family:'Gowun Batang',serif;font-size:18px;margin-bottom:6px}
+.kbtn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:13px 18px;background:var(--accent);color:#fff;border-radius:var(--r);font-weight:600;font-size:14px;text-decoration:none}
+
+footer{background:var(--ink);color:rgba(255,255,255,.45);padding:26px 0;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:inherit;text-decoration:none}
+</style>
+<style>
+.res{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,4vw,40px);text-align:center}
+.res .ic{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:24px}
+.res .ic.ok{background:#EFF6F1;border:1px solid #B9CBC0;color:var(--ok)}
+.res .ic.no{background:#FBEDEA;border:1px solid #E0C0AE;color:var(--warn)}
+.res .ic.wait{background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+.res h1{font-size:clamp(22px,3.4vw,28px)}
+.res p{margin-top:10px;color:var(--soft);font-size:14.5px}
+.res dl{margin:22px auto 0;max-width:460px;text-align:left;border-top:1px solid var(--line-2)}
+.res dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}
+.res dt{color:var(--soft)}
+.res dd{font-family:'IBM Plex Mono',monospace;text-align:right}
+.next{margin-top:22px;padding:16px;background:#FDF0F7;border:1px solid #F3C4DF;border-radius:var(--r);font-size:14px;line-height:1.7}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btns a{padding:13px 18px;border-radius:var(--r);font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink)}
+.btns a.p{background:var(--accent);border-color:var(--accent);color:#fff}
+</style>
+<!-- Microsoft Clarity (화면 흐름·히트맵 분석, 입력값은 가려짐) -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zpbz0d4ech");</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=b3699726">
+<link rel="icon" href="/assets/img/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/logo/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/logo/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header id="hdr"><div class="wrap hd">
+  <a href="/ja/" class="logo"><svg class="lm" viewBox="0 0 508 508" aria-hidden="true"><path d="M417.3 170.8C389.2 161.9 396.9 140.6 396.9 140.6C396.9 140.6 376.8 158.4 386.2 177.4C341.7 192.1 324.1 239.4 324.1 239.4C302.4 158.1 195 53.9 85.7 123.7C158.3 94.2 238.9 126.3 260.7 202C229 188.2 195 190.9 167.9 213.6C215.8 194.1 296.2 228.8 294.8 305.7C293.4 378.6 211.3 457.1 81.8 351.5C152.5 479 323.1 442.2 360.3 331.7C379 283.6 373.4 213.7 409.2 204.5C438.2 197.1 447.4 216.9 447.4 216.9C447.4 216.9 457.2 178.5 417.3 170.8ZM0 254.1C0 113.8 113.7 0.1 253.9 0.1C394.2 0.1 507.9 113.8 507.9 254.1C507.9 394.4 394.2 508 253.9 508C113.7 508 0 394.4 0 254.1"/></svg>GARUDA <span>ACADEMY</span> KOREA</a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー">
+    <a href="/ja/#what">GARUDAとは</a><a href="/ja/experience/">体験レッスン</a><a href="/ja/programs/">指導者コース</a><a href="/ja/academy/">日程・申込</a><a href="/ja/studios/">認定スタジオ</a><span class="glang"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><a href="/apply/success/" hreflang="ko" lang="ko">한국어</a><i>·</i><a href="/en/apply/success/" hreflang="en" lang="en">English</a></span><a href="https://wa.me/821023644499?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E3%80%81GARUDA%20Academy%20Korea%20%E3%81%AE%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" class="gcta" target="_blank" rel="noopener">WhatsAppで相談</a>
+  </nav>
+  <span class="mlang"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><a href="/apply/success/" hreflang="ko" lang="ko">KO</a><i>·</i><a href="/en/apply/success/" hreflang="en" lang="en">EN</a></span>
+  <button type="button" class="menu-btn" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><svg class="b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div></header>
+<main><div class="wrap"><div class="res" id="res"><div class="ic wait">…</div><h1>決済を確認しています</h1><p>画面を閉じずに、少々お待ちください。</p></div></div></main>
+<script src="/assets/data/config.js?v=4e774169"></script>
+<script src="/assets/data/ja.js?v=7403e203"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const won=n=>window.GARUDA_JA.krw(n);
+const KAKAO='https://pf.kakao.com/_xexjbUT/chat';
+const WA=t=>'https://wa.me/821023644499?text='+encodeURIComponent(t);
+const q=new URLSearchParams(location.search);
+let order={}; try{order=JSON.parse(sessionStorage.getItem('garuda_order')||'{}')}catch(_){}
+async function post(d){const r=await fetch(window.GARUDA_CONFIG.applyEndpoint,{method:'POST',body:JSON.stringify(d)});return r.json()}
+/* 서버·토스가 돌려주는 한국어 문구 → 일본어 (화면 표시만) */
+const ERR={'결제 정보가 부족합니다.':'決済情報が不足しています。','신청 내역을 찾을 수 없습니다.':'申込内容が見つかりません。',
+  '결제 금액이 신청 내역과 다릅니다.':'決済金額が申込内容と一致しません。',
+  '결제 직전에 정원이 모두 찼습니다. 결제는 진행되지 않았고 청구된 금액은 없습니다. 다른 날짜로 다시 신청해 주세요.':'決済の直前に満席になりました。決済は行われておらず、請求もされていません。別の日程で改めてお申し込みください。',
+  '처리 중 오류가 발생했습니다. 카카오톡으로 문의해 주세요.':'決済の処理中にエラーが発生しました。'};
+const jaErr=(s,d)=>!s?d:ERR[s]||(/[가-힣]/.test(s)?d:s);
+(async()=>{
+  const paymentKey=q.get('paymentKey'),orderId=q.get('orderId'),amount=q.get('amount');
+  const wa=WA(`こんにちは、GARUDA Academy Korea の決済について質問があります。申込番号：${orderId||''}`);
+  const fail=(msg)=>{$('res').innerHTML=`<div class="ic no">!</div><h1>決済を確認できませんでした</h1><p>${esc(msg)}</p>
+    <p>お支払い済みなのにこの画面が表示される場合は、申込番号 <b class="num">${esc(orderId||'')}</b> を WhatsApp でお送りください。すぐに確認いたします。</p>
+    <div class="btns"><a class="p" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp で問い合わせる</a><a href="${KAKAO}" target="_blank" rel="noopener">KakaoTalk</a><a href="/ja/apply/">申込書に戻る</a></div>`};
+  if(!paymentKey||!orderId||!amount) return fail('決済情報が見つかりませんでした。');
+  try{
+    const r=await post({action:'confirm',paymentKey,orderId,amount:Number(amount)});
+    if(r.full){ sessionStorage.removeItem('garuda_order');
+      return $('res').innerHTML=`<div class="ic no">!</div><h1>この日程は満席になりました</h1><p>${esc(jaErr(r.error,'定員に達したため、決済は行われませんでした。'))}</p>
+        <div class="btns"><a class="p" href="/ja/academy/#oneday">ほかの日程を見る</a><a href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp で問い合わせる</a></div>`; }
+    if(!r.ok) return fail(jaErr(r.error,'決済を承認できませんでした。'));
+    sessionStorage.removeItem('garuda_order');
+    const ev=r.event||order.event;
+    try{ if(!sessionStorage.getItem('garuda_paid_'+orderId)){ sessionStorage.setItem('garuda_paid_'+orderId,'1');
+      if(window.gaEvent) gaEvent('purchase',{transaction_id:orderId,currency:'KRW',value:Number(amount),course:(order.items||[]).join(', '),from:ev?'event':'course_deposit'}); } }catch(_){}
+    $('res').innerHTML=`<div class="ic ok">✓</div><h1>${ev?'お申し込みと決済が完了しました':'お申し込みと予約金の決済が完了しました'}</h1>
+      <p>${order.name?esc(order.name)+' 様、':''}お申し込みありがとうございます。確認メールをお送りしました。</p>
+      <dl><div><dt>申込番号</dt><dd>${esc(orderId)}</dd></div><div><dt>${ev?'参加費':'予約金'}</dt><dd>${won(amount)}</dd></div>
+      ${(order.items||[]).map(x=>`<div><dt>${ev?'レッスン':'コース'}</dt><dd style="font-family:inherit">${esc(x)}</dd></div>`).join('')}</dl>
+      <div class="next">${ev?'参加が確定しました。キャンセル・変更は WhatsApp または KakaoTalk でご連絡ください。':esc(window.GARUDA_CONFIG.balanceNotice)}</div>
+      <div class="btns"><a href="/ja/programs/">コース一覧を見る</a><a class="p" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp で問い合わせる</a></div>`;
+  }catch(e){ fail('ネットワークエラーのため、決済の確認が遅れています。'); }
+})();
+</script>
+<script src="/assets/js/site.js?v=606a96d8" defer></script>
+</body>
+</html>

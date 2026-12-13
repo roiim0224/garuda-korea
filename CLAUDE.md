@@ -36,6 +36,7 @@
 | `/apply/` | `apply/index.html` | 공통 | 교육 신청서 + 예약금 30만원 결제 (success/·fail/ 포함, 검색 제외) |
 | `/studios/` | `studios/index.html` | 공통 | **인증센터 · 인증강사** 탭 2개 + 지도로 찾기 + 인증강사 등록·수정·삭제 요청서(`#join`) |
 | `/en/…` | `en/<같은 경로>/index.html` | 해외(영어) 방문자 | **영어 사이트 전체**(2026-12-13). 한국어 페이지마다 같은 구성의 영어판. 아래 '영어 사이트' 참고 |
+| `/ja/…` | `ja/<같은 경로>/index.html` | 일본 방문자 | **일본어 사이트 전체**(2026-12-13). 영어판과 같은 방식. 아래 '일본어 사이트' 참고 |
 
 **전환 경로 (2026-12-09 개편):** 인스타 광고 → `/experience/` → 원데이·Gateway 홈페이지 결제 → (체험 후) `/programs/`·`/academy/` 지도자과정.
 스튜디오 원장 대상 광고를 따로 돌릴 때는 `/pilates/`·`/barre/` → `/academy/` → 결제
@@ -272,7 +273,17 @@ python3 -m http.server 8000
 - 머리말·꼬리말: `site-shell.py` 의 HEADER_EN·FOOTER_EN. 언어 버튼(EN/KO)은 지금 페이지의 짝으로 이동. 영어판 문의는 WhatsApp(+82 10-2364-4499) 우선
 - 검색: seo.json 에 `/en/…` 항목(locale en_US). 한국어·영어 둘 다 있으면 빌드가 hreflang 짝을 자동으로 붙인다. 빌드는 영어 페이지에 한글이 남으면 ⚠ 경고
 - 신청서(/en/apply/)는 한국어판과 같은 값을 Apps Script 로 보낸다(시트·메일은 한국어 그대로). 환불·개인정보 영어판은 번역본이며 한국어판이 우선
-- 다음 계획: 일본어판 `/ja/` 를 같은 방식(ja.js·programs.ja.js)으로
+
+## 일본어 사이트 /ja/ (2026-12-13)
+
+- 영어판과 같은 구조: 페이지 13개 `ja/<같은 경로>/index.html` + 빌드가 만드는 `/ja/programs/<id>/`(틀 `ja/programs/index.html`)
+- 데이터 뒤에 `programs.ja.js`·`faq.ja.js`·`ja.js` 를 읽는다. `ja.js` = 일본어 사전(WORDS)·날짜 `1月9日(土)`·금액 `250万ウォン`(엔화 환산 안 함)
+- **한국어 페이지를 고치면 영어판·일본어판 둘 다 같은 곳을 고칠 것.** schedule.js 에 새 장소·반 이름을 쓰면 `en.js`·`ja.js` WORDS 둘 다, programs.js 를 고치면 `programs.en.js`·`programs.ja.js` 둘 다
+- 머리말·꼬리말: `site-shell.py` 의 HEADER_JA·FOOTER_JA. 언어 전환은 세 언어 모두 지금 페이지의 짝으로(`langs()`). 일본어 글꼴(IBM Plex Sans JP·Shippori Mincho)은 site-shell 이 일본어 페이지에만 넣는다
+- `site.css`: `html[lang="ja"]` 는 한국어용 `keep-all` 줄바꿈을 끈다(일본어는 띄어쓰기가 없어 넘침)
+- 수업은 **영어로 진행 가능**(일본어 진행은 없음 — 약속하지 말 것). 문의는 WhatsApp 우선
+- 검색: seo.json 에 `/ja/…` 항목(locale ja_JP, FAQ 일본어). 빌드가 ko·en·ja hreflang 짝을 자동으로 붙이고, 일본어 페이지에 한글이 남으면 ⚠ 경고
+- 신청서(/ja/apply/)는 한국어판과 같은 값을 보낸다(시트·메일은 한국어). 환불·개인정보 일본어판은 번역본이며 한국어판이 우선
 
 ## 자주 묻는 질문 · AEO (2026-12-12)
 
