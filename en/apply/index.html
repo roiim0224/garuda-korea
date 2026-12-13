@@ -168,7 +168,7 @@ footer a{color:inherit;text-decoration:none}
       <div class="grid2">
         <div class="fld"><label for="nameKo">Name<em>*</em></label><input id="nameKo" name="nameKo" autocomplete="name" required maxlength="30"><small>Korean name if you have one; otherwise the same as below.</small><p class="err">Please enter your name.</p></div>
         <div class="fld"><label for="nameEn">Name in English<em>*</em></label><input id="nameEn" name="nameEn" autocomplete="off" required maxlength="60" placeholder="JANE SMITH" style="text-transform:uppercase"><small>We use this spelling on your certificate.</small><p class="err">Please use English letters (e.g. JANE SMITH).</p></div>
-        <div class="fld"><label for="phone">Mobile number<em>*</em></label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000"><small>A Korean mobile number (010-…). No Korean number? Please contact us on WhatsApp.</small><p class="err">Please check your mobile number (Korean format, 010-0000-0000).</p></div>
+        <div class="fld"><label for="phone">Mobile / WhatsApp number<em>*</em></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+62 812 3456 7890"><small>Include your country code (e.g. +62, +66, +81). A Korean number (010-…) is fine too. We contact you on WhatsApp.</small><p class="err">Please check your number — include the country code, e.g. +62 812 3456 7890.</p></div>
         <div class="fld"><label for="email">Email<em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@example.com"><small>We send your payment confirmation and balance link to this address.</small><p class="err">Please check your email address.</p></div>
       </div>
     </section>
@@ -389,7 +389,8 @@ drawSum();
 const rules={
   nameKo:v=>v.trim().length>=2,
   nameEn:v=>/^[A-Za-z][A-Za-z .'-]{1,58}$/.test(v.trim()),
-  phone:v=>/^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')),
+  /* 한국 휴대폰(010…) 또는 국가번호를 포함한 해외 번호(숫자 8~15자리) */
+  phone:v=>{const d=v.replace(/\D/g,'');return /^01[016789]\d{7,8}$/.test(d)||(/^\s*(\+|00)/.test(v)&&d.length>=8&&d.length<=15)||(d.length>=10&&d.length<=15);},
   email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())
 };
 Object.keys(rules).forEach(k=>$(k).addEventListener('input',()=>$(k).closest('.fld').classList.remove('bad')));
@@ -523,11 +524,13 @@ async function startPayment(res,payload){
     $('payBtn').hidden=true; return;
   }
   try{ await loadToss(); }catch(e){ return payFallback(res,e.message); }
+  /* '+82 10-1234-5678' · '010-1234-5678' → '01012345678', 그 밖의 번호는 '' */
+  const krMobile=v=>{let d=String(v).replace(/\D/g,'');if(/^8210/.test(d))d='0'+d.slice(2);return /^01[016789]\d{7,8}$/.test(d)?d:'';};
   const toss=TossPayments(CFG.tossClientKey);
   /* 결제 후 돌아올 주소만 영어 페이지로 (서버는 이 주소를 쓰지 않는다). 나머지 값은 한국어 페이지와 같다 */
   const req={orderId:res.orderId, orderName:res.orderName,
     successUrl:location.origin+'/en/apply/success/', failUrl:location.origin+'/en/apply/fail/',
-    customerName:payload.nameKo, customerEmail:payload.email, customerMobilePhone:payload.phone.replace(/\D/g,'')};
+    customerName:payload.nameKo, customerEmail:payload.email, ...(krMobile(payload.phone)?{customerMobilePhone:krMobile(payload.phone)}:{})};   // 토스에는 한국 휴대폰 번호일 때만 보낸다(해외 번호는 생략 — 선택 항목)
   const label=`Pay the ${won(res.amount)} ${EV?'fee':'deposit'}`;
   if(EV) document.querySelector('#payStep h2').innerHTML='<span class="n">03</span>Fee payment';
   /* API 개별 연동 키(test_ck_/live_ck_) → 토스 결제창. 결제위젯 키(_gck_)면 아래 위젯 */
