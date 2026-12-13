@@ -138,3 +138,20 @@ html[lang="ja"] body{font-family:'IBM Plex Sans JP','IBM Plex Sans KR',system-ui
 html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3{font-family:'Shippori Mincho','Gowun Batang',serif;letter-spacing:0}
 html[lang="ja"] body,html[lang="ja"] body *{word-break:normal!important;line-break:strict;overflow-wrap:break-word}
 html[lang="ja"] :is(h1,h2,h3,h4){word-break:auto-phrase!important}
+
+/* 언어 안내 띠 (site.js) — 화면 아래 가운데, 휴대폰 하단 고정 버튼이 보이면 그 위로 */
+.lhint{position:fixed;left:50%;bottom:18px;z-index:70;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);
+  padding:10px 10px 10px 16px;background:rgba(50,56,62,.97);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:4px;
+  box-shadow:0 8px 28px rgba(0,0,0,.25);font:500 14px/1.4 'IBM Plex Sans JP','IBM Plex Sans KR',system-ui,sans-serif;
+  transform:translate(-50%,16px);opacity:0;transition:opacity .25s ease,transform .25s ease,bottom .25s ease}
+.lhint.show{transform:translate(-50%,0);opacity:1}
+.lhint span{white-space:nowrap}
+.lhint a{flex:none;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:2px;white-space:nowrap}
+.lhint button{flex:none;background:none;border:0;color:rgba(255,255,255,.7);font-size:16px;line-height:1;padding:8px;cursor:pointer}
+.lhint button:hover{color:#fff}
+.lhint a:focus-visible,.lhint button:focus-visible{outline:2px solid var(--accent-lt,#FF7AC2);outline-offset:2px}
+@media(max-width:560px){.lhint{left:12px;right:12px;transform:translateY(16px);flex-wrap:wrap;gap:8px 10px}
+  .lhint.show{transform:none}.lhint span{white-space:normal;flex:1 1 100%;padding-right:28px}
+  .lhint button{position:absolute;top:4px;right:4px}.lhint a{flex:1;text-align:center}}
+@media(max-width:860px){body.sbar-on .lhint{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.lhint{transition:none}}
