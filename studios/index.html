@@ -480,7 +480,7 @@ function contactHTML(c){
 /* ── 수료 과정: "과정:연도" 문자열·{n,y}·[이름,연도] 모두 받아 [{n,y}] 연도순으로 ── */
 function norm(list){
   return (list||[]).map(c=>Array.isArray(c)?{n:c[0],y:c[1]}:typeof c==='string'?(m=>m?{n:m[1].trim(),y:m[2]}:{n:c,y:''})(c.match(/^(.*?)\s*[:：]\s*(\d{4})$/)):c)
-    .map(c=>({n:String(c.n||''),y:String(c.y||'')})).filter(c=>c.n).sort((a,b)=>(a.y||'9999').localeCompare(b.y||'9999'));
+    .map(c=>({n:String(c.n||'').replace(/\bGhara\b/,'Graha'),y:String(c.y||'')})).filter(c=>c.n).sort((a,b)=>(a.y||'9999').localeCompare(b.y||'9999'));
 }
 const chips=list=>norm(list).map(c=>`<span class="cert" style="--c:${CATC[COURSE_CAT[c.n]]||'var(--ink-2)'}">${c.y?`<b class="yr">${esc(c.y)}</b>`:''}${esc(c.n)}</span>`).join('');
 function since(s){ const ys=norm(s.courses).map(c=>+c.y).filter(Boolean); return s.since||(ys.length?Math.min(...ys):'')||s.year||''; }
