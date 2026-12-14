@@ -8,7 +8,7 @@
  *
  * 스크립트 속성 (프로젝트 설정 → 스크립트 속성)
  *   TOSS_SECRET_KEY : 토스페이먼츠 시크릿 키 — config.js tossClientKey 와 같은 종류·같은 MID (live_ck_ ↔ live_sk_, live_gck_ ↔ live_gsk_)
- *   TOSS_PAYPAL_SECRET_KEY : PayPal(해외간편결제) 상점 MID bodynojq1i 의 live_sk_ — config.js paypalClientKey 와 짝 (영어·일본어 신청서 예약금)
+ *   TOSS_PAYPAL_SECRET_KEY : PayPal(해외간편결제) 상점 MID bodyno1uhe 의 live_sk_ — config.js paypalClientKey 와 짝 (영어·일본어 신청서 예약금)
  *   DEPOSIT_USD     : PayPal 예약금(미국 달러, 과정당). config.js paypalDepositUSD 와 같게. 없으면 200
  *   ADMIN_EMAIL     : 새 신청·결제 알림을 받을 이메일 (쉼표로 여러 명)
  *   DEPOSIT         : 과정당 예약금 (기본 300000)
