@@ -469,6 +469,7 @@ function linkPayment(res,payload){
     x.fee?`受講料：${won(x.fee)}（予約金 ${won(DEP)} + 残金 ${won(x.fee-DEP)}）`:'',
     `お名前：${payload.nameKo}`,`お名前（英字）：${payload.nameEn}`,`携帯電話：${payload.phone}`,`メール：${payload.email}`,
     res.orderId?`申込番号：${res.orderId}`:''].filter(Boolean).join('\n');
+  const USD=(CFG.paypalClientKey&&!res.local)?Number(CFG.paypalDepositUSD||200):0;   // PayPal(해외간편결제) 예약금 — 키가 없으면 0 = 숨김
   let n=0;
   $('payment-method').innerHTML=
     (res.local?`<div class="lstep"><h3><b>${++n}</b>WhatsApp で申込内容を送る</h3>
@@ -477,8 +478,24 @@ function linkPayment(res,payload){
       <div class="copybox" id="copybox"><p id="copymsg"></p><textarea id="copytext" readonly></textarea></div></div>`:'')+
     `<div class="lstep"><h3><b>${++n}</b>予約金 ${won(DEP)} を決済</h3>
       <p>トスペイメンツ（Toss Payments）の決済画面では、<b>申込書と同じお名前・携帯電話番号</b>でお支払いください。決済画面は韓国語で表示されます。 ${esc(balNote)}</p>
-      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">予約金 ${won(DEP)} を決済する</a></div>`;
+      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">予約金 ${won(DEP)} を決済する</a></div>`+
+    (USD?`<div class="lstep"><h3><b>${++n}</b>海外からのお支払いは PayPal（US$${USD}）でも可能です</h3>
+      <p>上の Toss の決済リンクの代わりに、予約金を PayPal で <b>US$${USD}</b> お支払いいただけます（PayPal アカウントまたはカード）。お支払いは<b>どちらか一方だけ</b>にしてください。</p>
+      <button type="button" class="go" id="ppGo" style="background:#0070BA;color:#fff;border:0;cursor:pointer;font:inherit;width:100%;display:block">PayPal で US$${USD} を支払う</button><p class="num" id="ppErr" role="alert" style="color:#C8007A;font-size:13px;margin-top:8px"></p></div>`:'');
   $('payLinkGo').addEventListener('click',()=>gaEvent('begin_checkout',{currency:'KRW',value:DEP,course:p.name,start_date:x.start}));
+  const pp=$('ppGo');
+  if(pp) pp.addEventListener('click',async()=>{
+    const er=$('ppErr'); er.textContent=''; pp.disabled=true;
+    try{ await loadToss();
+      gaEvent('begin_checkout',{currency:'USD',value:USD,course:p.name,start_date:x.start,method:'paypal'});
+      await TossPayments(CFG.paypalClientKey).payment({customerKey:TossPayments.ANONYMOUS}).requestPayment({
+        method:'FOREIGN_EASY_PAY', amount:{currency:'USD',value:USD}, orderId:res.orderId, orderName:res.orderName,
+        successUrl:location.origin+'/ja/apply/success/?cur=USD', failUrl:location.origin+'/ja/apply/fail/',
+        customerName:payload.nameEn||payload.nameKo, customerEmail:payload.email,
+        foreignEasyPay:{provider:'PAYPAL',country:'KR'}});
+    }catch(e){ er.textContent=jaErr(e&&e.message,'PayPal の決済画面を開けませんでした。'); }
+    pp.disabled=false;
+  });
   const k=$('kakaoGo');
   if(k) k.addEventListener('click',()=>{
     const box=$('copybox'),msg=$('copymsg'),ta=$('copytext'); ta.value=text; box.classList.add('show');

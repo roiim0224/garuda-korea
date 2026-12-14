@@ -8,6 +8,8 @@
  *
  * 스크립트 속성 (프로젝트 설정 → 스크립트 속성)
  *   TOSS_SECRET_KEY : 토스페이먼츠 시크릿 키 — config.js tossClientKey 와 같은 종류·같은 MID (live_ck_ ↔ live_sk_, live_gck_ ↔ live_gsk_)
+ *   TOSS_PAYPAL_SECRET_KEY : PayPal(해외간편결제) 상점 MID bodyno1uhe 의 live_sk_ — config.js paypalClientKey 와 짝 (영어·일본어 신청서 예약금)
+ *   DEPOSIT_USD     : PayPal 예약금(미국 달러, 과정당). config.js paypalDepositUSD 와 같게. 없으면 200
  *   ADMIN_EMAIL     : 새 신청·결제 알림을 받을 이메일 (쉼표로 여러 명)
  *   DEPOSIT         : 과정당 예약금 (기본 300000)
  */
@@ -152,6 +154,7 @@ function confirmPayment(b) {
 
 function confirmLocked(b) {
   const { paymentKey, orderId } = b; const amount = Number(b.amount);
+  const usd = String(b.currency || '').toUpperCase() === 'USD';   // PayPal(해외간편결제) — 달러, 별도 상점(MID)의 시크릿 키
   if (!paymentKey || !orderId || !amount) return { ok: false, error: '결제 정보가 부족합니다.' };
 
   const sh = sheet(SHEET_APPLY);
@@ -161,8 +164,11 @@ function confirmLocked(b) {
   const first = sh.getRange(rows[0], 1, 1, HEADERS.length).getValues()[0];
   if (first[COL['결제상태'] - 1] === STATUS.PAID) return { ok: true, already: true, orderId, amount };
 
-  // 금액 위변조 방지 — 시트에 기록된 예약금 합계와 비교
-  const expected = rows.reduce((s, r) => s + Number(sh.getRange(r, COL['예약금']).getValue() || 0), 0);
+  // 금액 위변조 방지 — 시트에 기록된 예약금 합계와 비교 (PayPal 은 과정당 DEPOSIT_USD 달러, 정규 과정 예약금만)
+  if (usd && cappedRule(String(first[COL['과정ID'] - 1])))
+    return { ok: false, error: 'PayPal 은 정규 과정 예약금에만 사용할 수 있습니다.' };
+  const expected = usd ? rows.length * Number(prop('DEPOSIT_USD') || 200)
+    : rows.reduce((s, r) => s + Number(sh.getRange(r, COL['예약금']).getValue() || 0), 0);
   if (expected !== amount) { markRows(sh, rows, STATUS.FAIL, '', '', `금액 불일치 (요청 ${amount}, 기대 ${expected})`); return { ok: false, error: '결제 금액이 신청 내역과 다릅니다.' }; }
 
   // 정원 확인 — 이미 결제완료된 인원이 정원 이상이면 승인하지 않는다 (승인 전이라 카드 청구가 되지 않음)
@@ -174,7 +180,7 @@ function confirmLocked(b) {
     return { ok: false, full: true, error: '결제 직전에 정원이 모두 찼습니다. 결제는 진행되지 않았고 청구된 금액은 없습니다. 다른 날짜로 다시 신청해 주세요.' };
   }
 
-  const secret = prop('TOSS_SECRET_KEY');
+  const secret = prop(usd ? 'TOSS_PAYPAL_SECRET_KEY' : 'TOSS_SECRET_KEY');
   if (!secret) return { ok: false, error: '결제 설정이 완료되지 않았습니다. (시크릿 키 없음)' };
   const res = UrlFetchApp.fetch('https://api.tosspayments.com/v1/payments/confirm', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
@@ -187,7 +193,8 @@ function confirmLocked(b) {
     return { ok: false, error: data.message || '결제 승인에 실패했습니다.', code: data.code };
   }
 
-  const method = data.method || '';
+  const method = usd ? `PayPal US$${amount}` : (data.method || '');
+  const amt = usd ? `US$${amount} (PayPal)` : won(amount);
   const approved = data.approvedAt ? new Date(data.approvedAt) : new Date();
   markRows(sh, rows, STATUS.PAID, method, approved, '', paymentKey);
   rows.forEach(i => sh.getRange(i, COL['메모']).setValue(''));   // 앞선 실패 기록 정리
@@ -197,20 +204,20 @@ function confirmLocked(b) {
   const list = rows.map(i => sh.getRange(i, COL['과정']).getValue() + ' · ' + sh.getRange(i, COL['교육시작일']).getDisplayValue() + ' · ' + sh.getRange(i, COL['반·장소']).getValue());
   const full = rows.every(i => !(Number(sh.getRange(i, COL['잔금']).getValue()) > 0));   // 잔금이 없으면 참가비 전액 결제(특별 프로그램)
   if (full) {
-    notifyAdmin(`[가루다] 참가비 결제완료 · ${name} · ${won(amount)}`, `신청번호: ${orderId}\n결제수단: ${method}\n연락처: ${r[COL['연락처'] - 1]}\n\n${list.join('\n')}`);
+    notifyAdmin(`[가루다] 참가비 결제완료 · ${name} · ${amt}`, `신청번호: ${orderId}\n결제수단: ${method}\n연락처: ${r[COL['연락처'] - 1]}\n\n${list.join('\n')}`);
     if (email) MailApp.sendEmail({
       to: email, name: 'GARUDA Academy Korea',
       subject: '[GARUDA] 참가 신청 및 결제가 완료되었습니다',
-      body: `${name}님, 가루다 프로그램 참가가 확정되었습니다.\n\n신청번호: ${orderId}\n참가비: ${won(amount)}\n\n${list.join('\n')}\n\n문의·취소: 카카오톡 채널 "바디녹스필라테스&가루다"`
+      body: `${name}님, 가루다 프로그램 참가가 확정되었습니다.\n\n신청번호: ${orderId}\n참가비: ${amt}\n\n${list.join('\n')}\n\n문의·취소: 카카오톡 채널 "바디녹스필라테스&가루다"`
     });
     return { ok: true, orderId, amount, method, event: true };
   }
-  notifyAdmin(`[가루다] 예약금 결제완료 · ${name} · ${won(amount)}`,
+  notifyAdmin(`[가루다] 예약금 결제완료 · ${name} · ${amt}`,
     `신청번호: ${orderId}\n결제수단: ${method}\n\n${list.join('\n')}\n\n1영업일 이내에 잔금 결제 링크를 보내 주세요.\n(시트에서 '잔금 결제링크' 칸에 링크를 넣고, 메뉴 [가루다 관리 → 선택한 행에 잔금 링크 보내기])`);
   if (email) MailApp.sendEmail({
     to: email, name: 'GARUDA Academy Korea',
     subject: '[GARUDA] 교육 신청 및 예약금 결제가 완료되었습니다',
-    body: `${name}님, 가루다 교육 신청이 접수되었습니다.\n\n신청번호: ${orderId}\n예약금: ${won(amount)}\n\n${list.join('\n')}\n\n1영업일 이내에 잔금 결제 링크를 문자와 이메일로 보내드립니다.\n문의: 카카오톡 채널 "바디녹스필라테스&가루다"`
+    body: `${name}님, 가루다 교육 신청이 접수되었습니다.\n\n신청번호: ${orderId}\n예약금: ${amt}\n\n${list.join('\n')}\n\n1영업일 이내에 잔금 결제 링크를 문자와 이메일로 보내드립니다.\n문의: 카카오톡 채널 "바디녹스필라테스&가루다"`
   });
   return { ok: true, orderId, amount, method };
 }
