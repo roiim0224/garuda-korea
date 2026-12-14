@@ -467,6 +467,7 @@ function linkPayment(res,payload){
     x.fee?`Course fee: ${won(x.fee)} (deposit ${won(DEP)} + balance ${won(x.fee-DEP)})`:'',
     `Name: ${payload.nameKo}`,`Name in English: ${payload.nameEn}`,`Mobile: ${payload.phone}`,`Email: ${payload.email}`,
     res.orderId?`Application no.: ${res.orderId}`:''].filter(Boolean).join('\n');
+  const USD=(CFG.paypalClientKey&&!res.local)?Number(CFG.paypalDepositUSD||200):0;   // PayPal(해외간편결제) 예약금 — 키가 없으면 0 = 숨김
   let n=0;
   $('payment-method').innerHTML=
     (res.local?`<div class="lstep"><h3><b>${++n}</b>Send your application on WhatsApp</h3>
@@ -475,8 +476,24 @@ function linkPayment(res,payload){
       <div class="copybox" id="copybox"><p id="copymsg"></p><textarea id="copytext" readonly></textarea></div></div>`:'')+
     `<div class="lstep"><h3><b>${++n}</b>Pay the ${won(DEP)} deposit</h3>
       <p>In the Toss Payments window, please pay using <b>the same name and mobile number as on your form</b>. ${esc(balNote)}</p>
-      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">Pay the ${won(DEP)} deposit</a></div>`;
+      <a class="go" id="payLinkGo" href="${esc(payLink)}" target="_blank" rel="noopener">Pay the ${won(DEP)} deposit</a></div>`+
+    (USD?`<div class="lstep"><h3><b>${++n}</b>Paying from outside Korea? Pay US$${USD} with PayPal instead</h3>
+      <p>Instead of the Toss link above, you can pay the deposit as <b>US$${USD}</b> with PayPal (PayPal account or card). Please pay with <b>only one</b> of the two.</p>
+      <button type="button" class="go" id="ppGo" style="background:#0070BA;color:#fff;border:0;cursor:pointer;font:inherit;width:100%;display:block">Pay US$${USD} with PayPal</button><p class="num" id="ppErr" role="alert" style="color:#C8007A;font-size:13px;margin-top:8px"></p></div>`:'');
   $('payLinkGo').addEventListener('click',()=>gaEvent('begin_checkout',{currency:'KRW',value:DEP,course:p.name,start_date:x.start}));
+  const pp=$('ppGo');
+  if(pp) pp.addEventListener('click',async()=>{
+    const er=$('ppErr'); er.textContent=''; pp.disabled=true;
+    try{ await loadToss();
+      gaEvent('begin_checkout',{currency:'USD',value:USD,course:p.name,start_date:x.start,method:'paypal'});
+      await TossPayments(CFG.paypalClientKey).payment({customerKey:TossPayments.ANONYMOUS}).requestPayment({
+        method:'FOREIGN_EASY_PAY', amount:{currency:'USD',value:USD}, orderId:res.orderId, orderName:res.orderName,
+        successUrl:location.origin+'/en/apply/success/?cur=USD', failUrl:location.origin+'/en/apply/fail/',
+        customerName:payload.nameEn||payload.nameKo, customerEmail:payload.email,
+        foreignEasyPay:{provider:'PAYPAL',country:'KR'}});
+    }catch(e){ er.textContent=enErr(e&&e.message,'The PayPal window could not be opened.'); }
+    pp.disabled=false;
+  });
   const k=$('kakaoGo');
   if(k) k.addEventListener('click',()=>{
     const box=$('copybox'),msg=$('copymsg'),ta=$('copytext'); ta.value=text; box.classList.add('show');

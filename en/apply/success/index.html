@@ -169,13 +169,15 @@ const ERR={'결제 정보가 부족합니다.':'Payment details are missing.','�
 const enErr=(s,d)=>!s?d:ERR[s]||(/[가-힣]/.test(s)?d:s);
 (async()=>{
   const paymentKey=q.get('paymentKey'),orderId=q.get('orderId'),amount=q.get('amount');
+  const usd=q.get('cur')==='USD';   // PayPal(해외간편결제)은 미국 달러
+  const amt=v=>usd?'US$'+Number(v).toLocaleString('en-US'):won(v);
   const wa=WA(`Hello GARUDA Academy Korea, I have a question about my payment. Application no.: ${orderId||''}`);
   const fail=(msg)=>{$('res').innerHTML=`<div class="ic no">!</div><h1>We could not confirm your payment</h1><p>${esc(msg)}</p>
     <p>If you have paid and still see this page, please send us your application number <b class="num">${esc(orderId||'')}</b> on WhatsApp. We'll check it straight away.</p>
     <div class="btns"><a class="p" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a><a href="${KAKAO}" target="_blank" rel="noopener">KakaoTalk</a><a href="/en/apply/">Back to the application form</a></div>`};
   if(!paymentKey||!orderId||!amount) return fail('No payment details were found.');
   try{
-    const r=await post({action:'confirm',paymentKey,orderId,amount:Number(amount)});
+    const r=await post({action:'confirm',paymentKey,orderId,amount:Number(amount),...(usd?{currency:'USD'}:{})});
     if(r.full){ sessionStorage.removeItem('garuda_order');
       return $('res').innerHTML=`<div class="ic no">!</div><h1>This date is now full</h1><p>${esc(enErr(r.error,'All places have been taken. The payment did not go ahead.'))}</p>
         <div class="btns"><a class="p" href="/en/academy/#oneday">See other dates</a><a href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a></div>`; }
@@ -183,10 +185,10 @@ const enErr=(s,d)=>!s?d:ERR[s]||(/[가-힣]/.test(s)?d:s);
     sessionStorage.removeItem('garuda_order');
     const ev=r.event||order.event;
     try{ if(!sessionStorage.getItem('garuda_paid_'+orderId)){ sessionStorage.setItem('garuda_paid_'+orderId,'1');
-      if(window.gaEvent) gaEvent('purchase',{transaction_id:orderId,currency:'KRW',value:Number(amount),course:(order.items||[]).join(', '),from:ev?'event':'course_deposit'}); } }catch(_){}
+      if(window.gaEvent) gaEvent('purchase',{transaction_id:orderId,currency:usd?'USD':'KRW',value:Number(amount),course:(order.items||[]).join(', '),from:ev?'event':'course_deposit'}); } }catch(_){}
     $('res').innerHTML=`<div class="ic ok">✓</div><h1>${ev?'Your booking and payment are complete':'Your application and deposit payment are complete'}</h1>
       <p>${order.name?esc(order.name)+', thank':'Thank'} you for applying. We have sent you a confirmation email.</p>
-      <dl><div><dt>Application no.</dt><dd>${esc(orderId)}</dd></div><div><dt>${ev?'Fee':'Deposit'}</dt><dd>${won(amount)}</dd></div>
+      <dl><div><dt>Application no.</dt><dd>${esc(orderId)}</dd></div><div><dt>${ev?'Fee':'Deposit'}</dt><dd>${amt(amount)}</dd></div>
       ${(order.items||[]).map(x=>`<div><dt>${ev?'Class':'Course'}</dt><dd style="font-family:inherit">${esc(x)}</dd></div>`).join('')}</dl>
       <div class="next">${ev?'Your place is confirmed. To cancel or change, please contact us on WhatsApp or KakaoTalk.':esc(window.GARUDA_CONFIG.balanceNotice)}</div>
       <div class="btns"><a href="/en/programs/">Browse our courses</a><a class="p" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp us</a></div>`;

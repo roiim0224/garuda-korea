@@ -13,6 +13,10 @@
                     원데이·Gateway(정원 있는 행사)는 이 키만 있으면 온라인 결제. 정규 과정 예약금은 depositPayLink 가 있으면 결제 링크
                     ※ 시크릿 키는 절대 여기 넣지 않는다. Apps Script 스크립트 속성에만 저장.
    deposit        : 과정당 예약금(원). 신청서와 함께 결제
+   paypalClientKey: 해외 방문자용 PayPal(토스 해외간편결제) 클라이언트 키 — PayPal 전용 상점(MID bodynojq1i)의 live_ck_.
+                    비어 있으면 PayPal 버튼이 보이지 않는다. 영어·일본어 신청서의 정규 과정 예약금에만 쓴다(원데이·Gateway 제외).
+                    Apps Script 스크립트 속성 TOSS_PAYPAL_SECRET_KEY 에 같은 MID 의 live_sk_ 가 있어야 승인된다
+   paypalDepositUSD: PayPal 예약금(미국 달러). Apps Script 속성 DEPOSIT_USD 와 같게 (기본 200)
    balanceNotice  : 잔금 안내 문구
 
    applyEndpoint 가 비어 있으면 신청 내용은 카카오톡으로 보내도록 안내한다(시트 저장 없음).
@@ -24,5 +28,7 @@ window.GARUDA_CONFIG = {
   tossClientKey: 'live_ck_mBZ1gQ4YVXb9yLGyRE2x8l2KPoqN',   // API 개별 연동 키 → 토스 결제창 (MID link_bhomenaan, 광화문 체험권과 같은 상점). Apps Script TOSS_SECRET_KEY 는 같은 MID 의 live_sk_ 여야 승인됨
   // 이전: 결제위젯 키 live_gck_LlDJaYngro1mY2pp97Gv3ezGdRpX (MID bodynomi22) — 바디녹스 공통 결제 가이드에 따라 결제창 방식으로 변경 (2026-12-12)
   deposit: 300000,
+  paypalClientKey: '',   // PayPal 승인(토스 활성화) 확인 후 'live_ck_PBal2vxj81LJaM1qqgE1r5RQgOAN' (MID bodynojq1i) 를 넣으면 켜진다
+  paypalDepositUSD: 200,
   balanceNotice: '예약금 결제가 확인되면 1영업일 이내에 잔금 결제 링크를 문자와 이메일로 보내드립니다.'
 };

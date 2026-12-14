@@ -236,6 +236,9 @@ Mat Foundation 수강료는 2026-09-27 교육일정표 기준으로 230만 → 2
   **토스 시크릿 키는 Apps Script 스크립트 속성에만.** 비어 있으면 신청서는 카톡 안내로 대체되고 `/academy/` 신청 버튼도 카톡 창을 연다
 - 설치·운영 방법: `apps-script/SETUP.md`
 - `assets/js/track.js` 가 모든 페이지에서 첫 유입(UTM·랜딩)을 저장 → 신청서와 함께 시트에 기록
+- **PayPal 예약금 (2026-12-14, 영어·일본어 신청서만)**: 정규 과정 예약금을 PayPal 로 **US$200**(`config.js` `paypalDepositUSD` = Apps Script 속성 `DEPOSIT_USD`).
+  토스 해외간편결제(`FOREIGN_EASY_PAY`, USD 전용)로 별도 상점 MID `bodynojq1i` 를 쓴다 — 클라이언트 키 `paypalClientKey`, 시크릿 키 Apps Script 속성 `TOSS_PAYPAL_SECRET_KEY`.
+  `paypalClientKey` 가 비어 있으면 버튼이 숨는다. 결제 완료 페이지는 `?cur=USD` 로 달러 승인. 원데이·Gateway(정원 행사)는 PayPal 불가(서버가 거절)
 
 ## SEO 빌드 — 데이터를 바꾸면 반드시 실행
 
