@@ -28,7 +28,7 @@ window.GARUDA_CONFIG = {
   tossClientKey: 'live_ck_mBZ1gQ4YVXb9yLGyRE2x8l2KPoqN',   // API 개별 연동 키 → 토스 결제창 (MID link_bhomenaan, 광화문 체험권과 같은 상점). Apps Script TOSS_SECRET_KEY 는 같은 MID 의 live_sk_ 여야 승인됨
   // 이전: 결제위젯 키 live_gck_LlDJaYngro1mY2pp97Gv3ezGdRpX (MID bodynomi22) — 바디녹스 공통 결제 가이드에 따라 결제창 방식으로 변경 (2026-12-12)
   deposit: 300000,
-  paypalClientKey: '',   // MID bodyno1uhe 의 live_ck_ 를 넣으면 켜진다 (Apps Script TOSS_PAYPAL_SECRET_KEY 등록 후)
+  paypalClientKey: 'live_ck_24xLea5zVAmGKmABlBZ0VQAMYNwW',   // PayPal 해외간편결제 MID bodyno1uhe (2026-12-14 켬). Apps Script TOSS_PAYPAL_SECRET_KEY 는 같은 MID 의 live_sk_
   paypalDepositUSD: 200,
   balanceNotice: '예약금 결제가 확인되면 1영업일 이내에 잔금 결제 링크를 문자와 이메일로 보내드립니다.'
 };
